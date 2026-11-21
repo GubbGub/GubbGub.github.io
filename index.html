@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- LEARN: the styles now live in their own file so every page can share them. -->
-  <link rel="stylesheet" href="style.css?v=2026-11-21g">
+  <link rel="stylesheet" href="style.css?v=2026-11-21h">
   <!-- LEARN: this tiny script runs BEFORE the page draws. It reads the visitor's saved choice
        and applies it right away, so the page never flashes the wrong colors on load.
        If they never chose, it follows their device setting. -->
@@ -216,36 +216,23 @@
         <p>Things that started as drawing or music and turned into questions about how they work.</p>
       </div>
 
-      <div class="explore">
-        <article class="card">
-          <!-- LEARN: to add your real drawing, replace the next line with:
-               <img src="images/light-switch.jpg" alt="Pencil drawing of a light switch beside its circuit diagram"> -->
-          <div class="figure" role="img" aria-label="Placeholder for the light switch drawing">drawing goes here</div>
-          <div class="body">
-            <span class="tag">Drawing → Circuit</span>
-            <h3>A light switch, inside and out</h3>
-            <p>I drew a mechanical light switch, then got curious about what happens when you flip it. So I mapped out its internal circuit diagram.</p>
-          </div>
-        </article>
+      <!-- LEARN: <pre> keeps spaces and line breaks exactly as typed, which is how a terminal looks.
+           When a piece is ready, swap this card back for real ones (see git history for the old layout). -->
+      <article class="card bench">
+        <pre class="terminal" aria-label="A terminal saying the explorations aren't ready yet"><span class="prompt">$</span> ls explorations/
+light-switch/    guitar-theory/    pixel-art/
 
-        <article class="card">
-          <div class="figure" role="img" aria-label="Placeholder for guitar theory notes">notes go here</div>
-          <div class="body">
-            <span class="tag">Guitar</span>
-            <h3>[Guitar theory notes]</h3>
-            <p>[What you're learning: scales, why certain chords sound good together, the physics of a vibrating string.]</p>
-          </div>
-        </article>
+<span class="prompt">$</span> open explorations/
+<span class="err">permission denied: still on the workbench</span>
 
-        <article class="card">
-          <div class="figure" role="img" aria-label="Placeholder for pixel art">pixel art goes here</div>
-          <div class="body">
-            <span class="tag">Pixel art</span>
-            <h3>[Pixel art]</h3>
-            <p>[What you made, what tool you used, and what working on a grid taught you.]</p>
-          </div>
-        </article>
-      </div>
+<span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+        <div class="body">
+          <span class="tag">Workbench · closed for now</span>
+          <h3>Nothing to see here. Yet.</h3>
+          <p>There's a light switch drawn next to its own circuit diagram, a notebook of guitar theory and some pixel art in here. None of it is ready to show, and the bench is a mess. Come back later.</p>
+          <p><a href="tariffs.html">Meanwhile, this one's finished&nbsp;→</a></p>
+        </div>
+      </article>
     </section>
 
     <!-- ===================== READING LOG ===================== -->
