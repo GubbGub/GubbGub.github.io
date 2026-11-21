@@ -258,6 +258,19 @@ img { max-width: 100%; display: block; }
 }
 .projects .featured { grid-column: 1 / -1; }   /* LEARN: span from the first grid line to the last */
 
+/* ALL PROJECTS PAGE (projects.html)
+   LEARN: cards with a video or picture put it edge to edge at the top. "overflow: hidden"
+   clips the media to the card's rounded corners. */
+#all-projects { margin-top: 40px; }
+.proj-group + .proj-group { margin-top: 48px; }
+.proj-group-title { margin: 0 0 16px; font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.proj.has-media { padding: 0; overflow: hidden; }
+.proj.has-media .proj-body { padding: 24px 28px 28px; }
+.proj-body { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.proj-media { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--canvas); border-bottom: 1px solid var(--line); }
+.proj-note { font-size: 13px; color: var(--ink-3) !important; }
+
 .project { display: flex; flex-direction: column; gap: 14px; }
 .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .project h3 { font-size: 22px; line-height: 1.25; margin: 0; letter-spacing: -.01em; text-wrap: balance; }

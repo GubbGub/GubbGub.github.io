@@ -1,0 +1,95 @@
+/*
+  ALL PROJECTS
+  ============
+  The list behind projects.html. Each group is a heading; each item is one card.
+
+  TO ADD A PROJECT: copy an item { ... } into the right group, add a comma, change the text.
+  projects.js builds the page from this file, so the HTML never needs editing.
+
+  Fields (only title, about and links are required):
+    status   "In progress", "On hold", "Done"... ("In progress" gets the green dot)
+    stack    the tools, shown as small tags
+    video    { src, poster } plays on the card     image  { src, alt } shows on the card
+    links    [ ["Link text", "url"], ... ]  links to other sites open in a new tab
+    note     a small line under the description
+
+  LEARN: same idea as monthly-data.js. The content lives in one file, the layout in another.
+*/
+
+window.PROJECTS = [
+  {
+    group: "Math, visualized",
+    items: [
+      {
+        title: "Integrals and u-substitution",
+        status: "In progress",
+        about: "A seven-slide Manim lecture: integrals as accumulated area, why antiderivatives carry a +C, and u-substitution as the chain rule run backwards. Each idea is tied to circuits, ending with the energy stored in a capacitor.",
+        stack: ["Manim", "Python", "LaTeX"],
+        video: { src: "videos/usub-lecture.mp4", poster: "videos/usub-poster.jpg" },
+        links: [
+          ["Code on GitHub", "https://github.com/GubbGub/manim-deep-dives/tree/main/integrals"],
+          ["All deep dives", "https://github.com/GubbGub/manim-deep-dives"]
+        ]
+      },
+      {
+        title: "Math Art",
+        status: "In progress",
+        about: "Generative art from chaotic systems. Strange attractors like the Aizawa and Clifford systems, plotted in Python and rendered as wallpapers.",
+        stack: ["Python", "Matplotlib"],
+        image: { src: "images/aizawa.jpg", alt: "The Aizawa attractor: a dense, glowing blue ribbon of looping curves on a dark background." },
+        links: [["Code on GitHub", "https://github.com/GubbGub/math-art"]]
+      }
+    ]
+  },
+  {
+    group: "Courses and self-study",
+    items: [
+      {
+        title: "Python Intro",
+        status: "In progress",
+        about: "A small, no-fluff Python course built from my own study notes. Every lesson follows one rule: one idea, one example, one exercise. Lessons 0–4 are written; the rest are on the roadmap.",
+        stack: ["Python", "HTML", "JavaScript"],
+        links: [
+          ["Take the course", "https://gubbgub.github.io/python-intro/"],
+          ["Code on GitHub", "https://github.com/GubbGub/python-intro"]
+        ]
+      },
+      {
+        title: "8.01 Classical Mechanics",
+        status: "In progress",
+        about: "My self-paced run through MIT OpenCourseWare's 8.01SC, with a public tracker for every lesson and problem set, a formula sheet, and the simulations I build along the way.",
+        stack: ["Physics", "JavaScript", "KaTeX"],
+        note: "Independent self-study, not affiliated with or endorsed by MIT.",
+        links: [
+          ["Open the tracker", "https://gubbgub.github.io/8.01-classical-mechanics/"],
+          ["Code on GitHub", "https://github.com/GubbGub/8.01-classical-mechanics"]
+        ]
+      }
+    ]
+  },
+  {
+    group: "Builds and research",
+    items: [
+      {
+        title: "Dynamic FYA Crest Controller",
+        status: "On hold",
+        about: "Sensor-driven signal phasing for blind-crest intersections, simulated in SUMO. A sensor before the hill catches cars the turning driver can't see yet, and holds the flashing yellow arrow until they've passed.",
+        stack: ["SUMO", "Python", "TraCI"],
+        links: [["Code on GitHub", "https://github.com/GubbGub/dynamic-fya-crest-controller"]]
+      },
+      {
+        title: "Runner Thermo",
+        about: "An AP Physics II lab rebuilt as a Java app: where the energy of a run actually goes, as mechanical work, heat and power, calculated from your own watch data.",
+        stack: ["Java", "Swing", "jpackage"],
+        links: [["Code on GitHub", "https://github.com/GubbGub/runner-thermo-sim"]]
+      },
+      {
+        title: "Day Counter",
+        status: "On hold",
+        about: "A pool-heater circuit board from my kitchen counter, being rebuilt into a desk counter one pin at a time. The repo is the build log, plus a small Mac app that tracks the plan.",
+        stack: ["PIC16F73", "XC8 / C", "Python"],
+        links: [["Code on GitHub", "https://github.com/GubbGub/day-counter"]]
+      }
+    ]
+  }
+];
