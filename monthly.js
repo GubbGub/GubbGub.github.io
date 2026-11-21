@@ -148,7 +148,7 @@
     if (pt) pt.innerHTML = portrait(months[0]);
     if (ar) ar.innerHTML = months.map(archiveCard).join("");
 
-    // Mot de la semaine on the homepage comes from the newest month too.
+    // Mot du mois on the homepage comes from the newest month too.
     var w = months[0].animal.word;
     var wfr = document.getElementById("word-fr"), wen = document.getElementById("word-en");
     if (w && wfr && wen) { wfr.textContent = w.fr; wen.textContent = w.en; }

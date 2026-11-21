@@ -18,7 +18,7 @@
   OPTIONAL FIELDS (leave them out and the card looks like October's):
     kicker  replaces the small label ("Field notes" / "Portrait")
     notes   replaces the fixed headings with your own (see November for the shape)
-    word    the homepage's "Mot de la semaine"
+    word    the homepage's "Mot du mois"
     photo   true for a real photo (pixel art is drawn crisp; photos are drawn smooth)
     imageFocus  which part of a cropped photo stays in view, like "70% 40%"
     person.image  adds a photo beside the Portrait (person.images adds several, stacked)
@@ -73,7 +73,7 @@ window.MONTHLY = [
         fr: "Le bouledogue anglais est têtu, mais toujours fidèle.",
         en: "The English Bulldog is stubborn, but always faithful."
       },
-      // LEARN: the homepage's "Mot de la semaine" box reads these two lines.
+      // LEARN: the homepage's "Mot du mois" box reads these two lines.
       word: { fr: "le bouledogue anglais", en: "English Bulldog" },
 
       sources: [

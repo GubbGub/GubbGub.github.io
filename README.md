@@ -31,7 +31,7 @@ I built it to learn HTML and CSS properly, so it's deliberately simple: plain HT
 
 **One small signature per month.** Each month's Field Notes card takes its accent color from that month's animal, like the red of the macaque's face. The rest of the site stays neutral, so the personality lives in one place and changes over time.
 
-**Everything connects.** The French word of the week comes from the animal of the month. The Portrait connects to something I've built or read, like Claude Shannon's relay logic connecting to *Code* and the Day Counter. Running connects to Runner Thermo. Nothing on the page is there just for decoration.
+**Everything connects.** The French word of the month comes from the animal of the month. The Portrait connects to something I've built or read, like Claude Shannon's relay logic connecting to *Code* and the Day Counter. Running connects to Runner Thermo. Nothing on the page is there just for decoration.
 
 **Built to be maintained.** Monthly content lives in one data file instead of being copied into HTML, so adding a month takes a few minutes and the archive updates itself. Styles and scripts are shared between pages, so a change happens in one place.
 
