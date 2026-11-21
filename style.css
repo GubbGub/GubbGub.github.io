@@ -337,6 +337,9 @@ img { max-width: 100%; display: block; }
 .bench .body { padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
 .bench h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 26px; }
 .bench p { margin: 0; color: var(--ink-2); }
+.bench-list { margin: 2px 0; padding-left: 1.1em; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.bench-list li + li { margin-top: 8px; }
+.bench-list b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .card.bench { grid-template-columns: 1fr; } .terminal { font-size: 13px; padding: 22px; } }
 
 /* Image placeholder. Replace the <div class="figure"> with <img src="..." alt="..."> later. */
