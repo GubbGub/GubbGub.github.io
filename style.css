@@ -844,3 +844,12 @@ figure.zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 3p
 .article-lang { display: flex; justify-content: flex-end; margin-bottom: 8px; scroll-margin-top: 80px; }
 .article-lang .lang-toggle { scroll-margin-top: 80px; }
 .article h2[id] { scroll-margin-top: 72px; }
+
+/* Tables inside articles (e.g. "The textbook said / What happened")
+   LEARN: border-collapse merges the borders of neighbouring cells into single lines. */
+.article-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 15px; line-height: 1.5; margin: 8px 0 28px; }
+.article-table th { text-align: left; font-weight: 600; color: var(--ink-3); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--ink-3); }
+.article-table td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.article-table td:first-child { color: var(--ink); font-weight: 600; width: 34%; }
+.aside ul { margin: 6px 0 14px; padding-left: 1.2em; }
+.aside li + li { margin-top: 6px; }

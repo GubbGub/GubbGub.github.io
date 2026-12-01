@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!--
+  DEEP DIVE #2: PLUGGED IN (energy, factories and Florida's grid)
+  LEARN: same layout as tariffs.html. The charts are drawn by energy-charts.js from the
+  numbers in energy-data.js, using the shared helpers in charts.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugged In · Jared Bridgewater</title>
+  <meta name="description" content="A learning-in-public deep dive into Florida's energy: robots and factory jobs, rising electricity demand, hurricanes and the grid, the quiet switch from coal to gas, and what comes next.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- LEARN: the ?v=... after the file name is a "cache buster". Browsers save copies of files;
+       changing this text after editing style.css makes every visitor download the new version. -->
+  <link rel="stylesheet" href="style.css?v=2026-11-30a">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="index.html">Jared Bridgewater</a>
+      <div class="nav-right">
+        <ul>
+          <li><a href="index.html">Logbook</a></li>
+          <li><a href="index.html#deep-dives">Deep dives</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="article wrap">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="article-head">
+      <span class="tag">Deep dive #2 · Energy &amp; Economics</span>
+      <h1>Plugged In</h1>
+      <p class="dek">Factories, Florida's grid, and the next energy transition. A twenty-year-old textbook predicted Florida's energy future, so I checked what actually happened.</p>
+      <div class="article-meta">
+        <span>Jared Bridgewater</span>
+        <time datetime="2026-11">November 2026</time>
+        <span>~18 min read</span>
+        <span>Data as of Nov 30, 2026</span>
+      </div>
+    </header>
+
+    <aside class="tldr card" aria-labelledby="tldr-title">
+      <span class="tag" id="tldr-title">The short version</span>
+      <ol>
+        <li><b>"Robots took the factory jobs."</b> Fewer than 10% of U.S. manufacturers use industrial robots. Factory productivity has actually stalled since the mid-2000s, and firms that automate often hire <em>more</em> people.</li>
+        <li><b>"Electricity demand is flat, so the grid is fine."</b> After 15 flat years, U.S. demand is growing again, driven by data centers and new factories.</li>
+        <li><b>"Florida's grid is fragile."</b> On a normal day it's very reliable. Hurricanes cause almost all the time without power, and that's an engineering problem with known fixes.</li>
+        <li><b>"Florida can't do clean energy."</b> Florida already swapped most of its coal and oil for gas in twenty years. It also built one of the biggest solar fleets in the country.</li>
+        <li><b>"Climate is either doom or a hoax."</b> Even Bill Gates, who has spent years pushing toward zero emissions, argues for a third view: serious, solvable, and measured by how people's lives actually go.</li>
+      </ol>
+    </aside>
+
+    <!-- ===================== INTRO ===================== -->
+    <div class="prose">
+      <h2 id="why">Why I'm writing this</h2>
+      <p>Some economics reading I did recently included a letter from then-Governor Rick Scott, plus a short textbook passage about Florida's renewable energy future. It mentions Governor Jeb Bush's solar water heater program and a 2004 study, so the outlook is about twenty years old. The whole passage was hopeful: sunshine, "super trees," cow-manure power plants, maybe even wave energy.</p>
+      <p>I couldn't stop wondering: <strong>did any of it happen?</strong> So this article checks what the textbook predicted against what the data shows today.</p>
+      <p>It turned into something bigger than I expected. Energy is where electrical engineering, economics and politics meet. One engineering fix, like a better battery or a stronger power line, can cut emissions, lower bills and keep a hospital running through a hurricane, all at once.</p>
+      <p>It's deeper than statistics, though. James Stockdale shaped a lot of how I think about responsibility, and one of his ideas is that we are our brothers' keepers. Someone in Tallahassee doesn't usually think of someone in Miami as their neighbor, but they share one grid, one pipeline network and one hurricane season. Bill Gates makes the same point about the whole world: the people hit hardest by a warming climate are usually the ones who did the least to cause it. You can't help with something you don't understand, so this is me trying to do just that, and hopefully you'll come along.</p>
+      <p>Same disclaimers as my <a href="tariffs.html">first deep dive</a>: I'm a high school senior, not an expert. I'm not arguing for a party, a governor or a policy. I'm trying to see how the machine works.</p>
+    </div>
+
+    <!-- ===================== MYTH 1 ===================== -->
+    <div class="prose">
+      <h2 id="robots">1. "Robots took the factory jobs"</h2>
+      <span class="tag">Factories</span>
+      <p><strong>Where this started.</strong> My first article ended on a loose thread: in 2026, factory output was recovering while payrolls barely moved. I wrote that modern factories make more with fewer people, and the obvious explanation is robots.</p>
+      <p><strong>What seems obvious:</strong> machines replaced workers, so output keeps climbing while jobs disappear.</p>
+      <p><strong>The long run supports that.</strong> Factory employment peaked in 1979, and output today is far higher with millions fewer workers.</p>
+      <p><strong>The last 15 years don't.</strong> Between 2010 and 2025, manufacturing employment grew 9.4% while real output grew only 5.1%. The Cleveland Fed traces the change to the mid-2000s, when manufacturing productivity stopped keeping up with the rest of the economy. If robots were taking over, productivity should be soaring. It isn't.</p>
+
+      <div class="aside">
+        <p><strong>Huh, why?</strong> The best answer I found comes from MIT. Julie Shah, a robotics professor, and Ben Armstrong co-direct MIT's Work of the Future Initiative. Their research cuts against the whole "robots are coming" story:</p>
+        <ul>
+          <li><strong>Barely anyone uses robots.</strong> Slightly less than 10% of U.S. manufacturers have deployed industrial robots, because they're hard to design for, hard to staff and expensive to integrate.</li>
+          <li><strong>Firms that automate tend to hire more.</strong> Armstrong reports that companies investing in robots or advanced software end up more profitable <em>and</em> employ more people.</li>
+          <li><strong>The jobs change shape.</strong> Shah describes a worker who, once robots took over the tedious parts, could oversee several machines and spend about 20% of his time figuring out how to improve the line.</li>
+        </ul>
+        <p>They call this <strong>"positive-sum automation"</strong>: robots designed to work <em>with</em> people. Much of Shah's own research is about making robots safe and flexible enough to share a factory floor with humans, because a robot that can't be trusted near people can't be used in most real factories.</p>
+      </div>
+
+      <p><strong>So the honest version:</strong> robots aren't the main reason factory jobs are hard to bring back. If anything, American factories may have <em>too little</em> useful automation.</p>
+      <p><strong>Why this matters for the rest of the article.</strong> As the country tries to build battery, solar and grid-equipment factories here, automation like Shah's is what could make that work without a 1950s-size workforce. That raises an open question: if the new factories need fewer people, what happens to the jobs promises attached to them? Either way, a modern factory runs on something even more important than workers: <strong>electricity</strong>.</p>
+    </div>
+
+    <!-- ===================== MYTH 2 ===================== -->
+    <div class="prose">
+      <h2 id="demand">2. "Electricity demand is flat, so the grid is fine"</h2>
+      <span class="tag">Demand</span>
+      <p><strong>What seems obvious:</strong> LED bulbs and efficient appliances mean we use less power every year, so the grid just needs maintenance.</p>
+      <p><strong>That was true for a long time.</strong> From 2005 to 2019, U.S. electricity demand grew about 0.1% a year, which is basically flat. Then it woke up: from 2020 to 2025 it grew about 1.7% a year, driven mostly by data centers. U.S. power use set records in 2024 and 2025 and is forecast to set more in 2026 and 2027.</p>
+      <p><strong>Who's plugging in?</strong></p>
+      <ul>
+        <li><strong>Data centers.</strong> The International Energy Agency expects them to account for roughly half of U.S. demand growth for the rest of the decade.</li>
+        <li><strong>Factories.</strong> EIA's forecast names both data centers and increased manufacturing as the drivers of electricity sales growth.</li>
+        <li><strong>Everything going electric:</strong> cars, heating and industrial equipment that used to burn fuel directly.</li>
+      </ul>
+
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>Why "just 1.7%" is a big deal</h3>
+        <p>Small growth rates compound. If demand grows by a fraction <i>r</i> each year, it doubles when (1 + <i>r</i>)<sup><i>n</i></sup> = 2. Solving for the number of years <i>n</i>:</p>
+        <math display="block">
+          <mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mn>2</mn></mrow><mrow><mi>ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow></mfrac><mo>≈</mo><mfrac><mn>70</mn><mtext>percent growth</mtext></mfrac></mrow>
+        </math>
+        <div class="worked">0.1% a year → ln 2 / ln 1.001 ≈ 693 years to double<br>1.7% a year → ln 2 / ln 1.017 ≈ 41 years<br>2.0% a year → ln 2 / ln 1.020 ≈ 35 years</div>
+        <p><strong>Sanity check:</strong> the shortcut gives 70 / 1.7 ≈ 41 and 70 / 2 = 35, matching the exact answers. It's called the "rule of 70," and it works because ln 2 ≈ 0.693 and ln(1 + <i>r</i>) ≈ <i>r</i> when <i>r</i> is small.</p>
+      </div>
+
+      <p><strong>Florida's version.</strong> Florida's biggest electricity user isn't industry. It's us: homes use 54% of the state's electricity, among the largest shares of any state, because nearly every household runs air conditioning on electricity. Florida also keeps adding people every year. So the grid has to do two things at once: grow, and survive the next hurricane.</p>
+    </div>
+
+    <!-- ===================== MYTH 3 ===================== -->
+    <div class="prose">
+      <h2 id="grid">3. "Florida's grid is fragile"</h2>
+      <span class="tag">The grid</span>
+      <p><strong>What seems obvious:</strong> every storm knocks out power, so the grid must be weak.</p>
+      <p><strong>How outages are measured.</strong> Utilities report SAIDI (System Average Interruption Duration Index): the total time the average customer is without power in a year. They report it two ways, with and without "major events" like hurricanes.</p>
+      <p><strong>On a normal day the grid is very reliable.</strong> Without major events, U.S. customers average about two hours of interruptions a year. Florida beats that: excluding major storms, the average Florida customer loses power for just 65 to 70 minutes a year. Even counting storms, a quiet hurricane year like 2025 totaled only 72.7 minutes.</p>
+    </div>
+
+    <figure class="fig zoom">
+      <span class="zoom-hint">tap to enlarge</span>
+      <p class="fig-title">Hurricanes cause almost all of Florida's time without power</p>
+      <p class="fig-sub">Hours without power for the average Florida customer, per year. Grey = normal days; blue = major events.</p>
+      <div data-chart="fl-outages"></div>
+      <figcaption><b>Figure 1. Normal days are a thin grey sliver.</b> Without storms, Floridians lose about an hour of power a year. In storm years, the blue part takes over: Hurricane Irma pushed 2017 to about 45 hours, and Helene and Milton pushed 2024 to almost 25. That's why "is the grid fragile?" really means "how does it handle hurricanes?"
+        <span class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_11_04.html">EIA Electric Power Annual, Table 11.4</a> (SAIDI, IEEE method)</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>What "about an hour a year" means</h3>
+        <p>A year has 365 × 24 = 8,760 hours. In 2025, the average Florida customer lost 65.4 minutes on normal days:</p>
+        <div class="worked">65.4 min ÷ 60 ≈ 1.09 hours<br>1.09 ÷ 8,760 ≈ 0.012% of the year without power<br>→ the lights were on about 99.99% of the time</div>
+        <p>In 2017, Irma pushed the total to 2,693.2 minutes, or about 45 hours. That's still about 99.5% of the year, but 45 hours without AC in a Florida September is a very different thing from one hour spread across a year.</p>
+      </div>
+
+      <p><strong>Storms are the whole story.</strong> In 2024, U.S. customers averaged 11 hours without power, nearly twice the previous decade's average, and Hurricanes Beryl, Helene and Milton caused 80% of those hours. Milton alone left 3.4 million Florida customers in the dark. In 2022, Hurricane Ian left over 2.6 million Floridians without power, some for more than two weeks.</p>
+    </div>
+
+    <figure class="fig zoom">
+      <span class="zoom-hint">tap to enlarge</span>
+      <p class="fig-title">Normal-day outages have been shrinking</p>
+      <p class="fig-sub">Minutes without power per Florida customer per year, excluding major events</p>
+      <div data-chart="fl-normal-days"></div>
+      <figcaption><b>Figure 2. The quiet improvement.</b> Zoom in on just the grey part of Figure 1 and there's a trend: about 83 minutes in 2016, about 65 in 2025. A year-to-year dip can be luck, but a steady slide over a decade looks like the hardening work (stronger poles, buried lines, smarter switches) paying off. The axis doesn't start at zero, which makes the change look bigger: it's a drop of about a fifth.
+        <span class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_11_04.html">EIA Electric Power Annual, Table 11.4</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <p><strong>What "redundancy" actually means.</strong> Grid engineers plan around a rule called <strong>N-1</strong>: the system should keep running if any one major part fails, like a line, a transformer or a power plant. Power simply reroutes through other paths, the way traffic detours around a closed road. A hurricane breaks the rule's assumption, because it takes out hundreds of parts at once, mostly the small neighborhood lines and poles at the very end of the network.</p>
+      <p><strong>Florida's fixes so far:</strong></p>
+      <ul>
+        <li><strong>Hardening and undergrounding.</strong> FPL says nearly all main power lines serving critical facilities like hospitals and 911 centers are now hardened or underground.</li>
+        <li><strong>Mutual aid.</strong> Utilities lend each other crews. After Hurricane Isaias hit the Panhandle this October, utilities from across the state sent crews to help a Northwest Florida cooperative. It works the other way too: Florida crews headed north during Winter Storm Fern in January.</li>
+        <li><strong>Faster restoration.</strong> At one point after Isaias, about 332,000 FPL customers were without power. Within days, most were back on.</li>
+      </ul>
+      <p><strong>So the honest version:</strong> Florida's grid is strong on normal days and gets hit hard in hurricanes. That makes resilience a specific engineering problem: what to bury, what to strengthen, how fast to restore. Each answer has a price tag, which shows up on our bills.</p>
+    </div>
+
+    <!-- ===================== MYTH 4 ===================== -->
+    <div class="prose">
+      <h2 id="clean-energy">4. "Florida can't really do clean energy"</h2>
+      <span class="tag">Energy</span>
+      <p><strong>What the textbook said.</strong> Florida has 85% of the best solar potential in the country. Fast-growing "super trees" might fuel power plants. Cow manure could make electricity. Big wind farms won't work here, but wave and tidal power might. Let's check each one, but first, a detour that turned out to explain everything.</p>
+
+      <h3>Flagler's coal and today's gas</h3>
+      <p>Henry Flagler, co-founder of Standard Oil, built Florida's railroad and hotel empire. His Hotel Ponce de Leon in St. Augustine, which opened in 1888, was one of the first buildings in the country wired for electricity, set up by his friend Thomas Edison. The power came from steam engines turning generators, and the boilers burned coal. Florida has no coal mines, so every ton was shipped in.</p>
+      <p>I assumed today's reliance on gas went all the way back to that era. <strong>It doesn't. It's about twenty years old.</strong></p>
+    </div>
+
+    <figure class="fig zoom">
+      <span class="zoom-hint">tap to enlarge</span>
+      <p class="fig-title">Florida swapped coal and oil for natural gas in twenty years</p>
+      <p class="fig-sub">Share of electricity generated in Florida, by fuel (nuclear, solar and others not shown)</p>
+      <div data-chart="fuel-shift"></div>
+      <figcaption><b>Figure 3. An energy transition almost nobody noticed.</b> In 2002, coal and gas each made about a third of Florida's electricity and oil made a sixth. By 2022, gas made three-quarters. Between 2008 and 2018, Florida added nearly 16 gigawatts of gas power plants, more than any other state.
+        <span class="src">Source: EIA, <a href="https://www.eia.gov/todayinenergy/detail.php?id=60221">Florida's electricity generation mix is changing</a> (2023) and <a href="https://www.eia.gov/todayinenergy/detail.php?id=41233">Natural gas-fired generation has grown in Florida</a> (2019)</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>That was a real energy transition, and it already cut emissions: burning gas releases roughly half the CO₂ of coal for the same electricity. Gas won because fracking made it cheap, the old coal and oil plants needed replacing anyway, and gas plants can ramp up quickly for the 4 p.m. air conditioning peak.</p>
+
+      <h3>Where the gas comes from, and what we send back</h3>
+      <p>Florida produces almost none of its own gas. It has very limited reserves, and drilling off Florida's coast has been banned since the 1990s. The first big pipeline arrived in 1959, carrying gas from Texas and Louisiana. Today three major pipelines feed the state: Florida Gas Transmission; Gulfstream, which runs <em>under</em> the Gulf from Alabama and Mississippi; and Sabal Trail, a 515-mile line from Alabama that opened in 2017. The gas in them comes from the Gulf Coast, East Texas and even the Marcellus shale in Pennsylvania.</p>
+      <p>This is the weak spot: a peninsula fed by a few pipelines. EIA has warned that Florida's geographic isolation can cause delivery problems if pipelines fill up or get disrupted. Before Sabal Trail, FPL worried about depending on just two pipelines that one hurricane could hit.</p>
+      <p><strong>And what does Florida send the world?</strong> I assumed oranges. Florida exported a record $78.9 billion of goods in 2025, and $72.2 billion of that was manufactured products. The biggest category was transportation equipment like aircraft parts (aerospace is huge here), then computers and electronics, then chemicals. Farms matter, but the export economy is mostly factories, which ties back to section 1.</p>
+
+      <h3>Checking the textbook</h3>
+    </div>
+
+    <div class="prose">
+      <table class="article-table">
+        <thead><tr><th scope="col">The textbook said</th><th scope="col">What happened</th></tr></thead>
+        <tbody>
+          <tr><td>Sunshine is a huge opportunity</td><td>FPL now runs about 8,826 MW of solar. Florida as a whole passed 15 GW in 2025 and is expected to pass 30 GW by 2030.</td></tr>
+          <tr><td>Big wind farms aren't viable</td><td>Still true on land. A 2024 law now bans wind turbines in state waters, which reach 3 nautical miles out on the Atlantic and 9 on the Gulf.</td></tr>
+          <tr><td>"Super trees" could fuel utilities</td><td>The eucalyptus research continued, but the plantations (over 18,000 acres) mostly supply mulch and pulp, not power plants.</td></tr>
+          <tr><td>Farm digesters make clean power</td><td>They work, but they capture methane from <em>manure</em>. Cow burps are the bigger source, and you can't put a lid on a cow.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>Checking the textbook's numbers</h3>
+        <p><strong>Solar "potential"</strong> is sunlight energy per square meter per day, often called peak sun hours. NREL's National Solar Radiation Database puts Florida at about 5.35 kWh/m²/day and Arizona, the heart of the desert Southwest, at about 6.57:</p>
+        <div class="worked">5.35 ÷ 6.57 ≈ 0.81 → Florida gets about 81% of the best U.S. sunlight</div>
+        <p>That's close to the textbook's 85%. Florida loses a little to humidity and afternoon clouds.</p>
+        <p><strong>The farm digesters</strong> were said to make 237,000 kWh a year, "enough to power about twenty homes":</p>
+        <div class="worked">237,000 kWh ÷ 20 homes ≈ 11,850 kWh per home per year</div>
+        <p><strong>Sanity check:</strong> a typical Florida home uses roughly 1,000 kWh a month, or about 12,000 a year, mostly for AC. The textbook's math holds up.</p>
+      </div>
+
+      <p><strong>Solar's limit is the evening.</strong> Even after all that growth, only about 12% of Florida's electricity came from renewables in 2025, almost all of it solar, up from about 8% the year before. Natural gas still made roughly three-quarters. The sun sets right when people get home and the AC is still running hard. That's why FPL is adding over 2.2 GW of batteries in 2026 and 2027, and plans to lift its own solar share from 11% in 2025 to 26% by 2035.</p>
+
+      <h3>The nuclear plants I didn't know about</h3>
+      <p>Florida has two nuclear plants, Turkey Point near Miami and St. Lucie near Fort Pierce, and nuclear supplies about 11% of the state's electricity. They aren't new: St. Lucie Unit 1 has run since 1976. In August, three of its control rods (the parts that absorb neutrons to slow the reaction) dropped into the core on their own, so operators shut the reactor down by hand. That was the correct procedure. Regulators classified it as a non-emergency, and all systems responded normally. It ended a 635-day run without an unplanned outage.</p>
+      <p>Bill Gates's nuclear company, TerraPower, isn't in Florida. Its first Natrium reactor started construction in Kemmerer, Wyoming, on April 23, 2026, next to a retiring coal plant, and is expected to be finished in 2030. It's the same move as Florida's coal-to-gas switch, one step further: reuse an old plant's site and grid connection for something cleaner.</p>
+      <p><strong>So the honest version:</strong> Florida <em>did</em> change, faster than almost any state. It changed mostly from coal and oil to gas. The open question is whether it can make a second switch, from gas toward solar, batteries and nuclear, without losing the reliability that matters most in hurricane season.</p>
+    </div>
+
+    <!-- ===================== MYTH 5 ===================== -->
+    <div class="prose">
+      <h2 id="climate">5. "Climate change is either the end of the world or a hoax"</h2>
+      <span class="tag">Climate</span>
+      <p><strong>What seems obvious:</strong> you have to pick one of two camps.</p>
+      <p><strong>Bill Gates picked neither.</strong> He has spent years working toward zero emissions through his energy investments. In October 2025, before the UN climate summit in Brazil, he published a 17-page memo called <a href="https://www.gatesnotes.com/home/home-page-topic/reader/three-tough-truths-about-climate"><em>Three tough truths about climate</em></a>. His three truths: climate change is serious but won't end civilization, temperature isn't the best measure of progress, and health and prosperity are the best defense against a warming world. His main goal, in his words, should be "to prevent suffering" for people in the toughest conditions in the poorest countries.</p>
+      <p>That's the same point that pulled me into this topic: the people with the least are hit hardest. Gates still says every tenth of a degree matters, because a stable climate makes it easier to improve people's lives.</p>
+      <p><strong>Not everyone agreed, and that's worth seeing.</strong> Gates predicted it himself: people who think climate isn't important won't like the memo, and neither will people who think it's apocalyptic. Columbia economist Jeffrey Sachs argued there's no reason to pit fighting poverty against cutting emissions. TIME reported that many climate scientists pushed back, worried the memo would be read as a retreat.</p>
+      <p><strong>How this connects to Florida.</strong> A Florida grid that stays on during hurricanes protects people <em>now</em>, whatever happens to global temperature. A cleaner grid lowers emissions <em>later</em>. The best solutions do both: a battery that stores midday solar for the evening peak also keeps the lights on when a pipeline is squeezed. Florida's coal-to-gas switch is a real example of cutting emissions without anyone sacrificing reliability. The question is how to take the next step.</p>
+      <p>I'm not going to pick a side between Gates and his critics. Both agree the problem is real. They disagree about which tools come first, and that's an argument you can actually settle with evidence.</p>
+    </div>
+
+    <!-- ===================== PEOPLE ===================== -->
+    <div class="prose">
+      <h2 id="people">The best solution has to work with people</h2>
+      <span class="tag">Engineering meets politics</span>
+      <p>I put politics last in my notes on purpose. Every fix in this article is an engineering idea first, but it only happens if it gets through permits, budgets, courts and the people who live next to it. A solution that's best on paper but fights the public usually loses. Four examples:</p>
+      <p><strong>PortMiami took fifteen years to plug in.</strong> Cruise ships idling at the dock burn fuel to power what amounts to a small city. Miami first discussed "shore power," letting docked ships plug into the grid, as early as 2009. It launched in 2024 after the county spent $125 million, as a partnership among the county, five cruise companies and FPL. The technology was never the hard part. Getting everyone to share the cost was.</p>
+      <p><strong>Paying ranchers to hold water.</strong> Rick Scott's letter called for public-private partnerships that keep "land on the tax rolls and agriculture in business." Florida's Dispersed Water Management program does exactly that. Since 2005, the South Florida Water Management District has paid or partnered with landowners to store excess rainwater on their property instead of draining it. The rancher keeps the land, the state gets storage, and Lake Okeechobee gets less polluted runoff.</p>
+      <p><strong>Pipelines and permits.</strong> Even Sabal Trail, built to make Florida's gas supply more reliable, ended up in court. A federal court ruled that regulators should have estimated the greenhouse gas emissions from burning the gas the pipeline would carry. The pipeline kept running after regulators issued a new environmental review.</p>
+      <p><strong>The wind ban.</strong> Supporters of the 2024 law said offshore wind isn't practical in Florida anyway and raised concerns about beaches and marine life. Opponents, including some legislators, argued technology improves and the state shouldn't rule it out ahead of time. Both sides agreed wind doesn't work in Florida <em>today</em>. They disagreed about the future.</p>
+      <p><strong>And speed cuts both ways.</strong> Federal regulators finished their safety review of Gates's Wyoming reactor ahead of schedule and under budget. Then in September, TerraPower and its main construction contractor, Bechtel, parted ways after failing to agree on the next phase. Permits are one hurdle. Actually building a first-of-its-kind plant is another.</p>
+      <p>The pattern I see: the best energy projects aren't only the best-engineered ones. They're the ones where the people paying, the people living nearby and the people approving can all say yes.</p>
+
+      <!-- ===================== HOPEFUL ===================== -->
+      <h2 id="hopeful">Why I'm still hopeful</h2>
+      <p><strong>Florida has already done the hard thing once.</strong> In twenty years it moved most of its electricity off coal and oil. Hardly anyone noticed, because the lights stayed on. That's proof a big energy shift can happen without drama.</p>
+      <p><strong>The textbook's optimism was partly right.</strong> Solar went from a line in a school reading to a major part of the grid. Not every idea panned out (RIP super trees), but the best one did, at scale.</p>
+      <p><strong>Normal days keep getting better.</strong> Outage minutes on ordinary days fell by about a fifth in a decade. That's thousands of unglamorous fixes adding up.</p>
+      <p><strong>Robots aren't the villain.</strong> The MIT research suggests automation done well can mean more jobs and better ones. The real limit is how hard it is to use well.</p>
+      <p><strong>The disagreements are about tools, not goals.</strong> Gates and his critics, wind supporters and opponents, Scott's letter and today's Everglades projects all want a Florida that's affordable, reliable and livable. They argue about the route, and routes can be tested with data.</p>
+      <p><strong>Our neighbors are connected to us.</strong> Florida crews head north in an ice storm, and crews from the rest of the state help the Panhandle after a hurricane. That's the brother's-keeper idea in action, with bucket trucks.</p>
+
+      <!-- ===================== OPEN QUESTIONS ===================== -->
+      <h2 id="open-questions">What I still don't know</h2>
+      <ul>
+        <li>How much would it cost to bury more of Florida's power lines, and who should pay: everyone, or the areas that benefit?</li>
+        <li>Can batteries cover Florida's evening peak, especially after a hurricane when the sun is out but the gas supply is strained?</li>
+        <li>Will advanced nuclear like Gates's Natrium ever make sense in a hurricane state?</li>
+        <li>How much do Florida's own exports, from aircraft parts to electronics, depend on cheap, reliable electricity?</li>
+        <li>Scott's letter also asked about water, land and the Everglades. That's deep dive #3.</li>
+      </ul>
+
+      <!-- ===================== SOURCES ===================== -->
+      <h2 id="sources">Sources</h2>
+      <p class="notice">Outage data from EIA's Electric Power Annual, pulled November 30, 2026.</p>
+      <ul class="sources-list">
+        <li>EIA, <a href="https://www.eia.gov/electricity/annual/html/epa_11_04.html">SAIDI values by state</a> (Electric Power Annual, Table 11.4); <a href="https://www.eia.gov/todayinenergy/detail.php?id=66744">Hurricanes in 2024 led to the most hours without power in 10 years</a>; <a href="https://www.eia.gov/todayinenergy/detail.php?id=61303">Power interruptions in 2022</a></li>
+        <li>EIA, <a href="https://www.eia.gov/todayinenergy/detail.php?id=60221">Florida's electricity generation mix is changing</a> (2023); <a href="https://www.eia.gov/todayinenergy/detail.php?id=41233">Gas-fired generation has grown in Florida</a> (2019); <a href="https://www.eia.gov/state/?sid=FL">Florida state profile</a></li>
+        <li>EIA, <a href="https://www.eia.gov/todayinenergy/detail.php?id=67344">Electricity demand growth and data centers</a> (2026); <a href="https://www.eia.gov/todayinenergy/detail.php?id=31972">Sabal Trail pipeline</a> (2017); <a href="https://www.eia.gov/todayinenergy/detail.php?id=14251">Petroleum's share of Florida's mix dwindles</a> (2013)</li>
+        <li>Florida renewable share: 2025 from <a href="https://transanchor.web.app/us-electricity-map/florida">EIA-923 totals compiled by Transanchor</a>; 2024 from <a href="https://www.americashealthrankings.org/explore/measures/Electricity_Generation/FL">America's Health Rankings</a> (EIA SEDS)</li>
+        <li>ITIF, <a href="https://itif.org/publications/2026/08/18/us-manufacturing-employment-growing-faster-than-output-thats-a-problem/">Manufacturing employment is growing faster than output</a> (2026); Cleveland Fed, <a href="https://www.clevelandfed.org/publications/economic-commentary/ec-202621-trends-in-manufacturing-in-the-united-states">Trends in manufacturing in the United States</a> (2026); <a href="https://www.advisorperspectives.com/commentaries/2026/10/26/manufacturing-production-improving-employment-not">Advisor Perspectives</a> (2026)</li>
+        <li>MIT, <a href="https://news.mit.edu/2023/3-questions-automation-and-good-jobs-can-co-exist-0317">How automation and good jobs can co-exist</a> (Shah and Armstrong); MIT Sloan, <a href="https://mitsloan.mit.edu/ideas-made-to-matter/how-companies-can-pursue-positive-sum-automation">Positive-sum automation</a></li>
+        <li>IEA via <a href="https://www.axios.com/2026/02/06/data-centers-dominate-rising-us-demand">Axios</a> (2026); <a href="https://www.publicpower.org/node/31195">American Public Power Association</a> on EIA's forecast; <a href="https://www.thestar.com.my/tech/tech-news/2026/07/08/us-power-use-to-beat-record-highs-in-2026-and-2027-as-ai-use-surges-eia-says">Reuters</a> (2026)</li>
+        <li>FPL, <a href="https://newsroom.fpl.com/Florida-quietly-reaches-peak-hurricane-season-FPL-urges-Floridians-to-stay-ready">storm readiness</a> and <a href="https://newsroom.fpl.com/Florida-Power-Lights-investments-in-solar-deliver-more-than-1-3-billion-in-customer-savings">solar</a> (2026); <a href="https://www.energy-storage.news/?p=74139">Energy-Storage.news</a> on FPL batteries; <a href="https://www.wlrn.org/environment/2026-09-30/byron-donalds-says-solar-power-is-a-fad-but-florida-utilities-are-expanding-its-use">WLRN</a> on Florida's mix and FPL's plan (2026); Southern Alliance for Clean Energy, <a href="https://cleanenergy.org/wp-content/uploads/Solar-in-the-Southeast-Ninth-Edition-Report-2026.pdf">Solar in the Southeast</a> (2026)</li>
+        <li>Hurricane Isaias: <a href="https://www.newsfromthestates.com/node/432194">Florida Phoenix</a>, <a href="https://cbs12.com/features/the-wellness-experience/photos/more-than-332000-fpl-customers-remain-without-power-after-isaias">CBS12</a>; Winter Storm Fern: <a href="https://www.yahoo.com/news/articles/winter-storm-fern-spreads-florida-151917169.html">Tallahassee Democrat</a></li>
+        <li>Flagler and the Ponce de Leon: Leslee Keys, <a href="https://muse.jhu.edu/books/9780813048963/9780813048963-14.pdf"><em>Hotel Ponce de Leon</em></a> (University Press of Florida, 2015); <a href="https://www.moas.org/The-Ponce-de-Leon-Hotel-1-6744.html">Museum of Arts and Sciences</a></li>
+        <li>Gas supply: <a href="https://rbnenergy.com/daily-posts/blog/northeast-gas-pulled-south-florida-power-plants-and-sabal-trail-0">RBN Energy</a>; <a href="https://rbnenergy.com/daily-posts/blog/new-florida-interstate-pipelines-drive-new-demand">RBN Energy</a>; <a href="https://www.floridapsc.com/pscfiles/website-files/PDF/Publications/Consumer/Brochure/NaturalGasbrochure.pdf">Florida Public Service Commission</a>; <a href="https://www.bicmagazine.com/industry/pipelines/the-sabal-trail-pipeline-continues-to-face-court-challenges-/">BIC Magazine</a> on the Sabal Trail case</li>
+        <li>Exports: <a href="https://ustr.gov/countries-regions/united-states-trade-data/florida">USTR Florida trade data</a> (2025)</li>
+        <li>Wind law: <a href="https://www.flsenate.gov/Laws/Statutes/2024/377.708">Florida Statutes 377.708</a>; <a href="https://electrek.co/2024/03/05/florida-wind-turbine-ban/">Electrek</a>; <a href="https://wusf.org/politics-issues/2024-03-08/bill-prevents-offshore-wind-energy-headed-to-desantis">WUSF</a> (2024)</li>
+        <li>Super trees: <a href="https://programs.ifas.ufl.edu/plant-breeding/forest-species">UF/IFAS forest species program</a>; solar potential: <a href="https://nsrdb.nrel.gov/">NREL National Solar Radiation Database</a></li>
+        <li>Nuclear: <a href="https://wptv.com/news/treasure-coast/region-st-lucie-county/saint-lucie-nuclear-power-plant-unit-1-manually-shut-down-after-3-control-rods-drop-into-reactor-core">WPTV</a> and <a href="https://www.nukeworker.com/forum/index.php?msg=227570">NukeWorker</a> on St. Lucie (Aug 2026); <a href="https://www.terrapower.com/TerraPower-Commences-Construction-on-Americas-First-Utility-Scale-Advanced-Nuclear-Power-Plant">TerraPower</a>, <a href="https://www.energy.gov/ne/articles/nrc-issues-construction-permit-terrapowers-natrium-advanced-reactor">DOE</a>, <a href="https://ans.org/news/tag-natrium">American Nuclear Society</a> on Natrium (2026)</li>
+        <li>Bill Gates, <a href="https://www.gatesnotes.com/home/home-page-topic/reader/three-tough-truths-about-climate">Three tough truths about climate</a> (Oct 2025); coverage and responses: <a href="https://www.ctvnews.ca/climate-and-environment/article/climate-change-wont-end-civilization-bill-gates/">CTV News</a>, <a href="https://www.axios.com/2025/10/28/gates-un-climate-summit">Axios</a>, <a href="https://www.pbs.org/newshour/science/bill-gates-calls-for-climate-fight-to-shift-focus-from-curbing-emissions-to-reducing-human-suffering">PBS NewsHour</a>, <a href="https://time.com/7330386/bill-gates-climate-memo/">TIME</a></li>
+        <li>PortMiami shore power: <a href="https://miamidade.gov/portmiami/shore-power.asp">Miami-Dade County</a>, <a href="https://www.npr.org/2024/06/18/nx-s1-5010693/in-miami-cruise-ships-turn-off-their-engines-and-plug-in-to-help-the-environment">NPR</a> (2024), <a href="https://news.yahoo.com/cruise-lines-mayor-shore-power-214434588.html">Miami Herald</a>; Dispersed Water Management: <a href="https://SFWMD.gov/sites/default/files/documents/jtf_dispersed_water_mgmt.pdf">South Florida Water Management District</a></li>
+        <li>Assigned economics course reading: letter from Gov. Rick Scott; textbook passage on Florida renewable energy</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- The click-to-enlarge viewer. Empty until a figure is clicked. -->
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <div class="lightbox-stage"></div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">
+      <span>Jared Bridgewater · Written between study sessions</span>
+      <span><a href="index.html">Logbook</a> · <a href="archive.html">Archive</a> · <a href="https://github.com/GubbGub">GitHub</a></span>
+      <p class="rights">Code and writing are free to share with credit. Artwork © 2026 Jared Bridgewater, all rights reserved. <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/LICENSE.md">License</a></p>
+    </div>
+  </footer>
+
+  <script src="energy-data.js?v=2026-11-30a"></script>
+  <script src="charts.js?v=2026-11-30a"></script>
+  <script src="energy-charts.js?v=2026-11-30a"></script>
+  <script src="site.js?v=2026-11-30a"></script>
+</body>
+</html>

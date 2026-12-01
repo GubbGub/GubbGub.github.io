@@ -10,8 +10,9 @@
    both languages live in WORDS below. */
 
 (function () {
-  var D = window.TARIFF_DATA;
-  if (!D) return;
+  // LEARN: other article pages load this file too, for the shared drawing helpers and the
+  // click-to-enlarge viewer. On those pages there's no tariff data, so D is just empty.
+  var D = window.TARIFF_DATA || {};
 
   var NS = "http://www.w3.org/2000/svg";
   var W = 720;                         // LEARN: the viewBox width. The SVG scales to fit its box.
@@ -161,6 +162,9 @@
 
     if (o.extra) o.extra(svg, x, y, indexOf);
   }
+
+  // Share the helpers so other articles' chart files (like energy-charts.js) can use them.
+  window.CHART_KIT = { el: el, add: add, tip: tip, point: point, newSvg: newSvg, lineChart: lineChart, W: W, WORDS: WORDS };
 
   /* ================= THE CHARTS ================= */
   var CHARTS = {};
