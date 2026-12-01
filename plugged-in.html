@@ -81,7 +81,7 @@
       <p>I couldn't stop wondering: <strong>did any of it happen?</strong> So this article checks what the textbook predicted against what the data shows today.</p>
       <p>It turned into something bigger than I expected. Energy is where electrical engineering, economics and politics meet. One engineering fix, like a better battery or a stronger power line, can cut emissions, lower bills and keep a hospital running through a hurricane, all at once.</p>
       <p>It's deeper than statistics, though. James Stockdale shaped a lot of how I think about responsibility, and one of his ideas is that we are our brothers' keepers. Someone in Tallahassee doesn't usually think of someone in Miami as their neighbor, but they share one grid, one pipeline network and one hurricane season. Bill Gates makes the same point about the whole world: the people hit hardest by a warming climate are usually the ones who did the least to cause it. You can't help with something you don't understand, so this is me trying to do just that, and hopefully you'll come along.</p>
-      <p>Same disclaimers as my <a href="tariffs.html">first deep dive</a>: I'm a high school senior, not an expert. I'm not arguing for a party, a governor or a policy. I'm trying to see how the machine works.</p>
+      <p>Same disclaimers as my <a href="tariffs.html">first deep dive</a>: I'm a high school senior, not an expert. I'm not arguing for a party, a governor or a policy. I'm trying to see how the machine works. And if watts, kilowatt-hours or BTUs are fuzzy, there's a <a href="#units">plain-English guide to the units</a> at the bottom.</p>
     </div>
 
     <!-- ===================== MYTH 1 ===================== -->
@@ -179,6 +179,7 @@
 
     <div class="prose">
       <p><strong>What "redundancy" actually means.</strong> Grid engineers plan around a rule called <strong>N-1</strong>: the system should keep running if any one major part fails, like a line, a transformer or a power plant. Power simply reroutes through other paths, the way traffic detours around a closed road. A hurricane breaks the rule's assumption, because it takes out hundreds of parts at once, mostly the small neighborhood lines and poles at the very end of the network.</p>
+      <p><strong>Wait, isn't FPL <em>the</em> power company?</strong> It's the biggest, not the only one. FPL serves about 6 million of Florida's roughly 11.7 million electric customers. Everyone else gets power from Duke Energy Florida, Tampa Electric, city-owned utilities like Orlando's OUC and Jacksonville's JEA, or rural cooperatives like the one Hurricane Isaias hit in the Panhandle. Florida has more than 30 electric utilities in all. I use FPL as the example a lot because it's the largest and publishes the most, but the same ideas apply to all of them.</p>
       <p><strong>Florida's fixes so far:</strong></p>
       <ul>
         <li><strong>Hardening and undergrounding.</strong> FPL says nearly all main power lines serving critical facilities like hospitals and 911 centers are now hardened or underground.</li>
@@ -241,7 +242,7 @@
       <table class="article-table">
         <thead><tr><th scope="col">The textbook said</th><th scope="col">What happened</th></tr></thead>
         <tbody>
-          <tr><td>Sunshine is a huge opportunity</td><td>FPL now runs about 8,826 MW of solar. Florida as a whole passed 15 GW in 2025 and is expected to pass 30 GW by 2030.</td></tr>
+          <tr><td>Sunshine is a huge opportunity</td><td>FPL, the state's biggest utility, now runs about 8,826 MW of solar. Counting every utility and every rooftop, Florida as a whole passed 15 GW in 2025 and is expected to pass 30 GW by 2030.</td></tr>
           <tr><td>Big wind farms aren't viable</td><td>Still true on land. A 2024 law now bans wind turbines in state waters, which reach 3 nautical miles out on the Atlantic and 9 on the Gulf.</td></tr>
           <tr><td>"Super trees" could fuel utilities</td><td>The eucalyptus research continued, but the plantations (over 18,000 acres) mostly supply mulch and pulp, not power plants.</td></tr>
           <tr><td>Farm digesters make clean power</td><td>They work, but they capture methane from <em>manure</em>. Cow burps, which are methane too, are the bigger source, and you can't put a lid on a cow.</td></tr>
@@ -310,6 +311,23 @@
         <li>Scott's letter also asked about water, land and the Everglades. That's deep dive #3.</li>
       </ul>
 
+      <!-- ===================== UNITS ===================== -->
+      <h2 id="units">The units, from the ground up</h2>
+      <p>Energy writing is full of units that everyone uses and nobody explains. Here they are, starting from zero.</p>
+      <p><strong>Power vs. energy.</strong> These are different things, and mixing them up causes most of the confusion. <em>Power</em> is how fast energy is being used or made, right now. <em>Energy</em> is how much got used or made over some stretch of time. Think of a car: power is like your speed, and energy is like the distance you've driven. A watt is a speed. A watt-hour is a distance.</p>
+      <table class="article-table">
+        <thead><tr><th scope="col">Unit</th><th scope="col">What it means, and for scale</th></tr></thead>
+        <tbody>
+          <tr><td>Watt (W)</td><td>The basic unit of power. A phone charger uses about 5 to 20 watts; a microwave, about 1,000.</td></tr>
+          <tr><td>Kilowatt (kW)</td><td>1,000 watts. A home's central air conditioner draws a few kilowatts while it runs.</td></tr>
+          <tr><td>Megawatt (MW)</td><td>1,000 kilowatts, or a million watts. Many of FPL's solar farms are about 75 MW each.</td></tr>
+          <tr><td>Gigawatt (GW)</td><td>1,000 megawatts, or a billion watts. One of the reactors at St. Lucie is just under 1 GW, so "Florida has 15 GW of solar" means about fifteen big power plants' worth, at noon on a sunny day.</td></tr>
+          <tr><td>Kilowatt-hour (kWh)</td><td>Energy: 1 kilowatt used for 1 hour. Running a 1,000-watt microwave for an hour uses 1 kWh. This is what your power bill counts. A typical Florida home uses roughly 1,000 kWh a month.</td></tr>
+          <tr><td>BTU</td><td>British thermal unit, an old unit of heat: the energy to warm 1 pound of water by 1°F. 1 kWh ≈ 3,412 BTU. Air conditioners are sized in "tons," where 1 ton = 12,000 BTU per hour, the cooling you'd get from melting a ton of ice over a day.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Why capacity isn't production.</strong> When a utility says it has 8,826 MW of solar, that's <em>capacity</em>: how much it could make at full sun. At night it makes nothing, and in the morning and evening it makes less. That's why FPL can have a lot of solar capacity and still get only about 11% of its <em>energy</em> from the sun. Same speed-versus-distance idea: a car that <em>can</em> go 100 mph doesn't cover 2,400 miles a day.</p>
+
       <!-- ===================== SOURCES ===================== -->
       <h2 id="sources">Sources</h2>
       <p class="notice">Outage data from EIA's Electric Power Annual, pulled November 30, 2026.</p>
@@ -326,6 +344,7 @@
         <li>Flagler and the Ponce de Leon: Leslee Keys, <a href="https://muse.jhu.edu/books/9780813048963/9780813048963-14.pdf"><em>Hotel Ponce de Leon</em></a> (University Press of Florida, 2015); <a href="https://www.moas.org/The-Ponce-de-Leon-Hotel-1-6744.html">Museum of Arts and Sciences</a></li>
         <li>Gas supply: <a href="https://rbnenergy.com/daily-posts/blog/northeast-gas-pulled-south-florida-power-plants-and-sabal-trail-0">RBN Energy</a>; <a href="https://rbnenergy.com/daily-posts/blog/new-florida-interstate-pipelines-drive-new-demand">RBN Energy</a>; <a href="https://www.floridapsc.com/pscfiles/website-files/PDF/Publications/Consumer/Brochure/NaturalGasbrochure.pdf">Florida Public Service Commission</a>; <a href="https://www.bicmagazine.com/industry/pipelines/the-sabal-trail-pipeline-continues-to-face-court-challenges-/">BIC Magazine</a> on the Sabal Trail case</li>
         <li>Heat and humidity: NOAA engineering weather data for <a href="https://www.ncei.noaa.gov/pub/data/EngineeringWeatherData_CDROM/engwx/ft_lauderdale_fl.pdf">Fort Lauderdale</a> and <a href="https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KTLH_EWD_IP.pdf">Tallahassee</a>; UF/IFAS, <a href="https://ask.ifas.ufl.edu/publication/FY1026">air conditioning in Florida homes</a>; Florida Climate Center (FSU), <a href="https://climatecenter.fsu.edu/topics/specials/floridas-hot-season">Florida's hot season</a></li>
+        <li>Florida utilities and customer counts: <a href="https://outage-pro.com/outages/florida">Outage-Pro Florida summary</a> and <a href="https://outage-pro.com/outages/utility/florida-power-light-company">FPL summary</a> (Nov 2026); <a href="https://newsroom.fpl.com/Florida-quietly-reaches-peak-hurricane-season-FPL-urges-Floridians-to-stay-ready">FPL</a>; St. Lucie reactor size: <a href="https://www.nukeworker.com/forum/index.php?msg=227570">NukeWorker</a>; FPL solar farm sizes: <a href="https://cleanview.co/power-projects/operating/solar-farms/florida">Cleanview</a></li>
         <li>Exports: <a href="https://ustr.gov/countries-regions/united-states-trade-data/florida">USTR Florida trade data</a> (2025)</li>
         <li>Wind law: <a href="https://www.flsenate.gov/Laws/Statutes/2024/377.708">Florida Statutes 377.708</a>; <a href="https://electrek.co/2024/03/05/florida-wind-turbine-ban/">Electrek</a>; <a href="https://wusf.org/politics-issues/2024-03-08/bill-prevents-offshore-wind-energy-headed-to-desantis">WUSF</a> (2024)</li>
         <li>Super trees: <a href="https://programs.ifas.ufl.edu/plant-breeding/forest-species">UF/IFAS forest species program</a>; solar potential: <a href="https://nsrdb.nrel.gov/">NREL National Solar Radiation Database</a></li>
