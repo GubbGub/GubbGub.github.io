@@ -96,13 +96,13 @@
       <p><strong>Huh, why?</strong> The best answer I found comes from MIT. Julie Shah, a robotics professor, and Ben Armstrong co-direct MIT's Work of the Future Initiative. Their research cuts against the whole "robots are coming" story:</p>
       <ul>
         <li><strong>Barely anyone uses robots.</strong> Slightly less than 10% of U.S. manufacturers have deployed industrial robots, because they're hard to design for, hard to staff and expensive to integrate.</li>
-        <li><strong>Firms that automate tend to hire more.</strong> Armstrong reports that companies investing in robots or advanced software end up more profitable <em>and</em> employ more people.</li>
+        <li><strong>Firms that automate tend to grow.</strong> Armstrong reports that companies investing in robots or advanced software end up more profitable <em>and</em> employ more people overall, because they win more work.</li>
         <li><strong>The jobs change shape.</strong> Shah describes a worker who, once robots took over the tedious parts, could oversee several machines and spend about 20% of his time figuring out how to improve the line.</li>
       </ul>
       <p>They call this <strong>"positive-sum automation"</strong>: robots designed to work <em>with</em> people. Much of Shah's own research is about making robots safe and flexible enough to share a factory floor with humans, because a robot that can't be trusted near people can't be used in most real factories.</p>
 
       <p><strong>So the honest version:</strong> robots aren't the main reason factory jobs are hard to bring back. If anything, American factories may have <em>too little</em> useful automation.</p>
-      <p><strong>Why this matters for the rest of the article.</strong> As the country tries to build battery, solar and grid-equipment factories here, automation like Shah's is what could make that work without a 1950s-size workforce. That raises an open question: if the new factories need fewer people, how many of the new jobs they're often promised to bring will actually show up? Either way, every one of those factories needs something it can't run without: <strong>electricity</strong>.</p>
+      <p><strong>Why this matters for the rest of the article.</strong> As the country tries to build battery, solar and grid-equipment factories here, automation like Shah's is what could make that work without a 1950s-size workforce. That raises a subtler question. An automated factory can grow its total workforce while still needing fewer workers for each battery or solar panel it makes, so a new plant may employ fewer people than an older-style plant of the same size. How many of the jobs these factories are often promised to bring will actually show up? Either way, every one of those factories needs something it can't run without: <strong>electricity</strong>.</p>
     </div>
 
     <!-- ===================== MYTH 2 ===================== -->
@@ -121,9 +121,12 @@
       <div class="math-box">
         <span class="tag">The math</span>
         <h3>Why "just 1.7%" is a big deal</h3>
-        <p>Small growth rates compound. If demand grows by a fraction <i>r</i> each year, it doubles when (1 + <i>r</i>)<sup><i>n</i></sup> = 2. Solving for the number of years <i>n</i>:</p>
+        <p>Small growth rates compound. If demand grows by a fraction <i>r</i> each year, it doubles when (1 + <i>r</i>)<sup><i>n</i></sup> = 2. Take the natural log of both sides and solve for the number of years <i>n</i>:</p>
         <math display="block">
-          <mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mn>2</mn></mrow><mrow><mi>ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow></mfrac><mo>≈</mo><mfrac><mn>70</mn><mtext>percent growth</mtext></mfrac></mrow>
+          <mrow><mi>n</mi><mo>·</mo><mi>ln</mi><mo>&#x2061;</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mspace width="0.25em"/><mn>2</mn></mrow>
+        </math>
+        <math display="block">
+          <mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mspace width="0.25em"/><mn>2</mn></mrow><mrow><mi>ln</mi><mo>&#x2061;</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow></mfrac><mo>≈</mo><mfrac><mn>70</mn><mtext>percent growth</mtext></mfrac></mrow>
         </math>
         <div class="worked">0.1% a year → ln 2 / ln 1.001 ≈ 693 years to double<br>1.7% a year → ln 2 / ln 1.017 ≈ 41 years<br>2.0% a year → ln 2 / ln 1.020 ≈ 35 years</div>
         <p><strong>Sanity check:</strong> the shortcut gives 70 / 1.7 ≈ 41 and 70 / 2 = 35, matching the exact answers. It's called the "rule of 70," and it works because ln 2 ≈ 0.693 and ln(1 + <i>r</i>) ≈ <i>r</i> when <i>r</i> is small.</p>
@@ -182,6 +185,9 @@
         <li><strong>Mutual aid.</strong> Utilities lend each other crews. After Hurricane Isaias hit the Panhandle this October, utilities from across the state sent crews to help a Northwest Florida cooperative. It works the other way too: Florida crews headed north during Winter Storm Fern in January.</li>
         <li><strong>Faster restoration.</strong> At one point after Isaias, about 332,000 FPL customers were without power. Within days, most were back on.</li>
       </ul>
+      <div class="aside">
+        <p><strong>Why not just bury every line?</strong> Buried lines dodge the wind, but they trade it for other problems. A buried cable can only carry as much current as the soil around it can carry heat away. Storm surge is salt water, which attacks underground equipment, so burying a line can swap wind damage for flood damage. A fault you can't see takes longer to find and fix. Long buried AC lines also act like giant capacitors that waste capacity charging and discharging 120 times a second, which is why the longest undersea links run on DC. And burying usually costs several times more than building overhead. So utilities bury the lines that matter most first instead of everything at once.</p>
+      </div>
     </div>
 
     <figure class="fig">
@@ -226,7 +232,7 @@
       <h3>Where the gas comes from, and what we send back</h3>
       <p>Florida produces almost none of its own gas. It has very limited reserves, and drilling off Florida's coast has been banned since the 1990s. The first big pipeline arrived in 1959, carrying gas from Texas and Louisiana. Today three major pipelines feed the state: Florida Gas Transmission; Gulfstream, which runs <em>under</em> the Gulf from Alabama and Mississippi; and Sabal Trail, a 515-mile line from Alabama that opened in 2017. The gas in them comes from the Gulf Coast, East Texas and even the Marcellus shale in Pennsylvania.</p>
       <p>This is the weak spot: a peninsula fed by a few pipelines. EIA has warned that Florida's geographic isolation can cause delivery problems if pipelines fill up or get disrupted. Before Sabal Trail, FPL worried about depending on just two pipelines that one hurricane could hit.</p>
-      <p><strong>And what does Florida send the world?</strong> I assumed oranges. Florida exported a record $78.9 billion of goods in 2025, and $72.2 billion of that was manufactured products. The biggest category was transportation equipment like aircraft parts (aerospace is huge here), then computers and electronics, then chemicals. Farms matter, but the export economy is mostly factories, which ties back to section 1.</p>
+      <p>Those pipelines don't just keep home ACs running. Through the power plants, they also run the factories behind a surprisingly big part of Florida's economy. <strong>So what does Florida send the world?</strong> I assumed oranges. Florida exported a record $78.9 billion of goods in 2025, and $72.2 billion of that was manufactured products. The biggest category was transportation equipment like aircraft parts (aerospace is huge here), then computers and electronics, then chemicals. Farms matter, but the export economy is mostly factories, which ties back to section 1.</p>
 
       <h3>Checking the textbook</h3>
     </div>
@@ -238,7 +244,7 @@
           <tr><td>Sunshine is a huge opportunity</td><td>FPL now runs about 8,826 MW of solar. Florida as a whole passed 15 GW in 2025 and is expected to pass 30 GW by 2030.</td></tr>
           <tr><td>Big wind farms aren't viable</td><td>Still true on land. A 2024 law now bans wind turbines in state waters, which reach 3 nautical miles out on the Atlantic and 9 on the Gulf.</td></tr>
           <tr><td>"Super trees" could fuel utilities</td><td>The eucalyptus research continued, but the plantations (over 18,000 acres) mostly supply mulch and pulp, not power plants.</td></tr>
-          <tr><td>Farm digesters make clean power</td><td>They work, but they capture methane from <em>manure</em>. Cow burps are the bigger source, and you can't put a lid on a cow.</td></tr>
+          <tr><td>Farm digesters make clean power</td><td>They work, but they capture methane from <em>manure</em>. Cow burps, which are methane too, are the bigger source, and you can't put a lid on a cow.</td></tr>
         </tbody>
       </table>
 
@@ -268,7 +274,7 @@
       <p><strong>What seems obvious:</strong> you have to pick one of two camps.</p>
       <p><strong>Bill Gates picked neither.</strong> He has spent years working toward zero emissions through his energy investments. In October 2025, before the UN climate summit in Brazil, he published a 17-page memo called <a href="https://www.gatesnotes.com/home/home-page-topic/reader/three-tough-truths-about-climate"><em>Three tough truths about climate</em></a>. His three truths: climate change is serious but won't end civilization, temperature isn't the best measure of progress, and health and prosperity are the best defense against a warming world. His main goal, in his words, should be "to prevent suffering" for people in the toughest conditions in the poorest countries.</p>
       <p>That's the same point that pulled me into this topic: the people with the least are hit hardest. Gates still says every tenth of a degree matters, because a stable climate makes it easier to improve people's lives.</p>
-      <p><strong>Not everyone agreed, and that's worth seeing.</strong> Gates predicted it himself: people who think climate isn't important won't like the memo, and neither will people who think it's apocalyptic. Columbia economist Jeffrey Sachs argued there's no reason to pit fighting poverty against cutting emissions. TIME reported that many climate scientists pushed back, worried the memo would be read as a retreat.</p>
+      <p><strong>Not everyone agreed, and that's worth seeing.</strong> Gates predicted it himself: people who think climate isn't important won't like the memo, and neither will people who think it's apocalyptic. Columbia economist Jeffrey Sachs argued there's no reason to pit fighting poverty against cutting emissions. TIME reported that many scientists pushed back hard on it.</p>
       <p><strong>How this connects to Florida.</strong> A Florida grid that stays on during hurricanes protects people <em>now</em>, whatever happens to global temperature. A cleaner grid lowers emissions <em>later</em>. The best solutions do both: a battery that stores midday solar for the evening peak also keeps the lights on when a pipeline is squeezed. Florida's coal-to-gas switch is a real example of cutting emissions without anyone sacrificing reliability. The question is how to take the next step.</p>
       <p>I'm not going to pick a side between Gates and his critics. Both agree the problem is real. They disagree about which tools come first, and that's an argument you can actually settle with evidence.</p>
     </div>
