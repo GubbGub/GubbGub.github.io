@@ -853,3 +853,7 @@ figure.zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 3p
 .article-table td:first-child { color: var(--ink); font-weight: 600; width: 34%; }
 .aside ul { margin: 6px 0 14px; padding-left: 1.2em; }
 .aside li + li { margin-top: 6px; }
+
+/* Empty image slots, only visible with ?slots in the address (see site.js) */
+.slot-note { border: 2px dashed var(--line); border-radius: 12px; padding: 48px 20px; text-align: center; font-family: var(--mono); font-size: 13px; color: var(--ink-3); background: var(--surface); }
+.slot-todo { background: color-mix(in srgb, var(--accent) 15%, transparent); border-radius: 4px; padding: 0 4px; }

@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- LEARN: the ?v=... after the file name is a "cache buster". Browsers save copies of files;
        changing this text after editing style.css makes every visitor download the new version. -->
-  <link rel="stylesheet" href="style.css?v=2026-11-30a">
+  <link rel="stylesheet" href="style.css?v=2026-12-07a">
   <script>
     (function () {
       var saved = null;
@@ -84,6 +84,14 @@
       <p>Same disclaimers as my <a href="tariffs.html">first deep dive</a>: I'm a high school senior, not an expert. I'm not arguing for a party, a governor or a policy. I'm trying to see how the machine works. And if watts, kilowatt-hours or BTUs are fuzzy, there's a <a href="#units">plain-English guide to the units</a> at the bottom.</p>
     </div>
 
+    <!-- IMAGE SLOT: drop a photo at images/pi-crews.jpg and this figure appears on its own.
+         Looking for: line crews / bucket trucks restoring power after a Florida hurricane (FEMA or Wikimedia photos are free to use) -->
+    <figure class="fig zoom" id="fig-crews" data-slot="line crews / bucket trucks restoring power after a Florida hurricane (FEMA or Wikimedia photos are free to use)" hidden>
+      <img src="images/pi-crews.jpg" alt="Utility line workers in bucket trucks repairing power lines after a hurricane">
+      <figcaption><b data-fig>After the storm.</b> When a hurricane breaks hundreds of lines at once, crews from across Florida, and often from other states, rebuild them one pole at a time. Section 3 explains why storms, not normal days, decide how reliable a grid feels.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
     <!-- ===================== MYTH 1 ===================== -->
     <div class="prose">
       <h2 id="robots">1. "Robots took the factory jobs"</h2>
@@ -101,6 +109,17 @@
       </ul>
       <p>They call this <strong>"positive-sum automation"</strong>: robots designed to work <em>with</em> people. Much of Shah's own research is about making robots safe and flexible enough to share a factory floor with humans, because a robot that can't be trusted near people can't be used in most real factories.</p>
 
+    </div>
+
+    <!-- IMAGE SLOT: drop a photo at images/pi-cobot.jpg and this figure appears on its own.
+         Looking for: a collaborative robot (cobot) next to a person on a factory floor (MIT News or Wikimedia) -->
+    <figure class="fig zoom" id="fig-cobot" data-slot="a collaborative robot (cobot) next to a person on a factory floor (MIT News or Wikimedia)" hidden>
+      <img src="images/pi-cobot.jpg" alt="A collaborative robot arm working next to a factory worker">
+      <figcaption><b data-fig>A robot built to work beside people.</b> Most industrial robots work inside cages, away from people. Collaborative robots like this one are designed to share the floor with workers, which is the kind of automation Julie Shah's research is about.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <p><strong>So the honest version:</strong> robots aren't the main reason factory jobs are hard to bring back. If anything, American factories may have <em>too little</em> useful automation.</p>
       <p><strong>Why this matters for the rest of the article.</strong> As the country tries to build battery, solar and grid-equipment factories here, automation like Shah's is what could make that work without a 1950s-size workforce. That raises a subtler question. An automated factory can grow its total workforce while still needing fewer workers for each battery or solar panel it makes, so a new plant may employ fewer people than an older-style plant of the same size. How many of the jobs these factories are often promised to bring will actually show up? Either way, every one of those factories needs something it can't run without: <strong>electricity</strong>.</p>
     </div>
@@ -147,12 +166,12 @@
       <p><strong>On a normal day the grid is very reliable.</strong> Without major events, U.S. customers average about two hours of interruptions a year. Florida beats that: excluding major storms, the average Florida customer loses power for just 65 to 70 minutes a year. Even counting storms, a quiet hurricane year like 2025 totaled only 72.7 minutes.</p>
     </div>
 
-    <figure class="fig zoom">
+    <figure class="fig zoom" id="fig-outages">
       <span class="zoom-hint">tap to enlarge</span>
       <p class="fig-title">Hurricanes cause almost all of Florida's time without power</p>
       <p class="fig-sub">Hours without power for the average Florida customer, per year. Grey = normal days; blue = major events.</p>
       <div data-chart="fl-outages"></div>
-      <figcaption><b>Figure 1. Normal days are a thin grey sliver.</b> Without storms, Floridians lose about an hour of power a year. In storm years, the blue part takes over: Hurricane Irma pushed 2017 to about 45 hours, and Helene and Milton pushed 2024 to almost 25. That's why "is the grid fragile?" really means "how does it handle hurricanes?"
+      <figcaption><b data-fig>Normal days are a thin grey sliver.</b> Without storms, Floridians lose about an hour of power a year. In storm years, the blue part takes over: Hurricane Irma pushed 2017 to about 45 hours, and Helene and Milton pushed 2024 to almost 25. That's why "is the grid fragile?" really means "how does it handle hurricanes?"
         <span class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_11_04.html">EIA Electric Power Annual, Table 11.4</a> (SAIDI, IEEE method)</span></figcaption>
     </figure>
 
@@ -165,15 +184,26 @@
         <p>In 2017, Irma pushed the total to 2,693.2 minutes, or about 45 hours. That's still about 99.5% of the year, but 45 hours without AC in a Florida September is a very different thing from one hour spread across a year.</p>
       </div>
 
+    </div>
+
+    <!-- IMAGE SLOT: drop a photo at images/pi-milton.jpg and this figure appears on its own.
+         Looking for: NOAA GOES satellite image of Hurricane Milton (NOAA images are public domain) -->
+    <figure class="fig zoom" id="fig-milton" data-slot="NOAA GOES satellite image of Hurricane Milton (NOAA images are public domain)" hidden>
+      <img src="images/pi-milton.jpg" alt="Satellite image of Hurricane Milton over the Gulf of Mexico approaching Florida">
+      <figcaption><b data-fig>Hurricane Milton approaching Florida, October 2024.</b> Milton alone left 3.4 million Florida customers without power. From space it's one storm; on the ground it's thousands of broken lines at the same time.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <p><strong>Storms are the whole story.</strong> In 2024, U.S. customers averaged 11 hours without power, nearly twice the previous decade's average, and Hurricanes Beryl, Helene and Milton caused 80% of those hours. Milton alone left 3.4 million Florida customers in the dark. In 2022, Hurricane Ian left over 2.6 million Floridians without power, some for more than two weeks.</p>
     </div>
 
-    <figure class="fig zoom">
+    <figure class="fig zoom" id="fig-normal">
       <span class="zoom-hint">tap to enlarge</span>
       <p class="fig-title">Normal-day outages have been shrinking</p>
       <p class="fig-sub">Minutes without power per Florida customer per year, excluding major events</p>
       <div data-chart="fl-normal-days"></div>
-      <figcaption><b>Figure 2. The quiet improvement.</b> Zoom in on just the grey part of Figure 1 and there's a trend: about 83 minutes in 2016, about 65 in 2025. A year-to-year dip can be luck, but a steady slide over a decade looks like the hardening work (stronger poles, buried lines, smarter switches) paying off. The axis doesn't start at zero, which makes the change look bigger: it's a drop of about a fifth.
+      <figcaption><b data-fig>The quiet improvement.</b> Zoom in on just the grey part of <a class="fig-ref" href="#fig-outages">Figure 1</a> and there's a trend: about 83 minutes in 2016, about 65 in 2025. A year-to-year dip can be luck, but a steady slide over a decade looks like the hardening work (stronger poles, buried lines, smarter switches) paying off. The axis doesn't start at zero, which makes the change look bigger: it's a drop of about a fifth.
         <span class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_11_04.html">EIA Electric Power Annual, Table 11.4</a></span></figcaption>
     </figure>
 
@@ -214,15 +244,26 @@
 
       <h3>Flagler's coal and today's gas</h3>
       <p>Henry Flagler, co-founder of Standard Oil, built Florida's railroad and hotel empire. His Hotel Ponce de Leon in St. Augustine, which opened in 1888, was one of the first buildings in the country wired for electricity, set up by his friend Thomas Edison. The power came from steam engines turning generators, and the boilers burned coal. Florida has no coal mines, so every ton was shipped in.</p>
+    </div>
+
+    <!-- IMAGE SLOT: drop a photo at images/pi-ponce.jpg and this figure appears on its own.
+         Looking for: old photo or postcard of the Hotel Ponce de Leon (Library of Congress or Florida Memory, public domain) -->
+    <figure class="fig zoom" id="fig-ponce" data-slot="old photo or postcard of the Hotel Ponce de Leon (Library of Congress or Florida Memory, public domain)" hidden>
+      <img src="images/pi-ponce.jpg" alt="The Hotel Ponce de Leon in St. Augustine, Florida, around the 1890s">
+      <figcaption><b data-fig>The Hotel Ponce de Leon, St. Augustine.</b> Flagler's hotel opened in 1888 with electric lights installed by Edison's company, powered by coal-fired steam engines. Today the building is part of Flagler College.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <p>I assumed today's reliance on gas went all the way back to that era. <strong>It doesn't. It's about twenty years old.</strong></p>
     </div>
 
-    <figure class="fig zoom">
+    <figure class="fig zoom" id="fig-fuel">
       <span class="zoom-hint">tap to enlarge</span>
       <p class="fig-title">Florida swapped coal and oil for natural gas in twenty years</p>
       <p class="fig-sub">Share of electricity generated in Florida, by fuel (nuclear, solar and others not shown)</p>
       <div data-chart="fuel-shift"></div>
-      <figcaption><b>Figure 3. An energy transition almost nobody noticed.</b> In 2002, coal and gas each made about a third of Florida's electricity and oil made a sixth. By 2022, gas made three-quarters. Between 2008 and 2018, Florida added nearly 16 gigawatts of gas power plants, more than any other state.
+      <figcaption><b data-fig>An energy transition almost nobody noticed.</b> In 2002, coal and gas each made about a third of Florida's electricity and oil made a sixth. By 2022, gas made three-quarters. Between 2008 and 2018, Florida added nearly 16 gigawatts of gas power plants, more than any other state.
         <span class="src">Source: EIA, <a href="https://www.eia.gov/todayinenergy/detail.php?id=60221">Florida's electricity generation mix is changing</a> (2023) and <a href="https://www.eia.gov/todayinenergy/detail.php?id=41233">Natural gas-fired generation has grown in Florida</a> (2019)</span></figcaption>
     </figure>
 
@@ -262,8 +303,30 @@
 
       <p><strong>Solar's limit is the evening.</strong> Even after all that growth, only about 12% of Florida's electricity came from renewables in 2025, almost all of it solar, up from about 8% the year before. Natural gas still made roughly three-quarters. The sun sets right when people get home and the AC is still running hard. That's why FPL is adding over 2.2 GW of batteries in 2026 and 2027, and plans to lift its own solar share from 11% in 2025 to 26% by 2035.</p>
 
+    </div>
+
+    <!-- IMAGE SLOT: drop a photo at images/pi-solar.jpg and this figure appears on its own.
+         Looking for: a Florida utility solar farm, ideally an FPL solar energy center (Wikimedia, or FPL newsroom with permission) -->
+    <figure class="fig zoom" id="fig-solar" data-slot="a Florida utility solar farm, ideally an FPL solar energy center (Wikimedia, or FPL newsroom with permission)" hidden>
+      <img src="images/pi-solar.jpg" alt="Rows of solar panels at a utility-scale solar farm in Florida">
+      <figcaption><b data-fig>Solar, at utility scale.</b> A single utility solar farm covers hundreds of acres. Many of FPL's are about 75 MW each; counting every utility and rooftop, Florida passed 15 GW in 2025.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <h3>The nuclear plants I didn't know about</h3>
       <p>Florida has two nuclear plants, Turkey Point near Miami and St. Lucie near Fort Pierce, and nuclear supplies about 11% of the state's electricity. They aren't new: St. Lucie Unit 1 has run since 1976. In August, three of its control rods (the parts that absorb neutrons to slow the reaction) dropped into the core on their own, so operators shut the reactor down by hand. That was the correct procedure. Regulators classified it as a non-emergency, and all systems responded normally. It ended a 635-day run without an unplanned outage.</p>
+    </div>
+
+    <!-- IMAGE SLOT: drop a photo at images/pi-stlucie.jpg and this figure appears on its own.
+         Looking for: St. Lucie nuclear plant (NRC photos on Flickr are usually public domain) -->
+    <figure class="fig zoom" id="fig-stlucie" data-slot="St. Lucie nuclear plant (NRC photos on Flickr are usually public domain)" hidden>
+      <img src="images/pi-stlucie.jpg" alt="Aerial view of the St. Lucie nuclear power plant on Hutchinson Island, Florida">
+      <figcaption><b data-fig>St. Lucie nuclear plant, Hutchinson Island.</b> Two reactors on a barrier island near Fort Pierce. Unit 1 has run since 1976.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <p>Bill Gates's nuclear company, TerraPower, isn't in Florida. Its first Natrium reactor started construction in Kemmerer, Wyoming, on April 23, 2026, next to a retiring coal plant, and is expected to be finished in 2030. It's the same move as Florida's coal-to-gas switch, one step further: reuse an old plant's site and grid connection for something cleaner.</p>
       <p><strong>So the honest version:</strong> Florida <em>did</em> change, faster than almost any state. It changed mostly from coal and oil to gas. The open question is whether it can make a second switch, from gas toward solar, batteries and nuclear, without losing the reliability that matters most in hurricane season.</p>
     </div>
@@ -286,6 +349,17 @@
       <span class="tag">Engineering meets politics</span>
       <p>I put politics last in my notes on purpose. Every fix in this article is an engineering idea first, but it only happens if it gets through permits, budgets, courts and the people who live next to it. A solution that's best on paper but fights the public usually loses. Four examples:</p>
       <p><strong>PortMiami took fifteen years to plug in.</strong> Cruise ships idling at the dock burn fuel to power what amounts to a small city. Miami first discussed "shore power," letting docked ships plug into the grid, as early as 2009. It launched in 2024 after the county spent $125 million, as a partnership among the county, five cruise companies and FPL. The technology was never the hard part. Getting everyone to share the cost was.</p>
+    </div>
+
+    <!-- IMAGE SLOT: drop a photo at images/pi-shorepower.jpg and this figure appears on its own.
+         Looking for: cruise ship plugged into shore power at PortMiami (Miami-Dade County / PortMiami press photos) -->
+    <figure class="fig zoom" id="fig-shorepower" data-slot="cruise ship plugged into shore power at PortMiami (Miami-Dade County / PortMiami press photos)" hidden>
+      <img src="images/pi-shorepower.jpg" alt="A cruise ship docked at PortMiami connected to shore power cables">
+      <figcaption><b data-fig>Plugged in at PortMiami.</b> Shore power lets docked ships shut off their engines and run on the grid instead. The cables were never the hard part. Getting the county, five cruise lines and FPL to share the cost was.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <p><strong>Paying ranchers to hold water.</strong> Rick Scott's letter called for public-private partnerships that keep "land on the tax rolls and agriculture in business." Florida's Dispersed Water Management program does exactly that. Since 2005, the South Florida Water Management District has paid or partnered with landowners to store excess rainwater on their property instead of draining it. The rancher keeps the land, the state gets storage, and Lake Okeechobee gets less polluted runoff.</p>
       <p><strong>Pipelines and permits.</strong> Even Sabal Trail, built to make Florida's gas supply more reliable, ended up in court. A federal court ruled that regulators should have estimated the greenhouse gas emissions from burning the gas the pipeline would carry. The pipeline kept running after regulators issued a new environmental review.</p>
       <p><strong>The wind ban.</strong> Supporters of the 2024 law said offshore wind isn't practical in Florida anyway and raised concerns about beaches and marine life. Opponents, including some legislators, argued technology improves and the state shouldn't rule it out ahead of time. Both sides agreed wind doesn't work in Florida <em>today</em>. They disagreed about the future.</p>
@@ -370,9 +444,9 @@
     </div>
   </footer>
 
-  <script src="energy-data.js?v=2026-11-30a"></script>
-  <script src="charts.js?v=2026-11-30a"></script>
-  <script src="energy-charts.js?v=2026-11-30a"></script>
-  <script src="site.js?v=2026-11-30a"></script>
+  <script src="energy-data.js?v=2026-12-07a"></script>
+  <script src="charts.js?v=2026-12-07a"></script>
+  <script src="energy-charts.js?v=2026-12-07a"></script>
+  <script src="site.js?v=2026-12-07a"></script>
 </body>
 </html>

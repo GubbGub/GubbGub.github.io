@@ -98,3 +98,57 @@ document.querySelectorAll("a[href]").forEach(function (link) {
     }
   }
 });
+
+/* ---------- Image slots and automatic figure numbers ----------
+   LEARN: an article can reserve a spot for a photo before the photo exists:
+   <figure data-slot="what to look for" hidden><img src="images/..."></figure>
+   The figure stays hidden until its image file actually loads, so the live site
+   never shows an empty box. Add ?slots to the address to see every empty slot.
+   Figure numbers are then counted from the figures you can see, so adding or
+   removing a photo never leaves the numbering out of order. */
+(function () {
+  var showSlots = new URLSearchParams(location.search).has("slots");
+  var slots = Array.prototype.slice.call(document.querySelectorAll("figure[data-slot]"));
+
+  function numberFigures() {
+    var n = 0, numbers = {};
+    document.querySelectorAll("figure").forEach(function (fig) {
+      var label = fig.querySelector("b[data-fig]");
+      if (!label) return;
+      if (!label.dataset.title) label.dataset.title = label.textContent;
+      if (fig.hidden) return;
+      n += 1;
+      if (fig.id) numbers[fig.id] = n;
+      label.textContent = "Figure " + n + ". " + label.dataset.title;
+    });
+    // Links like <a class="fig-ref" href="#fig-outages"> follow the new numbers.
+    document.querySelectorAll("a.fig-ref").forEach(function (a) {
+      var num = numbers[a.getAttribute("href").slice(1)];
+      if (num) a.textContent = "Figure " + num;
+    });
+  }
+
+  var waiting = slots.map(function (fig) {
+    var img = fig.querySelector("img");
+    return new Promise(function (done) {
+      function ok() { fig.hidden = false; done(); }
+      function missing() {
+        if (showSlots) {
+          fig.hidden = false;
+          fig.classList.add("slot-empty");
+          img.remove();
+          var note = document.createElement("div");
+          note.className = "slot-note";
+          note.textContent = "Empty image slot: " + img.getAttribute("src") + " — looking for " + fig.dataset.slot;
+          fig.insertBefore(note, fig.firstChild);
+        }
+        done();
+      }
+      if (img.complete) { (img.naturalWidth > 0 ? ok : missing)(); }
+      else { img.addEventListener("load", ok); img.addEventListener("error", missing); }
+    });
+  });
+
+  numberFigures();
+  Promise.all(waiting).then(numberFigures);
+})();
