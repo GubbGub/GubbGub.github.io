@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- LEARN: the ?v=... after the file name is a "cache buster". Browsers save copies of files;
        changing this text after editing style.css makes every visitor download the new version. -->
-  <link rel="stylesheet" href="style.css?v=2026-12-07a">
+  <link rel="stylesheet" href="style.css?v=2026-12-07b">
   <script>
     (function () {
       var saved = null;
@@ -150,6 +150,27 @@
       <p><strong>Florida's version.</strong> Florida's biggest electricity user isn't industry. It's us: homes use 54% of the state's electricity, among the largest shares of any state, and the reason is air conditioning.</p>
       <p><strong>Huh, why?</strong> Plenty of southern states are hot. Florida's problem is that it's hot <em>and</em> wet, for most of the year. An air conditioner actually does two jobs: it cools the air, and it pulls water out of it. In muggy air the second job is a big part of the work, because water vapor carries hidden heat. To turn that vapor back into liquid on the AC's cold coils, the system has to remove about 1,000 BTU for every pound of water, roughly the energy it took to evaporate that pound in the first place.</p>
       <p>Engineers measure this with the <em>wet-bulb</em> temperature, which combines heat and humidity, and NOAA counts how many hours a year a place spends above 67°F wet-bulb. Fort Lauderdale spends about 6,000 hours a year there, roughly two-thirds of the whole year. Even Tallahassee, up in the cooler Panhandle, spends about 3,900. So Floridians run AC not just to stay cool but to keep their homes from turning damp, and heating and cooling make up more than 40% of a typical Florida home's energy use. One Florida State climatologist put it bluntly: without air conditioning, Florida could never have become one of the most populous states.</p>
+      <p><strong>Two inventors saw this coming.</strong> In the 1840s, Dr. John Gorrie, a physician in Apalachicola, Florida, built a machine to cool the rooms of his yellow fever and malaria patients. It made ice by letting compressed air expand, and in 1851 he received U.S. Patent No. 8080, the first U.S. patent for mechanical refrigeration. The machine never took off in his lifetime, but Florida later honored him with a statue in the U.S. Capitol. Half a century later, a 25-year-old engineer named Willis Carrier was asked to fix a Brooklyn printing plant where humid air made the paper warp and the ink run. His 1902 system controlled humidity, not just temperature, and it's considered the first modern air conditioner. In other words, AC was invented to fight exactly the problem Florida has: wet air.</p>
+    </div>
+
+    <div class="fig-pair">
+      <!-- IMAGE SLOT: drop a photo at images/pi-gorrie.jpg and this figure appears on its own.
+           Looking for: a public-domain portrait of John Gorrie, his statue in the U.S. Capitol (Architect of the Capitol), or his ice machine model (Smithsonian) -->
+      <figure class="fig zoom" id="fig-gorrie" data-slot="a public-domain portrait of John Gorrie, his statue in the U.S. Capitol (Architect of the Capitol), or his ice machine model (Smithsonian)" hidden>
+        <img src="images/pi-gorrie.jpg" alt="John Gorrie, the Apalachicola physician who patented an ice-making machine in 1851">
+        <figcaption><b data-fig>Dr. John Gorrie of Apalachicola.</b> His 1851 patent, No. 8080, was the first U.S. patent for mechanical refrigeration. Florida gave his statue to the U.S. Capitol in 1914.
+          <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+      </figure>
+      <!-- IMAGE SLOT: drop a photo at images/pi-carrier.jpg and this figure appears on its own.
+           Looking for: a public-domain photo of Willis Carrier (Wikimedia Commons or Library of Congress) -->
+      <figure class="fig zoom" id="fig-carrier" data-slot="a public-domain photo of Willis Carrier (Wikimedia Commons or Library of Congress)" hidden>
+        <img src="images/pi-carrier.jpg" alt="Willis Carrier, the engineer who designed the first modern air conditioning system in 1902">
+        <figcaption><b data-fig>Willis Carrier.</b> In 1902 he designed a system for a Brooklyn printing plant that controlled humidity as well as temperature, the start of modern air conditioning.
+          <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="prose">
       <p>Florida also keeps adding people every year. So the grid has to do two things at once: grow, and survive the next hurricane.</p>
     </div>
 
@@ -213,6 +234,20 @@
       <div class="aside">
         <p><strong>Why not just bury every line?</strong> Buried lines dodge the wind, but they trade it for other problems. A buried cable can only carry as much current as the soil around it can carry heat away. Storm surge is salt water, which attacks underground equipment, so burying a line can swap wind damage for flood damage. A fault you can't see takes longer to find and fix. Long buried AC lines also act like giant capacitors that waste capacity charging and discharging 120 times a second, which is why the longest undersea links run on DC. And burying usually costs several times more than building overhead. So utilities bury the lines that matter most first instead of everything at once.</p>
       </div>
+      <div class="aside">
+        <p><strong>The war of the currents, and its rematch.</strong> In the late 1880s, Thomas Edison backed direct current (DC), while Nikola Tesla and George Westinghouse backed alternating current (AC). DC's weakness was that its voltage couldn't easily be raised or lowered. AC's could, with a simple transformer. That mattered because high voltage is how you send power far without wasting it: power is voltage × current, and the heat lost in a wire grows with the <em>square</em> of the current, so doubling the voltage halves the current and cuts the loss to a quarter. AC won. Westinghouse lit the 1893 Chicago World's Fair with it, underbidding a DC offer from General Electric, and in 1896 AC power from Niagara Falls lit Buffalo. But DC is getting a rematch. Electronics can now convert DC voltages too, so the longest high-voltage links, like those undersea cables, increasingly run on DC. And your phone, your laptop and every solar panel run on DC anyway.</p>
+      </div>
+    </div>
+
+    <!-- IMAGE SLOT: drop a photo at images/pi-currents.jpg and this figure appears on its own.
+         Looking for: 1893 Chicago World's Fair lit up at night, or the Adams power plant at Niagara Falls (public domain) -->
+    <figure class="fig zoom" id="fig-currents" data-slot="1893 Chicago World's Fair lit up at night, or the Adams power plant at Niagara Falls (public domain)" hidden>
+      <img src="images/pi-currents.jpg" alt="A historic image from the war of the currents, such as the Niagara Falls power plant or the 1893 Chicago World's Fair lit at night">
+      <figcaption><b data-fig>AC's big win.</b> Electric light at the 1893 World's Columbian Exposition in Chicago, or the Niagara Falls power plant that lit Buffalo in 1896.
+        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    </figure>
+
+    <div class="prose">
     </div>
 
     <figure class="fig">
@@ -328,6 +363,31 @@
       <p>That's the same point that pulled me into this topic: the people with the least are hit hardest. Gates still says every tenth of a degree matters, because a stable climate makes it easier to improve people's lives.</p>
       <p><strong>Not everyone agreed, and that's worth seeing.</strong> Gates predicted it himself: people who think climate isn't important won't like the memo, and neither will people who think it's apocalyptic. Columbia economist Jeffrey Sachs argued there's no reason to pit fighting poverty against cutting emissions. TIME reported that many scientists pushed back hard on it.</p>
       <p><strong>How this connects to Florida.</strong> A Florida grid that stays on during hurricanes protects people <em>now</em>, whatever happens to global temperature. A cleaner grid lowers emissions <em>later</em>. The best solutions do both: a battery that stores midday solar for the evening peak also keeps the lights on when a pipeline is squeezed. Florida's coal-to-gas switch is a real example of cutting emissions without anyone sacrificing reliability. The question is how to take the next step.</p>
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>Gates's equation for zero</h3>
+        <p>In a 2010 TED talk, Gates boiled the whole climate problem down to one multiplication:</p>
+        <math display="block">
+          <mrow><msub><mtext>CO</mtext><mn>2</mn></msub><mo>=</mo><mi>P</mi><mo>×</mo><mi>S</mi><mo>×</mo><mi>E</mi><mo>×</mo><mi>C</mi></mrow>
+        </math>
+        <p><i>P</i> is people, <i>S</i> is services per person (light, cooling, travel, everything energy does for us), <i>E</i> is the energy each service takes, and <i>C</i> is the CO₂ released per unit of energy.</p>
+        <p>Because it's a product, getting CO₂ to zero means getting one factor to almost zero. People and services are going <em>up</em>, and that's the point: more people living better. Efficiency (<i>E</i>) can only improve so far. So the factor that has to head toward zero is <i>C</i>.</p>
+        <div class="worked">Florida, coal → gas: C roughly halves for that power → its CO₂ roughly halves (P, S, E unchanged)<br>Better air conditioners: E shrinks<br>Solar, nuclear, batteries: C heads toward 0</div>
+        <p><strong>Sanity check:</strong> if any one factor hits zero, the whole product is zero, no matter how big the others get. That's why Gates argued for breakthroughs in cheap, clean energy rather than just using less of it.</p>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <p class="fig-title">Watch it: Bill Gates, "Innovating to zero!"</p>
+      <p class="fig-sub">TED2010, about 27 minutes. The equation comes early.</p>
+      <div class="video-embed">
+        <iframe src="https://embed.ted.com/talks/bill_gates_innovating_to_zero" title="Bill Gates: Innovating to zero! (TED2010)" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+      </div>
+      <figcaption><b>Video 2. The talk the equation comes from.</b> It's from 2010, so some of the technology has moved on, but the math hasn't. His 2025 memo, linked above, is where his thinking is now.
+        <span class="src">Video: <a href="https://www.ted.com/talks/bill_gates_innovating_to_zero">TED</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <p>I'm not going to pick a side between Gates and his critics. Both agree the problem is real. They disagree about which tools come first, and that's an argument you can actually settle with evidence.</p>
     </div>
 
@@ -339,12 +399,10 @@
       <p><strong>PortMiami took fifteen years to plug in.</strong> Cruise ships idling at the dock burn fuel to power what amounts to a small city. Miami first discussed "shore power," letting docked ships plug into the grid, as early as 2009. It launched in 2024 after the county spent $125 million, as a partnership among the county, five cruise companies and FPL. The technology was never the hard part. Getting everyone to share the cost was.</p>
     </div>
 
-    <!-- IMAGE SLOT: drop a photo at images/pi-shorepower.jpg and this figure appears on its own.
-         Looking for: cruise ship plugged into shore power at PortMiami (Miami-Dade County / PortMiami press photos) -->
-    <figure class="fig zoom" id="fig-shorepower" data-slot="cruise ship plugged into shore power at PortMiami (Miami-Dade County / PortMiami press photos)" hidden>
-      <img src="images/pi-shorepower.jpg" alt="A cruise ship docked at PortMiami connected to shore power cables">
-      <figcaption><b data-fig>Plugged in at PortMiami.</b> Shore power lets docked ships shut off their engines and run on the grid instead. The cables were never the hard part. Getting the county, five cruise lines and FPL to share the cost was.
-        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    <figure class="fig zoom" id="fig-shorepower">
+      <img src="images/pi-shorepower.jpg" alt="A white shore power unit with a boom of thick cables plugged into the side of a docked cruise ship, behind red High Voltage barriers" loading="lazy">
+      <figcaption><b data-fig>Plugged in at PortMiami, June 2024.</b> Shore power lets docked ships shut off their engines and run on the grid instead. The cables were never the hard part. Getting the county, five cruise lines and FPL to share the cost was.
+        <span class="src">Photo: PortMiami, via <a href="https://maritime-executive.com/article/portmiami-launches-shore-power-for-cruise-ships-after-three-year-project">The Maritime Executive</a></span></figcaption>
     </figure>
 
     <div class="prose">
@@ -408,6 +466,10 @@
         <li>Gas supply: <a href="https://rbnenergy.com/daily-posts/blog/northeast-gas-pulled-south-florida-power-plants-and-sabal-trail-0">RBN Energy</a>; <a href="https://rbnenergy.com/daily-posts/blog/new-florida-interstate-pipelines-drive-new-demand">RBN Energy</a>; <a href="https://www.floridapsc.com/pscfiles/website-files/PDF/Publications/Consumer/Brochure/NaturalGasbrochure.pdf">Florida Public Service Commission</a>; <a href="https://www.bicmagazine.com/industry/pipelines/the-sabal-trail-pipeline-continues-to-face-court-challenges-/">BIC Magazine</a> on the Sabal Trail case</li>
         <li>Heat and humidity: NOAA engineering weather data for <a href="https://www.ncei.noaa.gov/pub/data/EngineeringWeatherData_CDROM/engwx/ft_lauderdale_fl.pdf">Fort Lauderdale</a> and <a href="https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KTLH_EWD_IP.pdf">Tallahassee</a>; UF/IFAS, <a href="https://ask.ifas.ufl.edu/publication/FY1026">air conditioning in Florida homes</a>; Florida Climate Center (FSU), <a href="https://climatecenter.fsu.edu/topics/specials/floridas-hot-season">Florida's hot season</a></li>
         <li>Florida utilities and customer counts: <a href="https://outage-pro.com/outages/florida">Outage-Pro Florida summary</a> and <a href="https://outage-pro.com/outages/utility/florida-power-light-company">FPL summary</a> (Nov 2026); <a href="https://newsroom.fpl.com/Florida-quietly-reaches-peak-hurricane-season-FPL-urges-Floridians-to-stay-ready">FPL</a>; St. Lucie reactor size: <a href="https://www.nukeworker.com/forum/index.php?msg=227570">NukeWorker</a>; FPL solar farm sizes: <a href="https://cleanview.co/power-projects/operating/solar-farms/florida">Cleanview</a></li>
+        <li>John Gorrie: <a href="https://aoc.gov/explore-capitol-campus/art/john-gorrie">Architect of the Capitol</a>; <a href="https://www.si.edu/object/gorrie-ice-machine-patent-model%3Anmah_846192">Smithsonian, Gorrie ice machine patent model</a>; <a href="https://www.hmdb.org/m.asp?m=173776">Historical Marker Database</a>. Willis Carrier: <a href="https://www.carrier.com/us/en/history/invention-of-air-conditioning/">Carrier, Invention of air conditioning</a></li>
+        <li>War of the currents: U.S. Department of Energy, <a href="https://www.energy.gov/articles/war-currents-ac-vs-dc-power">The War of the Currents: AC vs. DC Power</a></li>
+        <li>Bill Gates, <a href="https://www.ted.com/talks/bill_gates_innovating_to_zero">Innovating to zero!</a> (TED2010)</li>
+        <li>PortMiami shore power launch: <a href="https://maritime-executive.com/article/portmiami-launches-shore-power-for-cruise-ships-after-three-year-project">The Maritime Executive</a> (June 2024)</li>
         <li>Exports: <a href="https://ustr.gov/countries-regions/united-states-trade-data/florida">USTR Florida trade data</a> (2025)</li>
         <li>Wind law: <a href="https://www.flsenate.gov/Laws/Statutes/2024/377.708">Florida Statutes 377.708</a>; <a href="https://electrek.co/2024/03/05/florida-wind-turbine-ban/">Electrek</a>; <a href="https://wusf.org/politics-issues/2024-03-08/bill-prevents-offshore-wind-energy-headed-to-desantis">WUSF</a> (2024)</li>
         <li>Super trees: <a href="https://programs.ifas.ufl.edu/plant-breeding/forest-species">UF/IFAS forest species program</a>; solar potential: <a href="https://nsrdb.nrel.gov/">NREL National Solar Radiation Database</a></li>
@@ -433,9 +495,9 @@
     </div>
   </footer>
 
-  <script src="energy-data.js?v=2026-12-07a"></script>
-  <script src="charts.js?v=2026-12-07a"></script>
-  <script src="energy-charts.js?v=2026-12-07a"></script>
-  <script src="site.js?v=2026-12-07a"></script>
+  <script src="energy-data.js?v=2026-12-07b"></script>
+  <script src="charts.js?v=2026-12-07b"></script>
+  <script src="energy-charts.js?v=2026-12-07b"></script>
+  <script src="site.js?v=2026-12-07b"></script>
 </body>
 </html>
