@@ -34,7 +34,7 @@ window.PROJECTS = [
       {
         title: "Math Art",
         status: "In progress",
-        about: "Generative art from chaotic systems. The Lorenz, Rössler, Aizawa, Clifford and de Jong attractors, rendered in Python as wallpapers for Mac, 4K and phone, plus one attractor in seven color palettes, seamless animated loops, and parameter studies that show order breaking into chaos and coming back.",
+        about: "Generative art from chaotic systems: the Lorenz, Rössler, Aizawa, Thomas, Halvorsen and Dadras attractors, the Clifford and de Jong maps, and the logistic map's road to chaos. Rendered in Python as wallpapers and 300 dpi prints, with one attractor in seven color palettes, animated loops (one draws itself from a single point), and parameter studies.",
         stack: ["Python", "NumPy", "Matplotlib", "ffmpeg"],
         video: { src: "videos/lorenz-orbit.mp4", poster: "videos/lorenz-orbit-poster.jpg" },
         links: [["Code on GitHub", "https://github.com/GubbGub/math-art"]]
