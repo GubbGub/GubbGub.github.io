@@ -58,7 +58,7 @@
       <div class="article-meta">
         <span>Jared Bridgewater</span>
         <time datetime="2026-11">November 2026</time>
-        <span>~18 min read</span>
+        <span>~30 min read</span>
         <span>Data as of Nov 30, 2026</span>
       </div>
     </header>
@@ -69,7 +69,7 @@
         <li><b>"Robots took the factory jobs."</b> Fewer than 10% of U.S. manufacturers use industrial robots. Factory productivity has actually stalled since the mid-2000s, and firms that automate often hire <em>more</em> people.</li>
         <li><b>"Electricity demand is flat, so the grid is fine."</b> After 15 flat years, U.S. demand is growing again, driven by data centers and new factories.</li>
         <li><b>"Florida's grid is fragile."</b> On a normal day it's very reliable. Hurricanes cause almost all the time without power, and that's an engineering problem with known fixes.</li>
-        <li><b>"Florida can't do clean energy."</b> Florida already swapped most of its coal and oil for gas in twenty years. It also built one of the biggest solar fleets in the country.</li>
+        <li><b>"Florida can't do clean energy."</b> Florida already swapped most of its coal and oil for gas in twenty years. It also built more than 15 gigawatts of solar.</li>
         <li><b>"Climate is either doom or a hoax."</b> Even Bill Gates, who has spent years pushing toward zero emissions, argues for a third view: serious, solvable, and measured by how people's lives actually go.</li>
       </ol>
     </aside>
@@ -156,12 +156,12 @@
     <div class="fig-pair landscape">
       <figure class="fig zoom" id="fig-gorrie">
         <img src="images/pi-gorrie.webp" alt="Gorrie's 1851 patent model of his ice machine: a green wooden frame over a brick base, with a black cylinder, copper coils and a yellow tank" loading="lazy">
-        <figcaption><b data-fig>Gorrie's ice machine, the 1851 patent model.</b> A pump squeezed air, and letting the air expand again pulled heat out of water until it froze. His Patent No. 8080 was the first U.S. patent for mechanical refrigeration, and Florida gave his statue to the U.S. Capitol in 1914.
+        <figcaption><b data-fig>Gorrie's ice machine, the 1851 patent model.</b> A pump squeezed air, and letting the air expand again pulled heat out of water until it froze. The model is made largely of wood and shows the idea, not a working machine. Florida gave Gorrie's statue to the U.S. Capitol in 1914.
           <span class="src">Photo: <a href="https://www.si.edu/object/gorrie-ice-machine-patent-model%3Anmah_846192">Smithsonian National Museum of American History</a> (public domain), background removed</span></figcaption>
       </figure>
       <figure class="fig zoom" id="fig-carrier">
         <img src="images/pi-carrier.jpg" alt="Willis Carrier, an older man in a suit, resting his hand on a large industrial chiller" loading="lazy">
-        <figcaption><b data-fig>Willis Carrier with one of his chillers.</b> His 1902 system for a Brooklyn printing plant controlled humidity as well as temperature, the start of modern air conditioning.
+        <figcaption><b data-fig>Willis Carrier with one of his chillers.</b> The air conditioning company he went on to start still carries his name.
           <span class="src">Photo: Carrier Corporation archives, via <a href="https://www.tennessean.com/story/sponsor-story/middle-tennessee-electric/2018/06/14/yankee-who-changed-south/696318002/">The Tennessean</a></span></figcaption>
       </figure>
     </div>
@@ -206,7 +206,7 @@
     </figure>
 
     <div class="prose">
-      <p><strong>Storms are the whole story.</strong> In 2024, U.S. customers averaged 11 hours without power, nearly twice the previous decade's average, and Hurricanes Beryl, Helene and Milton caused 80% of those hours. Milton alone left 3.4 million Florida customers in the dark. In 2022, Hurricane Ian left over 2.6 million Floridians without power, some for more than two weeks.</p>
+      <p><strong>Storms are the whole story.</strong> In 2024, U.S. customers averaged 11 hours without power, nearly twice the previous decade's average, and Hurricanes Beryl, Helene and Milton caused 80% of those hours. In 2022, Hurricane Ian left over 2.6 million Floridians without power, some for more than two weeks.</p>
     </div>
 
     <figure class="fig zoom" id="fig-normal">
@@ -227,6 +227,20 @@
         <li><strong>Mutual aid.</strong> Utilities lend each other crews. After Hurricane Isaias hit the Panhandle this October, utilities from across the state sent crews to help a Northwest Florida cooperative. It works the other way too: Florida crews headed north during Winter Storm Fern in January.</li>
         <li><strong>Faster restoration.</strong> At one point after Isaias, about 332,000 FPL customers were without power. Within days, most were back on.</li>
       </ul>
+    </div>
+
+    <figure class="fig">
+      <p class="fig-title">Watch it: why storms knock out the power</p>
+      <p class="fig-sub">A toy grid survives one failure, then meets a hurricane (about 70 seconds)</p>
+      <video class="fig-video" controls preload="metadata" playsinline poster="videos/grid-poster.jpg">
+        <source src="videos/grid.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="videos/grid.mp4">Download it instead.</a>
+      </video>
+      <figcaption><b>Video 1. N-1, then a hurricane.</b> When one main line or one power plant fails, power reroutes and every neighborhood stays on. A hurricane breaks many lines at once, mostly the last-mile lines that have no backup path. Burying some lines and adding second paths doesn't stop the storm, but fewer neighborhoods go dark. The grid is a simplified illustration, not a real map; the closing numbers are Florida's from EIA.
+        <span class="src">Made with Manim. Code: <a href="https://github.com/GubbGub/manim-deep-dives/tree/main/energy">GubbGub/manim-deep-dives</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <div class="aside">
         <p><strong>Why not just bury every line?</strong> Buried lines dodge the wind, but they trade it for other problems. A buried cable can only carry as much current as the soil around it can carry heat away. Storm surge is salt water, which attacks underground equipment, so burying a line can swap wind damage for flood damage. A fault you can't see takes longer to find and fix. Long buried AC lines also act like giant capacitors that waste capacity charging and discharging 120 times a second, which is why the longest undersea links run on DC. And burying usually costs several times more than building overhead. So utilities bury the lines that matter most first instead of everything at once.</p>
       </div>
@@ -239,20 +253,6 @@
       <img src="images/pi-currents.jpg" alt="Nikola Tesla sitting calmly in a chair, reading, while huge bolts of artificial lightning from his giant coil fill his Colorado Springs laboratory" loading="lazy">
       <figcaption><b data-fig>Nikola Tesla in his Colorado Springs lab, 1899.</b> The bolts came from his "magnifying transmitter," a giant high-voltage AC coil. The photo is a staged double exposure: the sparks and Tesla were photographed separately, because sitting there during a discharge would have been deadly. It was made to promote his 1900 article in <em>The Century Magazine</em>, years after AC had won the war of the currents, but it shows why Tesla became the face of alternating current.
         <span class="src">Photo: Dickenson V. Alley, 1899 (public domain), via <a href="https://commons.wikimedia.org/wiki/File:Nikola_Tesla,_with_his_equipment_Wellcome_M0014782.jpg">Wikimedia Commons</a> (Wellcome Collection)</span></figcaption>
-    </figure>
-
-    <div class="prose">
-    </div>
-
-    <figure class="fig">
-      <p class="fig-title">Watch it: why storms knock out the power</p>
-      <p class="fig-sub">A toy grid survives one failure, then meets a hurricane (about 70 seconds)</p>
-      <video class="fig-video" controls preload="metadata" playsinline poster="videos/grid-poster.jpg">
-        <source src="videos/grid.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="videos/grid.mp4">Download it instead.</a>
-      </video>
-      <figcaption><b>Video 1. N-1, then a hurricane.</b> When one main line or one power plant fails, power reroutes and every neighborhood stays on. A hurricane breaks many lines at once, mostly the last-mile lines that have no backup path. Burying some lines and adding second paths doesn't stop the storm, but fewer neighborhoods go dark. The grid is a simplified illustration, not a real map; the closing numbers are Florida's from EIA.
-        <span class="src">Made with Manim. Code: <a href="https://github.com/GubbGub/manim-deep-dives/tree/main/energy">GubbGub/manim-deep-dives</a></span></figcaption>
     </figure>
 
     <div class="prose">
@@ -319,7 +319,7 @@
         <p>That's close to the textbook's 85%. Florida loses a little to humidity and afternoon clouds.</p>
         <p><strong>The farm digesters</strong> were said to make 237,000 kWh a year, "enough to power about twenty homes":</p>
         <div class="worked">237,000 kWh ÷ 20 homes ≈ 11,850 kWh per home per year</div>
-        <p><strong>Sanity check:</strong> a typical Florida home uses roughly 1,000 kWh a month, or about 12,000 a year, mostly for AC. The textbook's math holds up.</p>
+        <p><strong>Sanity check:</strong> a typical Florida home uses roughly 1,000 kWh a month, or about 12,000 a year, with a big chunk going to AC. The textbook's math holds up.</p>
       </div>
 
       <p><strong>Solar's limit is the evening.</strong> Even after all that growth, only about 12% of Florida's electricity came from renewables in 2025, almost all of it solar, up from about 8% the year before. Natural gas still made roughly three-quarters. The sun sets right when people get home and the AC is still running hard. That's why FPL is adding over 2.2 GW of batteries in 2026 and 2027, and plans to lift its own solar share from 11% in 2025 to 26% by 2035.</p>
@@ -420,7 +420,7 @@
 
     <figure class="fig zoom" id="fig-shorepower">
       <img src="images/pi-shorepower.jpg" alt="A white shore power unit with a boom of thick cables plugged into the side of a docked cruise ship, behind red High Voltage barriers" loading="lazy">
-      <figcaption><b data-fig>Plugged in at PortMiami, June 2024.</b> Shore power lets docked ships shut off their engines and run on the grid instead. The cables were never the hard part. Getting the county, five cruise lines and FPL to share the cost was.
+      <figcaption><b data-fig>Plugged in at PortMiami, June 2024.</b> The boom swings a bundle of high-voltage cables over to the ship's side, so it can shut off its engines and run on the grid while it's docked.
         <span class="src">Photo: PortMiami, via <a href="https://maritime-executive.com/article/portmiami-launches-shore-power-for-cruise-ships-after-three-year-project">The Maritime Executive</a></span></figcaption>
     </figure>
 
@@ -437,7 +437,7 @@
       <p><strong>The textbook's optimism was partly right.</strong> Solar went from a line in a school reading to a major part of the grid. Not every idea panned out (RIP super trees), but the best one did, at scale.</p>
       <p><strong>Normal days keep getting better.</strong> Outage minutes on ordinary days fell by about a fifth in a decade. That's thousands of unglamorous fixes adding up.</p>
       <p><strong>Robots aren't the villain.</strong> The MIT research suggests automation done well can mean more jobs and better ones. The real limit is how hard it is to use well.</p>
-      <p><strong>The disagreements are about tools, not goals.</strong> Gates and his critics, wind supporters and opponents, Scott's letter and today's Everglades projects all want a Florida that's affordable, reliable and livable. They argue about the route, and routes can be tested with data.</p>
+      <p><strong>The disagreements are about tools, not goals.</strong> Gates and his critics, wind supporters and opponents, Scott's letter and today's utilities all want a Florida that's affordable, reliable and livable. They argue about the route, and routes can be tested with data.</p>
       <p><strong>Our neighbors are connected to us.</strong> Florida crews head north in an ice storm, and crews from the rest of the state help the Panhandle after a hurricane. That's the brother's-keeper idea in action, with bucket trucks.</p>
 
       <!-- ===================== OPEN QUESTIONS ===================== -->
