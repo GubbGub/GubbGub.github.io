@@ -863,3 +863,6 @@ figure.zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 3p
 .video-embed { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .video-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
 .fig-pair:not(:has(figure:not([hidden]))) { display: none; }  /* an image pair with no photos yet takes no space */
+/* Landscape image pairs (like the Gorrie and Carrier photos) keep their own shape instead of the 3:4 crop. */
+.fig-pair.landscape .fig img { aspect-ratio: auto; object-fit: contain; }
+.fig-pair.landscape { align-items: start; }

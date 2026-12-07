@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- LEARN: the ?v=... after the file name is a "cache buster". Browsers save copies of files;
        changing this text after editing style.css makes every visitor download the new version. -->
-  <link rel="stylesheet" href="style.css?v=2026-12-07b">
+  <link rel="stylesheet" href="style.css?v=2026-12-07c">
   <script>
     (function () {
       var saved = null;
@@ -153,20 +153,16 @@
       <p><strong>Two inventors saw this coming.</strong> In the 1840s, Dr. John Gorrie, a physician in Apalachicola, Florida, built a machine to cool the rooms of his yellow fever and malaria patients. It made ice by letting compressed air expand, and in 1851 he received U.S. Patent No. 8080, the first U.S. patent for mechanical refrigeration. The machine never took off in his lifetime, but Florida later honored him with a statue in the U.S. Capitol. Half a century later, a 25-year-old engineer named Willis Carrier was asked to fix a Brooklyn printing plant where humid air made the paper warp and the ink run. His 1902 system controlled humidity, not just temperature, and it's considered the first modern air conditioner. In other words, AC was invented to fight exactly the problem Florida has: wet air.</p>
     </div>
 
-    <div class="fig-pair">
-      <!-- IMAGE SLOT: drop a photo at images/pi-gorrie.jpg and this figure appears on its own.
-           Looking for: a public-domain portrait of John Gorrie, his statue in the U.S. Capitol (Architect of the Capitol), or his ice machine model (Smithsonian) -->
-      <figure class="fig zoom" id="fig-gorrie" data-slot="a public-domain portrait of John Gorrie, his statue in the U.S. Capitol (Architect of the Capitol), or his ice machine model (Smithsonian)" hidden>
-        <img src="images/pi-gorrie.jpg" alt="John Gorrie, the Apalachicola physician who patented an ice-making machine in 1851">
-        <figcaption><b data-fig>Dr. John Gorrie of Apalachicola.</b> His 1851 patent, No. 8080, was the first U.S. patent for mechanical refrigeration. Florida gave his statue to the U.S. Capitol in 1914.
-          <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    <div class="fig-pair landscape">
+      <figure class="fig zoom" id="fig-gorrie">
+        <img src="images/pi-gorrie.webp" alt="Gorrie's 1851 patent model of his ice machine: a green wooden frame over a brick base, with a black cylinder, copper coils and a yellow tank" loading="lazy">
+        <figcaption><b data-fig>Gorrie's ice machine, the 1851 patent model.</b> A pump squeezed air, and letting the air expand again pulled heat out of water until it froze. His Patent No. 8080 was the first U.S. patent for mechanical refrigeration, and Florida gave his statue to the U.S. Capitol in 1914.
+          <span class="src">Photo: <a href="https://www.si.edu/object/gorrie-ice-machine-patent-model%3Anmah_846192">Smithsonian National Museum of American History</a> (public domain), background removed</span></figcaption>
       </figure>
-      <!-- IMAGE SLOT: drop a photo at images/pi-carrier.jpg and this figure appears on its own.
-           Looking for: a public-domain photo of Willis Carrier (Wikimedia Commons or Library of Congress) -->
-      <figure class="fig zoom" id="fig-carrier" data-slot="a public-domain photo of Willis Carrier (Wikimedia Commons or Library of Congress)" hidden>
-        <img src="images/pi-carrier.jpg" alt="Willis Carrier, the engineer who designed the first modern air conditioning system in 1902">
-        <figcaption><b data-fig>Willis Carrier.</b> In 1902 he designed a system for a Brooklyn printing plant that controlled humidity as well as temperature, the start of modern air conditioning.
-          <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+      <figure class="fig zoom" id="fig-carrier">
+        <img src="images/pi-carrier.jpg" alt="Willis Carrier, an older man in a suit, resting his hand on a large industrial chiller" loading="lazy">
+        <figcaption><b data-fig>Willis Carrier with one of his chillers.</b> His 1902 system for a Brooklyn printing plant controlled humidity as well as temperature, the start of modern air conditioning.
+          <span class="src">Photo: Carrier Corporation archives, via <a href="https://www.tennessean.com/story/sponsor-story/middle-tennessee-electric/2018/06/14/yankee-who-changed-south/696318002/">The Tennessean</a></span></figcaption>
       </figure>
     </div>
 
@@ -239,12 +235,10 @@
       </div>
     </div>
 
-    <!-- IMAGE SLOT: drop a photo at images/pi-currents.jpg and this figure appears on its own.
-         Looking for: 1893 Chicago World's Fair lit up at night, or the Adams power plant at Niagara Falls (public domain) -->
-    <figure class="fig zoom" id="fig-currents" data-slot="1893 Chicago World's Fair lit up at night, or the Adams power plant at Niagara Falls (public domain)" hidden>
-      <img src="images/pi-currents.jpg" alt="A historic image from the war of the currents, such as the Niagara Falls power plant or the 1893 Chicago World's Fair lit at night">
-      <figcaption><b data-fig>AC's big win.</b> Electric light at the 1893 World's Columbian Exposition in Chicago, or the Niagara Falls power plant that lit Buffalo in 1896.
-        <span class="src">Photo: <span class="slot-todo">credit to add</span></span></figcaption>
+    <figure class="fig zoom" id="fig-currents">
+      <img src="images/pi-currents.jpg" alt="Nikola Tesla sitting calmly in a chair, reading, while huge bolts of artificial lightning from his giant coil fill his Colorado Springs laboratory" loading="lazy">
+      <figcaption><b data-fig>Nikola Tesla in his Colorado Springs lab, 1899.</b> The bolts came from his "magnifying transmitter," a giant high-voltage AC coil. The photo is a staged double exposure: the sparks and Tesla were photographed separately, because sitting there during a discharge would have been deadly. It was made to promote his 1900 article in <em>The Century Magazine</em>, years after AC had won the war of the currents, but it shows why Tesla became the face of alternating current.
+        <span class="src">Photo: Dickenson V. Alley, 1899 (public domain), via <a href="https://commons.wikimedia.org/wiki/File:Nikola_Tesla,_with_his_equipment_Wellcome_M0014782.jpg">Wikimedia Commons</a> (Wellcome Collection)</span></figcaption>
     </figure>
 
     <div class="prose">
@@ -329,6 +323,9 @@
       </div>
 
       <p><strong>Solar's limit is the evening.</strong> Even after all that growth, only about 12% of Florida's electricity came from renewables in 2025, almost all of it solar, up from about 8% the year before. Natural gas still made roughly three-quarters. The sun sets right when people get home and the AC is still running hard. That's why FPL is adding over 2.2 GW of batteries in 2026 and 2027, and plans to lift its own solar share from 11% in 2025 to 26% by 2035.</p>
+      <div class="aside">
+        <p><strong>Gates on the missing piece: power lines.</strong> Bill Gates's first job, in high school, was writing software for the organization that runs the power grid in the Northwest. In a 2023 post, <a href="https://www.gatesnotes.com/transmission">"The surprising key to a clean energy future,"</a> he argues the grid itself is the bottleneck: the best places for solar and wind are often far from cities, and, as he puts it, "You can't exactly ship sunlight in a railcar." He counts more than 1,000 gigawatts of clean energy projects waiting for approval, mostly because there aren't enough lines to carry their power. Most of today's lines were built between the 1950s and the 1970s, and he names three things holding new ones back: planning, permitting and paying for them.</p>
+      </div>
 
     </div>
 
@@ -374,6 +371,28 @@
         <p>Because it's a product, getting CO₂ to zero means getting one factor to almost zero. People and services are going <em>up</em>, and that's the point: more people living better. Efficiency (<i>E</i>) can only improve so far. So the factor that has to head toward zero is <i>C</i>.</p>
         <div class="worked">Florida, coal → gas: C roughly halves for that power → its CO₂ roughly halves (P, S, E unchanged)<br>Better air conditioners: E shrinks<br>Solar, nuclear, batteries: C heads toward 0</div>
         <p><strong>Sanity check:</strong> if any one factor hits zero, the whole product is zero, no matter how big the others get. That's why Gates argued for breakthroughs in cheap, clean energy rather than just using less of it.</p>
+      </div>
+
+      <div class="math-box">
+        <span class="tag">The math, for the nerds</span>
+        <h3>Why the equation works, and what's inside C</h3>
+        <p><strong>1. It's bookkeeping, not a theory.</strong> Write each factor as a ratio and the units cancel, the same way conversion factors cancel in chemistry:</p>
+        <math display="block">
+          <mrow><msub><mtext>CO</mtext><mn>2</mn></msub><mo>=</mo><mi>P</mi><mo>×</mo>
+            <mfrac><mtext>services</mtext><mi>P</mi></mfrac><mo>×</mo>
+            <mfrac><mtext>energy</mtext><mtext>services</mtext></mfrac><mo>×</mo>
+            <mfrac><msub><mtext>CO</mtext><mn>2</mn></msub><mtext>energy</mtext></mfrac></mrow>
+        </math>
+        <p>Everything on the right cancels down to CO₂, so the equation is always true. Economists call a version of it the <em>Kaya identity</em>, usually with GDP in place of "services." Its power isn't predicting anything. It's splitting one scary number into four knobs you can study separately.</p>
+        <p><strong>2. Growth rates add.</strong> Take the natural log of both sides and a product turns into a sum:</p>
+        <math display="block">
+          <mrow><mi>ln</mi><mspace width="0.2em"/><msub><mtext>CO</mtext><mn>2</mn></msub><mo>=</mo><mi>ln</mi><mspace width="0.2em"/><mi>P</mi><mo>+</mo><mi>ln</mi><mspace width="0.2em"/><mi>S</mi><mo>+</mo><mi>ln</mi><mspace width="0.2em"/><mi>E</mi><mo>+</mo><mi>ln</mi><mspace width="0.2em"/><mi>C</mi></mrow>
+        </math>
+        <p>Differentiate with respect to time, and since <i>d</i>(ln <i>x</i>)/<i>dt</i> is <i>x</i>'s growth rate, the yearly percent changes simply add:</p>
+        <div class="worked">%ΔCO₂ ≈ %ΔP + %ΔS + %ΔE + %ΔC<br>Example (illustrative): P +1%, S +2%, E −1.5% → C must fall 1.5% a year just to keep CO₂ flat</div>
+        <p><strong>3. Why gas has a smaller C than coal: chemistry.</strong> Coal is mostly carbon, and burning carbon only makes CO₂. Methane, the main part of natural gas, also burns its hydrogen, which makes water and releases energy with no CO₂ at all:</p>
+        <div class="worked">Coal-like carbon: C + O₂ → CO₂ (about 394 kJ per CO₂ made)<br>Methane: CH₄ + 2 O₂ → CO₂ + 2 H₂O (about 890 kJ per CO₂ made)<br>890 ÷ 394 ≈ 2.3 → methane gets about 2.3× the energy for each CO₂</div>
+        <p>Real coal has some hydrogen and real gas isn't pure methane, so the measured gap is smaller. EIA lists about 96 kg of CO₂ per million BTU for coal and about 53 for natural gas, a ratio of about 0.55. Then the power plants widen it again: a modern combined-cycle gas plant turns a bigger share of its heat into electricity than a coal plant does (roughly 7,000 vs. 10,000 BTU of fuel per kWh), so per kWh of electricity, gas ends up around 0.4 kg of CO₂ and coal around 1. That's where "roughly half, or better" comes from.</p>
       </div>
     </div>
 
@@ -467,8 +486,9 @@
         <li>Heat and humidity: NOAA engineering weather data for <a href="https://www.ncei.noaa.gov/pub/data/EngineeringWeatherData_CDROM/engwx/ft_lauderdale_fl.pdf">Fort Lauderdale</a> and <a href="https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KTLH_EWD_IP.pdf">Tallahassee</a>; UF/IFAS, <a href="https://ask.ifas.ufl.edu/publication/FY1026">air conditioning in Florida homes</a>; Florida Climate Center (FSU), <a href="https://climatecenter.fsu.edu/topics/specials/floridas-hot-season">Florida's hot season</a></li>
         <li>Florida utilities and customer counts: <a href="https://outage-pro.com/outages/florida">Outage-Pro Florida summary</a> and <a href="https://outage-pro.com/outages/utility/florida-power-light-company">FPL summary</a> (Nov 2026); <a href="https://newsroom.fpl.com/Florida-quietly-reaches-peak-hurricane-season-FPL-urges-Floridians-to-stay-ready">FPL</a>; St. Lucie reactor size: <a href="https://www.nukeworker.com/forum/index.php?msg=227570">NukeWorker</a>; FPL solar farm sizes: <a href="https://cleanview.co/power-projects/operating/solar-farms/florida">Cleanview</a></li>
         <li>John Gorrie: <a href="https://aoc.gov/explore-capitol-campus/art/john-gorrie">Architect of the Capitol</a>; <a href="https://www.si.edu/object/gorrie-ice-machine-patent-model%3Anmah_846192">Smithsonian, Gorrie ice machine patent model</a>; <a href="https://www.hmdb.org/m.asp?m=173776">Historical Marker Database</a>. Willis Carrier: <a href="https://www.carrier.com/us/en/history/invention-of-air-conditioning/">Carrier, Invention of air conditioning</a></li>
-        <li>War of the currents: U.S. Department of Energy, <a href="https://www.energy.gov/articles/war-currents-ac-vs-dc-power">The War of the Currents: AC vs. DC Power</a></li>
-        <li>Bill Gates, <a href="https://www.ted.com/talks/bill_gates_innovating_to_zero">Innovating to zero!</a> (TED2010)</li>
+        <li>War of the currents: U.S. Department of Energy, <a href="https://www.energy.gov/articles/war-currents-ac-vs-dc-power">The War of the Currents: AC vs. DC Power</a>; Tesla photo: <a href="https://publicdomainreview.org/collection/nikola-tesla-in-his-laboratory">The Public Domain Review</a>, <a href="https://www.pbs.org/tesla/ll/cs_seated_pop.html">PBS</a></li>
+        <li>Bill Gates, <a href="https://www.ted.com/talks/bill_gates_innovating_to_zero">Innovating to zero!</a> (TED2010); <a href="https://www.gatesnotes.com/transmission">The surprising key to a clean energy future</a> (Gates Notes, Jan 2023)</li>
+        <li>CO₂ per unit of fuel energy: EIA, <a href="https://www.eia.gov/environment/emissions/co2_vol_mass.php">Carbon dioxide emissions coefficients</a> and <a href="https://www.eia.gov/tools/faqs/faq.php?id=73&amp;t=11">How much CO₂ is produced when different fuels are burned?</a></li>
         <li>PortMiami shore power launch: <a href="https://maritime-executive.com/article/portmiami-launches-shore-power-for-cruise-ships-after-three-year-project">The Maritime Executive</a> (June 2024)</li>
         <li>Exports: <a href="https://ustr.gov/countries-regions/united-states-trade-data/florida">USTR Florida trade data</a> (2025)</li>
         <li>Wind law: <a href="https://www.flsenate.gov/Laws/Statutes/2024/377.708">Florida Statutes 377.708</a>; <a href="https://electrek.co/2024/03/05/florida-wind-turbine-ban/">Electrek</a>; <a href="https://wusf.org/politics-issues/2024-03-08/bill-prevents-offshore-wind-energy-headed-to-desantis">WUSF</a> (2024)</li>
@@ -495,9 +515,9 @@
     </div>
   </footer>
 
-  <script src="energy-data.js?v=2026-12-07b"></script>
-  <script src="charts.js?v=2026-12-07b"></script>
-  <script src="energy-charts.js?v=2026-12-07b"></script>
-  <script src="site.js?v=2026-12-07b"></script>
+  <script src="energy-data.js?v=2026-12-07c"></script>
+  <script src="charts.js?v=2026-12-07c"></script>
+  <script src="energy-charts.js?v=2026-12-07c"></script>
+  <script src="site.js?v=2026-12-07c"></script>
 </body>
 </html>
