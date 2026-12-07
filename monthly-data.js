@@ -57,7 +57,7 @@ window.MONTHLY = [
         "A 2013 study by researchers in Norway and England found the blue winter eye is much more sensitive to light. The trade-off is a less sharp image, which is a good deal when the sun barely rises for weeks."
       ],
 
-      question: "If months of darkness are what turn a reindeer's eyes blue, what happens to a reindeer that spends the winter under bright lights?",
+      question: "In 2012, the BMJ published a real study on why Rudolph's nose is red: reindeer noses carry about 25% more blood vessels than ours, which keeps them from freezing. But a warm nose in Arctic air is also a heat leak. How does a reindeer keep its nose from freezing without losing too much heat through it?",
 
       vocab: [
         ["le renne", "reindeer (masculine)"],
@@ -75,6 +75,7 @@ window.MONTHLY = [
 
       sources: [
         ["Stokkan et al., \"Shifting mirrors\", Proceedings of the Royal Society B (2013)", "https://pubmed.ncbi.nlm.nih.gov/24174115/"],
+        ["Ince et al., \"Why Rudolph's nose is red\", BMJ (2012)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3524369/"],
         ["National Geographic, \"Caribou (reindeer)\"", "https://www.nationalgeographic.com/animals/mammals/facts/caribou"],
         ["Photo via the Cairngorm Reindeer Herd", "https://www.cairngormreindeer.co.uk/2024/03/01/why-cant-i-touch-the-reindeer/"]
       ]
