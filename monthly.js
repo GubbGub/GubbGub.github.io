@@ -45,7 +45,7 @@
     var art = a.image
       ? '<img src="' + esc(a.image) + '" alt="' + esc(a.imageAlt) + '"' +
           (a.photo ? ' class="photo"' : '') + focus(a) + '>'
-      : '<div class="figure" role="img" aria-label="Placeholder for the ' + esc(a.english) + ' drawing">your drawing goes here</div>';
+      : '<div class="figure" role="img" aria-label="Placeholder for the ' + esc(a.english) + ' photo">photo coming soon</div>';
 
     return '' +
       '<article class="card field-notes monthly" ' + accentStyle(m) + '>' +
@@ -89,6 +89,16 @@
     return x.imageFocus ? ' style="object-position:' + esc(x.imageFocus) + '"' : '';
   }
 
+  // LEARN: a small paper gift tag under the photo. <dl> pairs labels with values, like "To" and "From".
+  function giftTag(lines) {
+    if (!lines) return "";
+    return '<dl class="gift-tag">' + lines.map(function (l) {
+      return l[0]
+        ? '<div><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd></div>'
+        : '<div class="gift-note"><dd>' + esc(l[1]) + '</dd></div>';
+    }).join("") + '</dl>';
+  }
+
   function note(heading, text) {
     return '<dl class="note"><dt class="tag">' + esc(heading) + '</dt><dd>' + esc(text) + '</dd></dl>';
   }
@@ -107,7 +117,7 @@
       ? '<figure class="pt-photo">' + imgs.map(function (im) {
           return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '"' +
             (im.logo ? ' class="logo"' : '') + focus({ imageFocus: im.focus }) + '>';
-        }).join("") + '</figure>'
+        }).join("") + giftTag(p.giftTag) + '</figure>'
       : '';
     return '' +
       '<article class="card portrait' + (photo ? ' has-photo' : '') + tributeClass(m) + '" ' + (m.tribute ? accentStyle(m) : '') + '>' +
@@ -155,14 +165,14 @@
   }
 
   // LEARN: if a drawing isn't uploaded yet, swap the broken image for the dashed
-  // "your drawing goes here" box instead of showing a broken-image icon.
+  // "photo coming soon" box instead of showing a broken-image icon.
   document.querySelectorAll(".fn-art img").forEach(function (img) {
     function fallback() {
       var box = document.createElement("div");
       box.className = "figure";
       box.setAttribute("role", "img");
       box.setAttribute("aria-label", img.alt);
-      box.textContent = "your drawing goes here";
+      box.textContent = "photo coming soon";
       img.replaceWith(box);
     }
     if (img.complete && img.naturalWidth === 0) fallback();

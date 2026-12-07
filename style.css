@@ -582,6 +582,35 @@ footer a { color: var(--ink-2); }
 .portrait.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
 .pt-photo { margin: 0; display: flex; flex-direction: column; gap: 20px; }
 .pt-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+/* GIFT TAG under a Portrait photo.
+   LEARN: ::before draws the punched hole without any extra HTML. transform: rotate() tilts the
+   tag a couple of degrees so it looks tied on rather than typeset. */
+.gift-tag {
+  position: relative;
+  margin: 6px 18px 0;
+  padding: 18px 20px 16px 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .06);
+  transform: rotate(-2deg);
+  font-size: 15px;
+}
+.gift-tag::before {
+  content: "";
+  position: absolute; left: 12px; top: 50%;
+  width: 9px; height: 9px; margin-top: -5px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+.gift-tag div { display: flex; gap: 10px; align-items: baseline; }
+.gift-tag div + div { margin-top: 4px; }
+.gift-tag dt { width: 40px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--month, var(--ink-3)); }
+.gift-tag dd { margin: 0; font-family: var(--serif); font-style: italic; color: var(--ink); }
+.gift-tag .gift-note { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.gift-tag .gift-note dd { font-style: normal; font-family: inherit; font-size: 13px; color: var(--ink-3); }
+
 .pt-photo img.logo { aspect-ratio: auto; width: 62%; margin: 4px auto; object-fit: contain; border: none; border-radius: 0; }
 
 /* LEARN: TRIBUTE ("blood stripe"). On a Marine's dress blue trousers, a scarlet stripe runs down

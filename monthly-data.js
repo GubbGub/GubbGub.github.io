@@ -30,6 +30,82 @@
 
 window.MONTHLY = [
   {
+    id: "2026-12",
+    label: "December 2026",
+    accent: { light: "#2F5D8A", dark: "#8DB8E8" },   // winter blue, the color a reindeer's eyes turn in December
+
+    animal: {
+      kicker: "Animal of the Month",
+      number: 3,
+      french: "Le renne",
+      english: "Reindeer",
+      nickname: "caribou, in North America",
+      scientific: "Rangifer tarandus",
+      status: "Vulnerable on the IUCN Red List",
+      image: "images/reindeer.jpg",
+      imageAlt: "A reindeer with tall antlers walking across autumn moorland, looking toward the camera.",
+      photo: true,
+      imageFocus: "45% 40%",
+
+      biology: [
+        "Reindeer and caribou are the same species. In Europe and Asia they're called reindeer; in North America, wild ones are called caribou.",
+        "They're the only deer whose females grow antlers too. Males drop theirs in November or December, after the mating season, while females keep theirs through the winter to dig for food under the snow. So a reindeer still wearing antlers on Christmas Eve is most likely a female."
+      ],
+
+      behavior: [
+        "Their eyes change color with the seasons. The tapetum lucidum, a mirror-like layer behind the retina, is gold during the Arctic summer and turns a deep blue during the months of winter darkness.",
+        "A 2013 study by researchers in Norway and England found the blue winter eye is much more sensitive to light. The trade-off is a less sharp image, which is a good deal when the sun barely rises for weeks."
+      ],
+
+      question: "If months of darkness are what turn a reindeer's eyes blue, what happens to a reindeer that spends the winter under bright lights?",
+
+      vocab: [
+        ["le renne", "reindeer (masculine)"],
+        ["les bois", "antlers"],
+        ["le troupeau", "herd"],
+        ["le traîneau", "sleigh"],
+        ["la nuit polaire", "polar night"],
+        ["creuser", "to dig"]
+      ],
+      sentence: {
+        fr: "En hiver, les yeux du renne passent de l'or au bleu.",
+        en: "In winter, a reindeer's eyes turn from gold to blue."
+      },
+      word: { fr: "le renne", en: "reindeer" },
+
+      sources: [
+        ["Stokkan et al., \"Shifting mirrors\", Proceedings of the Royal Society B (2013)", "https://pubmed.ncbi.nlm.nih.gov/24174115/"],
+        ["National Geographic, \"Caribou (reindeer)\"", "https://www.nationalgeographic.com/animals/mammals/facts/caribou"],
+        ["Photo via the Cairngorm Reindeer Herd", "https://www.cairngormreindeer.co.uk/2024/03/01/why-cant-i-touch-the-reindeer/"]
+      ]
+    },
+
+    person: {
+      kicker: "Person of the Month",
+      name: "Saint Nicholas of Myra",
+      years: "c. 270–343 (traditional dates)",
+      role: "Bishop of Myra | a.k.a. Santa\u00A0Claus",   // \u00A0 = non-breaking space, keeps "Santa Claus" on one line
+      images: [
+        { src: "images/st-nicholas.jpg", alt: "Saint Nicholas, painted by Jaroslav Čermák: a gray-bearded bishop in red vestments, raising one hand in blessing and holding a book.", focus: "50% 20%" }
+      ],
+      // LEARN: "giftTag" draws a little paper gift tag under the photo. Lines are [label, text].
+      giftTag: [["To", "whoever needs it"], ["From", "Nicholas"], ["", "No thanks necessary."]],
+
+      notes: [
+        ["Why him", "It's December and I love Christmas, so this month's pick was easy: the real person behind Santa Claus. Most people have no idea Santa started out as a fourth-century bishop. And while many of the Church's great minds, like Thomas Aquinas, left behind libraries of careful thought, Nicholas left almost nothing in writing. What he left is a reputation for action, and that's what caught my attention."],
+        ["What he did", "Nicholas was a fourth-century bishop in Myra, in what is now southern Turkey. The stories say he gave away the inheritance his parents left him, stepped in to free men who had been jailed or condemned unjustly, and, most famously, tossed bags of gold through a poor family's window on three nights so the father could pay his daughters' dowries instead of losing them to a life they never chose. He did it in secret, so nobody would owe him thanks."],
+        ["A note on the sources", "Very little about him is certain. The earliest full account of his life was written roughly 350 years after he died, so some of these stories are surely legend. But legends show what people remembered someone for, and with Nicholas it was the same thing every time: quiet, practical help."],
+        ["What I'm taking from it", "Two things about his giving often get lost today: it went straight at the real problem, and it never asked for thanks. Picture being behind on rent, about to lose your home and completely discouraged, then waking up to exactly what you need sitting on the counter, with no embarrassment and no pity attached. It's easy now to give just to check a box, or to complain about the whole thing. Whether you're Catholic or not, and whether you celebrate Christmas or not, the lesson is the same: empathy is active. And it's coming to town."]
+      ],
+
+      sources: [
+        ["Jona Lendering, \"Nicholas of Myra: early evidence\" (St. Nicholas Center)", "https://www.stnicholascenter.org/who-is-st-nicholas/real-person/early-sources"],
+        ["Encyclopaedia Britannica, \"St. Nicholas\"", "https://www.britannica.com/biography/Saint-Nicholas"],
+        ["Painting: Jaroslav Čermák, via Wikipedia", "https://en.wikipedia.org/wiki/Saint_Nicholas"]
+      ]
+    }
+  },
+  {
     id: "2026-11",
     label: "November 2026",
     accent: { light: "#A50016", dark: "#F2848C" },   // Marine Corps scarlet, for the Corps' birthday (Nov 10)
