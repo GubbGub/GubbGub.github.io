@@ -34,9 +34,9 @@ window.PROJECTS = [
       {
         title: "Math Art",
         status: "In progress",
-        about: "Generative art from chaotic systems. Strange attractors like the Aizawa and Clifford systems, plotted in Python and rendered as wallpapers.",
-        stack: ["Python", "Matplotlib"],
-        image: { src: "images/aizawa.jpg", alt: "The Aizawa attractor: a dense, glowing blue ribbon of looping curves on a dark background." },
+        about: "Generative art from chaotic systems. The Lorenz, Rössler, Aizawa, Clifford and de Jong attractors, rendered in Python as wallpapers for Mac, 4K and phone, plus one attractor in seven color palettes, seamless animated loops, and parameter studies that show order breaking into chaos and coming back.",
+        stack: ["Python", "NumPy", "Matplotlib", "ffmpeg"],
+        video: { src: "videos/lorenz-orbit.mp4", poster: "videos/lorenz-orbit-poster.jpg" },
         links: [["Code on GitHub", "https://github.com/GubbGub/math-art"]]
       }
     ]
@@ -47,7 +47,7 @@ window.PROJECTS = [
       {
         title: "Python Intro",
         status: "In progress",
-        about: "A small, no-fluff Python course built from my own study notes. Every lesson follows one rule: one idea, one example, one exercise. Lessons 0–4 are written; the rest are on the roadmap.",
+        about: "A small, no-fluff Python course built from my own study notes. Every lesson follows one rule: one idea, one example, one exercise. All 13 lessons are written, from setup to files, modules and a final project, each linked to the matching OpenStax chapter and to lectures from MIT 6.100L and Harvard's CS50P.",
         stack: ["Python", "HTML", "JavaScript"],
         links: [
           ["Take the course", "https://gubbgub.github.io/python-intro/"],
