@@ -37,7 +37,7 @@ window.PROJECTS = [
         about: "Generative art from chaotic systems: the Lorenz, Rössler, Aizawa, Thomas, Halvorsen and Dadras attractors, the Clifford and de Jong maps, and the logistic map's road to chaos. Rendered in Python as wallpapers and 300 dpi prints, with one attractor in seven color palettes, animated loops (one draws itself from a single point), and parameter studies.",
         stack: ["Python", "NumPy", "Matplotlib", "ffmpeg"],
         video: { src: "videos/lorenz-orbit.mp4", poster: "videos/lorenz-orbit-poster.jpg" },
-        links: [["Code on GitHub", "https://github.com/GubbGub/math-art"]]
+        links: [["Open the gallery", "math-art.html"], ["Code on GitHub", "https://github.com/GubbGub/math-art"]]
       },
       {
         title: "The Sum of the Odd Squares",

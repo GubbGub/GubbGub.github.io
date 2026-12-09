@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!--
+  MATH ART GALLERY
+  LEARN: the words live here; math-art.js reads each <section data-piece="..."> and draws
+  that attractor into its <canvas>, live, from the equations. math-art.css styles only this page.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Art · Jared Bridgewater</title>
+  <meta name="description" content="A live gallery of strange attractors: Lorenz, Rössler, Thomas, Halvorsen, Clifford, the logistic map and more. Recolor them, turn them, and change the numbers to see what they do.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=2026-12-07a">
+  <link rel="stylesheet" href="math-art.css?v=2026-12-09a">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="index.html">Jared Bridgewater</a>
+      <div class="nav-right">
+        <ul>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#deep-dives">Deep dives</a></li>
+          <li><a href="index.html#monthly">Monthly</a></li>
+          <li><a href="index.html#explorations">Explorations</a></li>
+          <li><a href="index.html#reading">Reading</a></li>
+          <li><a href="index.html#francais">Français</a></li>
+          <li><a href="index.html#running">Running</a></li>
+          <li><a href="index.html#principles">Principles</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="archive-hero wrap">
+      <span class="tag">Math Art</span>
+      <h1>Strange attractors</h1>
+      <p>Each picture here is one simple rule, followed for a long time. They're drawn live in your browser, straight from the equations, so you can recolor them, turn the 3D ones by dragging, and change a number to see what it does. <a href="projects.html">All projects →</a></p>
+      <div class="ma-all">
+        <span class="ma-label">Color everything</span>
+        <div id="ma-all-colors" class="ma-chips"></div>
+      </div>
+      <nav class="ma-index" aria-label="Pieces in this gallery">
+        <a href="#lorenz">Lorenz</a><a href="#rossler">Rössler</a><a href="#aizawa">Aizawa</a><a href="#thomas">Thomas</a><a href="#halvorsen">Halvorsen</a><a href="#dadras">Dadras</a><a href="#clifford">Clifford</a><a href="#dejong">de Jong</a><a href="#logistic">Logistic map</a><a href="#loops">Loops</a><a href="#take-one-home">Wallpapers</a>
+      </nav>
+    </header>
+
+    <div class="wrap">
+      <section class="ma-primer card" aria-labelledby="primer-title">
+        <h2 id="primer-title">What's a strange attractor?</h2>
+        <div class="ma-primer-grid">
+          <div>
+            <h3>Where a rule ends up</h3>
+            <p>Start a point anywhere and apply a rule over and over. Wherever it ends up spending forever is the <em>attractor</em>. Sometimes that's a single resting point, sometimes a loop that repeats. A <em>strange</em> attractor is a shape the point never leaves but never repeats on, either.</p>
+          </div>
+          <div>
+            <h3>Predictable shape, unpredictable point</h3>
+            <p>Two starting points a hair apart soon end up on opposite sides of the shape. That's chaos: you can't say where the point will be later, even though the rule has no randomness in it and the shape itself is the same every time.</p>
+          </div>
+          <div>
+            <h3>Flows and maps</h3>
+            <p><b>Flows</b> move smoothly, so they're drawn as one glowing line, dark where it starts and bright where it ends. <b>Maps</b> jump from one spot to the next, so they're drawn by dropping thousands of points and counting where they land, like a long-exposure photo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== FLOWS ===================== -->
+      <section class="ma-piece" id="lorenz" data-piece="lorenz" aria-labelledby="lorenz-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="The Lorenz attractor: two looping wings, drawn as one glowing line"></canvas>
+          <p class="ma-status" hidden></p>
+          <span class="ma-hint">Drag to turn</span>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Flow · Edward Lorenz, 1963</span>
+          <h2 id="lorenz-title">Lorenz attractor</h2>
+          <p class="ma-eq"><i>ẋ</i> = σ(<i>y</i> − <i>x</i>), &nbsp; <i>ẏ</i> = <i>x</i>(ρ − <i>z</i>) − <i>y</i>, &nbsp; <i>ż</i> = <i>xy</i> − β<i>z</i></p>
+          <p>Lorenz, a meteorologist at MIT, boiled a model of air rising and sinking in a heated layer down to three numbers. A couple of years earlier he'd restarted a weather simulation from numbers rounded to three decimals and watched the new run drift completely away from the old one. This shape is what that looks like: the point flips between the two wings with no pattern you can predict. It's the system behind the phrase "butterfly effect," from a talk Lorenz gave in 1972.</p>
+          <p class="ma-try"><b>Try it.</b> Slide ρ. Below about 24.7, the point spirals in and comes to rest in the middle of one wing. At 28 it's chaos. Around 100, and again near 160, order comes back as a loop that repeats.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <section class="ma-piece" id="rossler" data-piece="rossler" aria-labelledby="rossler-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="The Rössler attractor: a flat spiral with a loop flung up out of it"></canvas>
+          <p class="ma-status" hidden></p>
+          <span class="ma-hint">Drag to turn</span>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Flow · Otto Rössler, 1976</span>
+          <h2 id="rossler-title">Rössler attractor</h2>
+          <p class="ma-eq"><i>ẋ</i> = −<i>y</i> − <i>z</i>, &nbsp; <i>ẏ</i> = <i>x</i> + <i>ay</i>, &nbsp; <i>ż</i> = <i>b</i> + <i>z</i>(<i>x</i> − <i>c</i>)</p>
+          <p>Rössler went looking for the simplest flow that could still be chaotic. There's only one nonlinear term, <i>zx</i>. The point spirals outward in a flat disk; once it's far enough out, that term flings it upward, and it falls back toward the middle to start again. Stretch, fold, repeat: that's the recipe behind most chaos.</p>
+          <p class="ma-try"><b>Try it.</b> Slide c up from 2.5. One loop, then two loops at about 3, four at 4, and chaos by about 4.2. Each split doubles the time it takes to repeat. The logistic map at the bottom of this page takes the same road.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <section class="ma-piece" id="aizawa" data-piece="aizawa" aria-labelledby="aizawa-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="The Aizawa (Langford) attractor: a sphere of loops with a tube running through it"></canvas>
+          <p class="ma-status" hidden></p>
+          <span class="ma-hint">Drag to turn</span>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Flow · after William Langford, 1984</span>
+          <h2 id="aizawa-title">Aizawa attractor</h2>
+          <p class="ma-eq"><i>ẋ</i> = (<i>z</i> − <i>b</i>)<i>x</i> − <i>dy</i>, &nbsp; <i>ẏ</i> = <i>dx</i> + (<i>z</i> − <i>b</i>)<i>y</i>, &nbsp; <i>ż</i> = <i>c</i> + <i>az</i> − <i>z</i>³/3 − (<i>x</i>² + <i>y</i>²)(1 + <i>ez</i>) + <i>fzx</i>³</p>
+          <p>This was the first piece in the collection. It's usually called the Aizawa attractor, but that name looks like a mix-up: mathematicians who went looking <a href="https://arxiv.org/abs/1905.08828" target="_blank" rel="noopener">couldn't find these equations in Yoji Aizawa's papers</a>. It's a version of a system William Langford used in 1984 to study how a smooth, doughnut-shaped motion (a torus) tears apart into chaos. The point circles the vertical axis while it rises and falls, and every so often it shoots down the tube through the middle.</p>
+          <p class="ma-try"><b>Try it.</b> Drag it to look straight down from the top: the sphere becomes a disk, and the tube becomes a dot in the center.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <section class="ma-piece" id="thomas" data-piece="thomas" aria-labelledby="thomas-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="The Thomas attractor: a six-armed pinwheel"></canvas>
+          <p class="ma-status" hidden></p>
+          <span class="ma-hint">Drag to turn</span>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Flow · René Thomas, 1999</span>
+          <h2 id="thomas-title">Thomas attractor</h2>
+          <p class="ma-eq"><i>ẋ</i> = sin <i>y</i> − <i>bx</i>, &nbsp; <i>ẏ</i> = sin <i>z</i> − <i>by</i>, &nbsp; <i>ż</i> = sin <i>x</i> − <i>bz</i></p>
+          <p>René Thomas was a biologist who studied feedback loops, like genes switching each other on and off. Here the same rule is passed around a circle: <i>y</i> pushes <i>x</i>, <i>z</i> pushes <i>y</i>, <i>x</i> pushes <i>z</i>. Looking straight down the diagonal, where <i>x</i> = <i>y</i> = <i>z</i>, lines the three axes up, and the symmetry shows as a pinwheel. The number <i>b</i> works like friction.</p>
+          <p class="ma-try"><b>Try it.</b> Slide b. Above about 0.33, friction wins and the point comes to rest. Between about 0.21 and 0.33 it settles into a loop that repeats. Below that it's chaos, and the lower you go, the farther it wanders. Press <i>Watch it draw</i> to see it grow out of a single point.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <section class="ma-piece" id="halvorsen" data-piece="halvorsen" aria-labelledby="halvorsen-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="The Halvorsen attractor: a three-lobed knot"></canvas>
+          <p class="ma-status" hidden></p>
+          <span class="ma-hint">Drag to turn</span>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Flow · Arne Dehli Halvorsen, 1997</span>
+          <h2 id="halvorsen-title">Halvorsen attractor</h2>
+          <p class="ma-eq"><i>ẋ</i> = −<i>ax</i> − 4<i>y</i> − 4<i>z</i> − <i>y</i>², &nbsp; and the same for <i>ẏ</i> and <i>ż</i> with the letters cycled</p>
+          <p>Halvorsen posted this to a Usenet math newsgroup in 1997, and the physicist J. C. Sprott later studied it. Like Thomas, the rule is passed around the three axes, but it uses squares instead of sines. Seen down the diagonal, it's a knot with three lobes, one for each axis.</p>
+          <p class="ma-try"><b>Try it.</b> Slide a. From about 1.3 to 1.5 it's chaotic. Past about 1.7 it starts to settle toward a loop that repeats. Below about 1.3 the point escapes and flies off to infinity.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <section class="ma-piece" id="dadras" data-piece="dadras" aria-labelledby="dadras-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="The Dadras attractor: two spiral scrolls joined at a narrow waist"></canvas>
+          <p class="ma-status" hidden></p>
+          <span class="ma-hint">Drag to turn</span>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Flow · Sara Dadras and Hamid Reza Momeni, 2009</span>
+          <h2 id="dadras-title">Dadras attractor</h2>
+          <p class="ma-eq"><i>ẋ</i> = <i>y</i> − <i>ax</i> + <i>byz</i>, &nbsp; <i>ẏ</i> = <i>cy</i> − <i>xz</i> + <i>z</i>, &nbsp; <i>ż</i> = <i>dxy</i> − <i>ez</i></p>
+          <p>Two electrical engineers designed this system to make "multi-scroll" attractors: depending on its numbers, the point winds around two, three or four spiral lobes. With these settings there are two scrolls joined at a narrow waist. The faint outer arcs are rare long trips the point takes before it falls back in.</p>
+          <p class="ma-try"><b>Try it.</b> Drag it around. From some angles the two scrolls slide behind each other and it looks like a single spiral.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <!-- ===================== MAPS ===================== -->
+      <section class="ma-piece" id="clifford" data-piece="clifford" aria-labelledby="clifford-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="A Clifford attractor: a cloud of points forming curved, lacy bands"></canvas>
+          <p class="ma-status" hidden></p>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Map · Clifford Pickover</span>
+          <h2 id="clifford-title">Clifford attractor</h2>
+          <p class="ma-eq"><i>x</i>′ = sin(<i>ay</i>) + <i>c</i> cos(<i>ax</i>), &nbsp; <i>y</i>′ = sin(<i>bx</i>) + <i>d</i> cos(<i>by</i>)</p>
+          <p>Named after Clifford Pickover, who wrote about it in his books on math and art. A map doesn't glide; each step jumps the point straight to a new spot. So instead of one line, tens of thousands of points jump 50 times each, and the brightness shows how many landed on each pixel. These are the numbers from the original Clifford piece in the repo.</p>
+          <p class="ma-try"><b>Try it.</b> Slide a and b. Some settings fill out a rich cloud; others collapse into a few thin curves, or just a handful of dots when the map falls into a cycle.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <section class="ma-piece" id="dejong" data-piece="dejong" aria-labelledby="dejong-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="A Peter de Jong attractor: a curled, cup-shaped cloud of points"></canvas>
+          <p class="ma-status" hidden></p>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Map · Peter de Jong</span>
+          <h2 id="dejong-title">de Jong attractor</h2>
+          <p class="ma-eq"><i>x</i>′ = sin(<i>ay</i>) − cos(<i>bx</i>), &nbsp; <i>y</i>′ = sin(<i>cx</i>) − cos(<i>dy</i>)</p>
+          <p>A close cousin of Clifford's map, credited to Peter de Jong and made popular by Paul Bourke's online catalog of attractors. This is the piece that appears in all seven palettes in the repo, which is what the color buttons do here too: the math never changes, only the color.</p>
+          <p class="ma-try"><b>Try it.</b> Slide a and b. Small changes can fold the cup into ribbons, a spiral, or a scatter of points.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <section class="ma-piece" id="logistic" data-piece="logistic" aria-labelledby="logistic-title">
+        <div class="ma-art">
+          <canvas role="img" aria-label="Bifurcation diagram of the logistic map: one line splits into two, four, eight, then dissolves into chaos"></canvas>
+          <p class="ma-status" hidden></p>
+        </div>
+        <div class="ma-text">
+          <span class="ma-kicker">Map · Robert May, 1976</span>
+          <h2 id="logistic-title">The logistic map</h2>
+          <p class="ma-eq"><i>x</i><sub><i>n</i>+1</sub> = <i>r</i> <i>x</i><sub><i>n</i></sub>(1 − <i>x</i><sub><i>n</i></sub>)</p>
+          <p>Maybe the simplest rule there is: a population grows by a factor <i>r</i>, but crowding holds it back. For each <i>r</i> (left to right), run it a long time, throw away the start, and plot every value <i>x</i> keeps visiting. Below <i>r</i> = 3 it settles on one value. Then it splits into two, then four at 3.449, eight, and so on, faster and faster, until around 3.57 it turns into chaos. Each split comes about 4.669 times sooner than the last: Feigenbaum's constant, which shows up in every system that doubles its way into chaos, Rössler included.</p>
+          <p class="ma-try"><b>Try it.</b> Slide the start of the range to zoom in on the chaos. Look for the clear stripe near 3.83: a window where order comes back as a cycle through three values before chaos closes in again.</p>
+          <div class="ma-controls"></div>
+        </div>
+      </section>
+
+      <!-- ===================== LOOPS ===================== -->
+      <section id="loops" class="ma-section">
+        <div class="ma-section-head">
+          <span class="tag">Loops</span>
+          <h2>Animated loops</h2>
+          <p>Rendered in Python and ffmpeg. Each one ends exactly where it began, so it loops forever.</p>
+        </div>
+        <div class="ma-loops">
+          <figure class="ma-loop">
+            <video muted loop playsinline controls preload="metadata" poster="videos/thomas-draw-poster.jpg"><source src="videos/thomas-draw.mp4" type="video/mp4"></video>
+            <figcaption><b>Thomas, drawing itself.</b> One point starts just off the center and its trail grows into the pinwheel: slowly while it spirals out, then faster.</figcaption>
+          </figure>
+          <figure class="ma-loop">
+            <video muted loop playsinline controls preload="metadata" poster="videos/lorenz-orbit-poster.jpg"><source src="videos/lorenz-orbit.mp4" type="video/mp4"></video>
+            <figcaption><b>Lorenz orbit.</b> The camera circles the attractor once, 360° in 12 seconds.</figcaption>
+          </figure>
+          <figure class="ma-loop">
+            <video muted loop playsinline controls preload="metadata" poster="videos/clifford-morph-poster.jpg"><source src="videos/clifford-morph.mp4" type="video/mp4"></video>
+            <figcaption><b>Clifford morph.</b> The numbers <i>a</i> and <i>b</i> travel around a small circle and come back, so the shape keeps reshaping itself.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== STUDIES ===================== -->
+      <section class="ma-section">
+        <div class="ma-section-head">
+          <span class="tag">Studies</span>
+          <h2>Same equations, different numbers</h2>
+        </div>
+        <figure class="ma-study">
+          <img src="images/math-art/lorenz-rho.jpg" alt="Four Lorenz panels: at rho 14 the path comes to rest, at 28 it is chaotic, at 99.96 and 160 it repeats a loop" loading="lazy">
+          <figcaption>Lorenz as ρ grows: it comes to rest, turns chaotic, then settles into loops that repeat.</figcaption>
+        </figure>
+        <figure class="ma-study">
+          <img src="images/math-art/clifford-grid.jpg" alt="A grid of 24 Clifford attractors, each with slightly different a and b" loading="lazy">
+          <figcaption>Clifford across a grid of <i>a</i> and <i>b</i>: small steps turn a full cloud into a few thin threads.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ===================== DOWNLOADS ===================== -->
+      <section id="take-one-home" class="ma-section">
+        <div class="ma-section-head">
+          <span class="tag">Downloads</span>
+          <h2>Take one home</h2>
+          <p>Every piece comes as a wallpaper and as a print-ready file.</p>
+        </div>
+        <div class="ma-downloads">
+          <div class="card">
+            <h3>Wallpapers</h3>
+            <p>MacBook (5120 × 3328), 4K (3840 × 2160) and iPhone (1290 × 2796), with the art kept clear of the clock.</p>
+            <a href="https://github.com/GubbGub/math-art/tree/main/wallpapers" target="_blank" rel="noopener">Browse wallpapers&nbsp;→</a>
+          </div>
+          <div class="card">
+            <h3>Prints</h3>
+            <p>300 dpi files: square (16 × 16 in) and poster (12 × 18 in, which scales up to 24 × 36 in).</p>
+            <a href="https://github.com/GubbGub/math-art/tree/main/prints" target="_blank" rel="noopener">Browse prints&nbsp;→</a>
+          </div>
+          <div class="card">
+            <h3>The code</h3>
+            <p>Python, NumPy and Matplotlib. Every piece is one short script, and one command renders every wallpaper.</p>
+            <a href="https://github.com/GubbGub/math-art" target="_blank" rel="noopener">Code on GitHub&nbsp;→</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Jared Bridgewater · Written between study sessions</span>
+      <span><a href="index.html">Home</a> · <a href="https://github.com/GubbGub">GitHub</a></span>
+      <p class="rights">Code and writing are free to share with credit. Artwork © 2026 Jared Bridgewater, all rights reserved. <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/LICENSE.md">License</a></p>
+    </div>
+  </footer>
+
+  <script src="math-art.js?v=2026-12-09a"></script>
+  <script src="site.js?v=2026-12-07d"></script>
+</body>
+</html>

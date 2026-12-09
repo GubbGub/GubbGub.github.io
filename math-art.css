@@ -1,0 +1,118 @@
+/* MATH ART GALLERY (math-art.html only)
+   LEARN: this page has its own small stylesheet on top of style.css, so the rest of
+   the site doesn't download rules it never uses. It reuses style.css's variables
+   (--ink, --line, --surface...), so light and dark mode just work. */
+
+/* ---------- Top of the page ---------- */
+.ma-all { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 28px; }
+.ma-label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.ma-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ma-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: inherit; font-size: 14px; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 12px 5px 6px; cursor: pointer; text-transform: capitalize;
+}
+.ma-chip:hover { color: var(--ink); border-color: var(--ink-3); }
+.ma-chip i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.ma-chip:last-child { padding-left: 12px; text-transform: none; }
+
+.ma-index { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; font-size: 15px; }
+.ma-index a { color: var(--ink-2); }
+.ma-index a:hover { color: var(--accent); }
+
+/* ---------- The primer card ---------- */
+.ma-primer { margin-top: 44px; }
+.ma-primer h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 0 0 18px; letter-spacing: -.01em; }
+.ma-primer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.ma-primer h3 { font-size: 17px; margin: 0 0 6px; }
+.ma-primer p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+/* ---------- One piece: the art beside its story ---------- */
+.ma-piece {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding-top: 72px;
+  scroll-margin-top: 40px;   /* LEARN: leaves room under the sticky nav when you jump here from the index */
+}
+.ma-art { position: relative; position: sticky; top: 76px; }
+.ma-art canvas {
+  display: block; width: 100%; aspect-ratio: 16 / 10;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: #0A0A0C;
+  touch-action: pan-y;        /* LEARN: vertical swipes still scroll the page; sideways drags turn the shape */
+}
+[data-piece="logistic"] .ma-art canvas { background: #EDE8DC; }
+.ma-piece:has(.ma-hint) canvas { cursor: grab; }
+.ma-art canvas.dragging { cursor: grabbing; }
+.ma-hint {
+  position: absolute; right: 14px; bottom: 12px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase;
+  color: rgba(255,255,255,.45); pointer-events: none;
+}
+.ma-status {
+  position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 24px;
+  text-align: center; color: rgba(255,255,255,.75); font-size: 15px;
+}
+.ma-status[hidden] { display: none; }
+
+.ma-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.ma-text h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 36px); letter-spacing: -.015em; line-height: 1.15; margin: 6px 0 14px; }
+.ma-text p { color: var(--ink-2); margin: 0 0 14px; font-size: 16px; }
+.ma-eq {
+  font-family: var(--serif); font-size: 17px !important; color: var(--ink) !important;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 14px; line-height: 1.7;
+}
+.ma-try { color: var(--ink) !important; }
+
+/* ---------- Controls ---------- */
+.ma-controls { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.ma-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.ma-swatch {
+  width: 30px; height: 30px; border-radius: 50%; cursor: pointer; padding: 0;
+  border: 1px solid var(--line); box-shadow: inset 0 0 0 2px var(--canvas);
+}
+.ma-swatch:hover { transform: scale(1.08); }
+.ma-swatch[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.ma-slider { display: grid; grid-template-columns: 5.5em 1fr 4em; align-items: center; gap: 12px; font-size: 15px; color: var(--ink-2); }
+.ma-slider span { font-family: var(--serif); font-style: italic; color: var(--ink); }
+.ma-slider input { width: 100%; accent-color: var(--accent); }
+.ma-slider output { font-family: var(--mono); font-size: 13px; text-align: right; color: var(--ink); }
+
+.ma-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.ma-btn {
+  font: inherit; font-size: 14px; cursor: pointer;
+  color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px;
+}
+.ma-btn:hover { border-color: var(--ink-3); }
+.ma-btn:first-child:not(:last-child) { color: #fff; background: var(--ink); border-color: var(--ink); }
+:root[data-theme="dark"] .ma-btn:first-child:not(:last-child) { color: #000; }
+button.ma-btn:focus-visible, .ma-swatch:focus-visible, .ma-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Loops, studies, downloads ---------- */
+.ma-section { padding-top: 96px; }
+.ma-section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 36px); letter-spacing: -.015em; margin: 8px 0 8px; }
+.ma-section-head p { color: var(--ink-2); margin: 0 0 24px; }
+.ma-loops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.ma-loop, .ma-study { margin: 0; }
+.ma-loop video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; border: 1px solid var(--line); }
+.ma-loop figcaption, .ma-study figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
+.ma-loop figcaption b { color: var(--ink); }
+.ma-study + .ma-study { margin-top: 28px; }
+.ma-study img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+.ma-downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.ma-downloads h3 { margin: 0 0 6px; font-size: 19px; }
+.ma-downloads p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+main { padding-bottom: 96px; }
+
+/* ---------- Narrow screens: stack everything ---------- */
+@media (max-width: 860px) {
+  .ma-piece { grid-template-columns: 1fr; gap: 22px; padding-top: 56px; }
+  .ma-art { position: relative; top: 0; }
+  .ma-primer-grid, .ma-loops, .ma-downloads { grid-template-columns: 1fr; }
+}
