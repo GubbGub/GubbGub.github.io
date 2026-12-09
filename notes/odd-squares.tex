@@ -1,0 +1,581 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+% Notes on Project Euler "Problem Zero": the sum of the odd squares
+%
+% Compile in TeXworks with "pdfLaTeX+MakeIndex+BibTeX" selected
+% (it runs pdfLaTeX, then BibTeX for the references, then pdfLaTeX
+% again). MiKTeX installs any missing packages on the first run.
+% ---------------------------------------------------------------
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}             % vector fonts (fixes blurry code text)
+\usepackage{mathpazo}            % Palatino text + matching math
+\linespread{1.06}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}            % clean tables
+\usepackage{tikz}                % figures
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% Monochrome palette: ink for emphasis, grays for structure
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{softgray}{HTML}{6B6B6B}
+\definecolor{rulegray}{HTML}{BBBBBB}
+\definecolor{palegray}{HTML}{E4E4E4}
+% code highlighting
+\definecolor{codekw}{HTML}{0B4F8A}     % keywords: def, for, in, return
+\definecolor{codefn}{HTML}{00796B}     % functions: range, sum_odd_squares
+\definecolor{codestr}{HTML}{A31515}    % strings
+\definecolor{codecom}{HTML}{6B7B6B}    % comments
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\captionsetup{font=normalsize, labelfont=bf, width=0.88\textwidth}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecom}\itshape,
+  stringstyle=\color{codestr},
+  emph={range, sum_odd_squares},
+  emphstyle=\color{codefn},
+  frame=leftline,
+  rulecolor=\color{black},
+  xleftmargin=1.5em,
+  framexleftmargin=0.8em,
+  columns=fullflexible,
+  showstringspaces=false
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{The Sum of the Odd Squares}\\[0.3em]
+\large\normalfont Notes on Project Euler's ``Problem Zero''}
+\author{Jared Bridgewater}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Project Euler asks new members a small question before they
+register~\cite{projecteuler}: among the first $n$ square numbers, what is
+the sum of the odd ones? In these notes, we'll work through it from scratch.
+We'll prove why odd squares come from odd numbers, count them carefully,
+compute the sum with a short program, and then derive an exact formula,
+\[
+  S(m) \;=\; \frac{m(2m-1)(2m+1)}{3},
+\]
+where $m$ is the number of odd squares. We then prove the formula
+independently by induction, check it against the sum of \emph{all} squares,
+and compare how fast the loop and the formula run.
+\end{abstract}
+
+% ---------------------------------------------------------------
+\section{The problem}
+
+A \emph{square number} is the square of a positive integer. The first five
+are $1, 4, 9, 16, 25$, and the odd ones among them add to $1 + 9 + 25 = 35$.
+
+\begin{quote}
+\emph{Among the first $283{,}000$ square numbers, what is the sum of all the
+odd squares?}
+\end{quote}
+
+Throughout, $n$ means how many squares we look at ($n = 5$ in the example,
+$n = 283{,}000$ in the real question). We'll use a different letter, $k$, for
+the counter that generates the odd numbers, so the two are never mixed up.
+Giving two different things the same name is a common source of mistakes.
+
+% ---------------------------------------------------------------
+\section{Which squares are odd?}
+
+Recall the multiplication table from grade school. Look closely and you'll
+find that the perfect squares lie along its diagonal
+(Figure~\ref{fig:table}). Reading down the diagonal gives
+$1, 4, 9, 16, 25, 36, \dots$, which alternate odd, even, odd, even.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm, y=0.62cm]
+  \foreach \r in {1,...,12} {
+    \foreach \c in {1,...,12} {
+      \pgfmathtruncatemacro{\p}{\r*\c}
+      \ifnum\r=\c
+        \pgfmathtruncatemacro{\isodd}{mod(\r,2)}
+        \ifnum\isodd=1
+          \fill[ink] (\c-1,-\r+1) rectangle (\c,-\r);
+          \node[white, font=\small\bfseries] at (\c-0.5,-\r+0.5) {\p};
+        \else
+          \fill[palegray] (\c-1,-\r+1) rectangle (\c,-\r);
+          \node[ink, font=\small\bfseries] at (\c-0.5,-\r+0.5) {\p};
+        \fi
+      \else
+        \node[softgray, font=\small] at (\c-0.5,-\r+0.5) {\p};
+      \fi
+    }
+  }
+  \foreach \i in {0,...,12} {
+    \draw[rulegray, line width=0.3pt] (\i,0) -- (\i,-12);
+    \draw[rulegray, line width=0.3pt] (0,-\i) -- (12,-\i);
+  }
+  \foreach \i in {1,...,12} {
+    \node[font=\small\bfseries] at (\i-0.5, 0.55) {\i};
+    \node[font=\small\bfseries, anchor=east] at (-0.1, -\i+0.5) {\i};
+  }
+\end{tikzpicture}
+\caption{The $12\times12$ multiplication table. The squares lie on the
+diagonal: odd squares are shaded dark, even squares light.}
+\label{fig:table}
+\end{figure}
+
+Twelve examples suggest a pattern but do not prove it. Here is the proof.
+
+\begin{definition}
+An integer is \emph{even} if it can be written as $2k$ and \emph{odd} if it
+can be written as $2k+1$, for some integer $k$.
+\end{definition}
+
+\begin{lemma}\label{lem:odd}
+The square of an odd number is odd.
+\end{lemma}
+\begin{proof}
+Let the number be $2k+1$. Then
+\[
+  (2k+1)^2 = 4k^2 + 4k + 1 = 2\,(2k^2 + 2k) + 1,
+\]
+which is $2$ times an integer, plus $1$. By the definition, it is odd.
+\end{proof}
+
+\begin{lemma}\label{lem:even}
+The square of an even number is even.
+\end{lemma}
+\begin{proof}
+Let the number be $2k$. Then $(2k)^2 = 4k^2 = 2\,(2k^2)$, which is $2$ times
+an integer, so it is even.
+\end{proof}
+
+Together these say that \textbf{a square has the same parity as the number
+that was squared}. So the alternation in the table never stops, and the odd
+squares are exactly the squares of the odd numbers $1, 3, 5, \dots$
+
+% ---------------------------------------------------------------
+\section{Counting carefully}
+
+Lemmas~\ref{lem:odd} and~\ref{lem:even} tell us which squares to keep: the
+squares of the odd numbers $1, 3, 5, \dots$ So the real question is: how many
+odd numbers are there from $1$ to $n$? Call that count $m$.
+
+\subsection{Why not just halve \texorpdfstring{$n$}{n}?}
+
+Odd and even numbers take turns, so a natural first guess is $m = n/2$. To see
+when that works, group the numbers from $1$ to $n$ into pairs. The turns always
+start with an odd number, so each pair is one odd number followed by one even
+number:
+\begin{itemize}[leftmargin=1.5em]
+  \item $n = 6$: \ $(1, 2)$, $(3, 4)$, $(5, 6)$. Three complete pairs, each
+        holding exactly one odd number, so $m = 3 = 6/2$. Halving works.
+  \item $n = 5$: \ $(1, 2)$, $(3, 4)$, and a leftover $5$. Two pairs plus one
+        unpaired number, which must be odd, because every pair ends on an even
+        number. So $m = 3$, but halving gives $2.5$, which cannot be a count.
+\end{itemize}
+
+So halving works exactly when $n$ is even. When $n$ is odd, one extra odd number
+is left over at the end, and $m = (n+1)/2$. Both cases are covered by
+rounding up:
+\[
+  m = \left\lceil \frac{n}{2} \right\rceil ,
+\]
+where $\lceil x \rceil$ (``ceiling of $x$'') means $x$ rounded up to the nearest
+whole number.
+
+This also explains why going from $n = 5$ to $n = 6$ changes nothing: the
+number we add, $6$, is even. It completes the last pair without bringing in a
+new odd square. Only an odd $n$ (such as $7$, whose square is $49$) adds one.
+
+For the real question, $n = 283{,}000$ is even, so halving works:
+$m = 141{,}500$.
+
+\subsection{Where does \texorpdfstring{$k$}{k} stop?}
+
+Each odd number has the form $2k+1$, with $k = 0, 1, 2, \dots$ The largest one we
+need is the largest odd number no bigger than $n$. Since $283{,}000$ is even,
+that is the number just below it, $282{,}999$. Solving $2k + 1 = 282{,}999$
+gives $k = 141{,}499$.
+
+That is one \emph{less} than $m = 141{,}500$, and there is no contradiction:
+$k$ starts at $0$, so the values $k = 0, 1, \dots, 141{,}499$ are $141{,}500$
+values in all. In general, $k$ runs from $0$ to $m - 1$. Mixing up the last
+value of $k$ with the number of values is a \textbf{fencepost error}: a fence
+$10$ metres long with a post every metre needs $11$ posts, not $10$. The quick
+estimate catches it: about half of the first $283{,}000$ numbers are odd, and
+half of $283{,}000$ is $141{,}500$.
+
+% ---------------------------------------------------------------
+\section{The computational answer}\label{sec:loop}
+
+Python's \texttt{range(start, stop, step)} \emph{never includes} \texttt{stop}.
+So \texttt{range(1, 5, 2)} gives $1, 3$ and leaves out $5$, and a program
+written that way prints $10$ instead of $35$. Stopping at $n + 1$ works
+whether $n$ is odd or even:
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+def sum_odd_squares(n):
+    total = 0
+    for i in range(1, n + 1, 2):   # 1, 3, 5, ..., up to n
+        total += i * i
+    return total
+
+assert sum_odd_squares(5) == 35    # odd n
+assert sum_odd_squares(6) == 35    # even n
+\end{lstlisting}
+\end{minipage}
+
+The loop runs once per odd number: $3$ times for $n = 5$ and $141{,}500$ times
+for $n = 283{,}000$. Python's integers have no size limit, so the large total
+(on the order of $10^{15}$) causes no overflow. Not every language is so
+forgiving:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Java:} an \texttt{int} holds values only up to
+        $2^{31} - 1 \approx 2.1$ billion, so the total would overflow. A
+        64-bit \texttt{long} is needed.
+  \item \textbf{C:} the size of \texttt{long} depends on the system (on
+        Windows it is only 32 bits), so a portable program would use
+        \texttt{long long} or \texttt{int64\_t} from \texttt{<stdint.h>}.
+\end{itemize}
+An overflow does not crash the program. In Java the number silently wraps
+around to a wrong (often negative) value, and in C, overflowing a signed
+integer is undefined behaviour. Either way the program prints a confident
+wrong answer.
+
+\begin{remark}[A note on answers]
+The numbers in Project Euler's registration question change, so the question
+you see may not use $283{,}000$. Project Euler also asks its members not to
+share solutions publicly beyond its first hundred problems. In that spirit,
+the final answer is left out of these notes. They are meant to explain the
+method, not to supply a number to copy.
+\end{remark}
+
+% ---------------------------------------------------------------
+\section{Toward a formula}
+
+The program adds $141{,}500$ terms. Can we find the total directly? Expand
+each term and split the sum into three simpler sums:
+\[
+  S(m) \;=\; \sum_{k=0}^{m-1} (2k+1)^2
+       \;=\; 4\sum_{k=0}^{m-1} k^2 \;+\; 4\sum_{k=0}^{m-1} k \;+\; m .
+\]
+The last sum is $m$, since we add $1$ exactly $m$ times. That leaves two
+classic sums.
+
+\subsection{Gauss's sum}
+
+\begin{theorem}\label{thm:gauss}
+\[
+  0 + 1 + 2 + \cdots + (m-1) = \frac{m(m-1)}{2}.
+\]
+\end{theorem}
+
+The story goes that a young Gauss found this when his teacher set the class
+to add $1$ through $100$, though the details are probably
+legend~\cite{hayes2006}.
+
+\begin{proof}[First proof (pairing)]
+Pair the first term with the last, the second with the second-to-last, and
+so on. Moving inward, one number goes up by $1$ and the other goes down by
+$1$, so every pair has the same total, $m - 1$. There are $m$ terms, which
+makes $m/2$ pairs. The sum is $(m-1) \cdot m/2$.
+\end{proof}
+
+The pairing proof assumes $m$ is even, so the terms pair up exactly. The
+next proof has no such restriction.
+
+\begin{proof}[Second proof (forwards and backwards)]
+Write the sum forwards, then backwards underneath, and add each column:
+\[
+\begin{array}{r@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c}
+  & 0 & + & 1 & + & \cdots & + & (m-1) \\
++ & (m-1) & + & (m-2) & + & \cdots & + & 0 \\ \hline
+  & (m-1) & + & (m-1) & + & \cdots & + & (m-1)
+\end{array}
+\]
+There are $m$ columns, each adding to $m - 1$, for a total of $m(m-1)$.
+Because the sum was written twice, it equals $m(m-1)/2$. Nothing is
+left over for either parity of $m$.
+\end{proof}
+
+Figure~\ref{fig:staircase} shows the same argument as a picture.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % m = 6: staircase of 0,1,2,3,4,5 blocks, plus a rotated copy
+  \def\m{6}
+  \foreach \c in {0,...,5} {
+    % original staircase: column c has c blocks (from the bottom)
+    \ifnum\c>0
+      \foreach \r in {1,...,\c} {
+        \fill[ink] (\c,\r-1) rectangle (\c+1,\r);
+      }
+    \fi
+    % rotated copy fills the rest of the column: 5 - c blocks on top
+    \pgfmathtruncatemacro{\top}{5-\c}
+    \ifnum\top>0
+      \foreach \r in {1,...,\top} {
+        \fill[palegray] (\c,\c+\r-1) rectangle (\c+1,\c+\r);
+      }
+    \fi
+  }
+  \foreach \i in {0,...,6} \draw[white, line width=0.8pt] (\i,0) -- (\i,5);
+  \foreach \i in {0,...,5} \draw[white, line width=0.8pt] (0,\i) -- (6,\i);
+  \draw[softgray] (0,0) rectangle (6,5);
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}]
+       (0,-0.2) -- (6,-0.2) node[midway, below=5pt] {\small $m$ columns};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}]
+       (6.2,0) -- (6.2,5) node[midway, right=5pt] {\small $m-1$ rows};
+  % invisible twin on the left so the rectangle itself sits centered
+  \path (-0.2,2.5) node[left=5pt, opacity=0] {\small $m-1$ rows};
+\end{tikzpicture}
+\caption{Gauss's sum for $m = 6$. The dark staircase is
+$0 + 1 + 2 + 3 + 4 + 5$; a rotated copy (light) fits on top of it to make an
+$m \times (m-1)$ rectangle of $30$ blocks. One staircase is half of that:
+$15$.}
+\label{fig:staircase}
+\end{figure}
+
+Check: $m = 6$ gives $0+1+2+3+4+5 = 15$, and $6 \cdot 5 / 2 = 15$. \checkmark
+
+\subsection{The sum of squares (and an indexing trap)}
+
+Please recall where this sum came from. We did not set out to add ordinary
+squares. We set out to add \emph{odd} squares, $(2k+1)^2$ for $k = 0$ to
+$m - 1$. Expanding each term split that into three pieces, and one of them,
+$\sum k^2$, is a sum of ordinary squares: the squares of the counter $k$
+itself, not of the odd numbers. The ``oddness'' is already taken care of by
+$2k + 1$; that is what turned each odd square into $4k^2 + 4k + 1$. So this
+piece really is a plain sum of squares, even and odd alike, of the numbers
+$0, 1, \dots, m - 1$.
+
+The standard formula for the sum of the first $N$ squares~\cite{concrete} is
+\[
+  1^2 + 2^2 + \cdots + N^2 = \frac{N(N+1)(2N+1)}{6}.
+\]
+It looks like exactly what we need, but check where each sum stops. The formula
+stops at $N^2$. Ours runs over the same values as $k$, so it stops at
+$(m-1)^2$. (Starting at $0$ instead of $1$ changes nothing, since $0^2 = 0$.)
+Matching the endpoints means $N = m - 1$:
+\[
+  \sum_{k=0}^{m-1} k^2 = \frac{(m-1)\,m\,(2m-1)}{6}.
+\]
+Plugging in $N = m$ instead would add one extra term, $m^2$: the same
+off-by-one error as before, in a new disguise.
+
+\subsection{Putting it together}
+
+Substitute both results:
+\[
+  S(m) = 4\cdot\frac{(m-1)m(2m-1)}{6} + 4\cdot\frac{m(m-1)}{2} + m .
+\]
+Expanding everything would be an open invitation to error. For simplicity (and
+our sanity), it is easier to pull out the factor $m$ that every term shares and
+simplify only what remains:
+\begin{align*}
+  S(m) &= m\left[\tfrac{2}{3}(m-1)(2m-1) + 2(m-1) + 1\right] \\
+       &= m\left[\frac{4m^2 - 6m + 2}{3} + \frac{6m - 3}{3}\right] \\
+       &= m \cdot \frac{4m^2 - 1}{3} \\
+       &= \frac{m(2m-1)(2m+1)}{3},
+\end{align*}
+where the last step uses the difference of squares
+$4m^2 - 1 = (2m-1)(2m+1)$.
+
+\begin{theorem}\label{thm:main}
+The sum of the first $m$ odd squares is
+\[
+  1^2 + 3^2 + 5^2 + \cdots + (2m-1)^2 \;=\; \frac{m(2m-1)(2m+1)}{3}.
+\]
+\end{theorem}
+
+Check: $m = 3$ gives $(3 \cdot 5 \cdot 7)/3 = 35$. \checkmark\
+For the real problem, $m = 141{,}500$, and the formula agrees with the loop.
+
+% ---------------------------------------------------------------
+\section{A self-contained proof by induction}
+
+The derivation above relies on the sum-of-squares formula, which we took from
+a reference. A proof by \emph{induction} needs nothing borrowed. It works
+like a row of dominoes: show the first one falls (the \emph{base case}), and
+show that whenever one falls, the next one falls too (the \emph{inductive
+step}). Then all of them fall.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} by induction on $m$]
+\textbf{Base case} ($m = 1$). The left side is $1^2 = 1$. The right side is
+$(1 \cdot 1 \cdot 3)/3 = 1$. They agree.
+
+\textbf{Inductive step.} Assume the formula holds for some $m \ge 1$:
+\[
+  1^2 + 3^2 + \cdots + (2m-1)^2 = \frac{m(2m-1)(2m+1)}{3}.
+\]
+The next odd number is $2m+1$. Add its square to both sides, then factor
+out the $2m+1$ that both terms share:
+\begin{align*}
+  1^2 + 3^2 + \cdots + (2m-1)^2 + (2m+1)^2
+    &= \frac{m(2m-1)(2m+1)}{3} + (2m+1)^2 \\
+    &= \frac{(2m+1)\bigl[\,m(2m-1) + 3(2m+1)\,\bigr]}{3}
+       \\
+    &= \frac{(2m+1)(2m^2 + 5m + 3)}{3} \\
+    &= \frac{(2m+1)(m+1)(2m+3)}{3}.
+\end{align*}
+This is exactly the formula with $m+1$ in place of $m$, since
+\[
+  \frac{(m+1)\bigl(2(m+1)-1\bigr)\bigl(2(m+1)+1\bigr)}{3}
+  = \frac{(m+1)(2m+1)(2m+3)}{3}.
+\]
+So if the formula holds for $m$, it holds for $m+1$. By induction it holds
+for every $m \ge 1$.
+\end{proof}
+
+The derivation shows \emph{where} the formula comes from, and the induction
+proof shows \emph{that} it is true, independently, without relying on anything
+else.
+
+% ---------------------------------------------------------------
+\section{Why a whole number?}
+
+That pesky $3$ in the denominator raises a common fear: what if the result is a
+fraction? It cannot be,
+since a sum of whole numbers is a whole number. There is also a direct
+reason. Multiply the top and bottom by $2$:
+\[
+  \frac{m(2m-1)(2m+1)}{3} \;=\; \frac{(2m-1)\,(2m)\,(2m+1)}{6}.
+\]
+The numerator is the \emph{product of three consecutive integers}. Multiples
+of $3$ come every third integer, so any three in a row include one of them
+(in $5 \cdot 6 \cdot 7$, it is the $6$). So the product is always divisible
+by $3$. The $/6$ from the sum-of-squares formula never disappeared: the factor
+$2$ in $2m$ cancelled part of it.
+
+\begin{remark}
+Do not confuse this with a different fact: the \emph{sum} of three consecutive
+integers is also a multiple of $3$ (it equals $3$ times the middle one). Both
+are true, but only the product matters here.
+\end{remark}
+
+% ---------------------------------------------------------------
+\section{A consistency check}
+
+Every square is either odd or even (Lemmas~\ref{lem:odd} and~\ref{lem:even}),
+so for any $n$,
+\[
+  \underbrace{1^2 + 2^2 + \cdots + n^2}_{\text{all squares}}
+  \;=\; \underbrace{S_{\text{odd}}}_{\text{odd squares}}
+  \;+\; \underbrace{S_{\text{even}}}_{\text{even squares}} .
+\]
+If our formula is right, the two sides must agree. Take $n = 2m$, so there
+are $m$ odd squares and $m$ even squares.
+
+\textbf{Even squares.} Each one is $(2j)^2 = 4j^2$, so
+\[
+  S_{\text{even}} = 4\,(1^2 + 2^2 + \cdots + m^2)
+  = 4\cdot\frac{m(m+1)(2m+1)}{6} = \frac{2m(m+1)(2m+1)}{3}.
+\]
+
+\textbf{Odd plus even.} Both terms share the factor $m(2m+1)/3$:
+\begin{align*}
+  \frac{m(2m-1)(2m+1)}{3} + \frac{2m(m+1)(2m+1)}{3}
+  &= \frac{m(2m+1)}{3}\bigl[(2m-1) + 2(m+1)\bigr] \\
+  &= \frac{m(2m+1)(4m+1)}{3}.
+\end{align*}
+
+\textbf{All squares.} With $n = 2m$,
+\[
+  \frac{n(n+1)(2n+1)}{6} = \frac{2m(2m+1)(4m+1)}{6} = \frac{m(2m+1)(4m+1)}{3}.
+\]
+
+The two sides match. The odd-$n$ case works the same way (there is one more
+odd square than even), and a short program confirms the identity for every
+$n$ from $1$ to $2{,}000$.
+
+% ---------------------------------------------------------------
+\section{Loop versus formula}
+
+The loop does one step per odd number, so its running time grows in
+proportion to $n$. In computer science this is written $O(n)$. The formula
+does a fixed handful of multiplications no matter how big $n$ is, written
+$O(1)$. Table~\ref{tab:timing} shows the difference.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{rrr}
+\toprule
+$n$ & \textbf{loop} & \textbf{formula} \\
+\midrule
+$10^6$ & $0.016$ s & $\approx 1\ \mu$s \\
+$10^7$ & $0.167$ s & $\approx 4\ \mu$s \\
+$10^8$ & $1.693$ s & $\approx 4\ \mu$s \\
+\bottomrule
+\end{tabular}
+\caption{Running times in Python 3 (one run each; exact times vary by
+machine). Each tenfold increase in $n$ makes the loop about ten times slower,
+while the formula stays at a few microseconds ($1\ \mu$s is a millionth of a
+second). Both give the same answer every time.}
+\label{tab:timing}
+\end{table}
+
+For the registration question ($n = 283{,}000$) the loop is already
+instant, so either method works. For $n = 10^{12}$ the loop would take
+hours, and the formula would still take microseconds. Problems later in
+Project Euler are designed so that only the second kind of method is fast
+enough.
+
+% ---------------------------------------------------------------
+\section{What carried over}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{A pattern is not a proof.} The table suggested the parity
+        pattern, and a short argument from the definitions proved it.
+  \item \textbf{Count from zero carefully.} The last index plus one is the
+        count. Estimating (``about half'') catches the mistake.
+  \item \textbf{Test small cases, both odd and even.} The check $n = 5$
+        exposed a \texttt{range} bug that $n = 283{,}000$ would have hidden.
+  \item \textbf{Factor before expanding.} Pulling out $m$ turned a page of
+        algebra into three lines.
+  \item \textbf{Derive, then prove.} The derivation found the formula;
+        induction proved it without borrowing anything.
+  \item \textbf{Check results independent ways.} The loop, the formula, and
+        the odd-plus-even identity all agree.
+  \item \textbf{Better math means faster code.} An $O(n)$ loop became an
+        $O(1)$ formula.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\vfill
+\begin{center}
+\small\color{softgray}
+\emph{Tools: Python for the loop and timings, pencil and paper for the
+algebra, and \LaTeX{} with TikZ for these notes.}
+\end{center}
+
+\end{document}

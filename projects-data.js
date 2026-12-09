@@ -38,6 +38,18 @@ window.PROJECTS = [
         stack: ["Python", "NumPy", "Matplotlib", "ffmpeg"],
         video: { src: "videos/lorenz-orbit.mp4", poster: "videos/lorenz-orbit-poster.jpg" },
         links: [["Code on GitHub", "https://github.com/GubbGub/math-art"]]
+      },
+      {
+        title: "The Sum of the Odd Squares",
+        status: "Done",
+        about: "Math notes on the question Project Euler asks before you can sign up: add up the odd squares among the first n squares. They start from a 12 \u00d7 12 multiplication table and build to an exact formula, with proofs of why odd squares come from odd numbers, Gauss's sum two ways, a proof by induction, and a timing race between a Python loop and the formula.",
+        stack: ["LaTeX", "TikZ", "Python"],
+        image: { src: "images/odd-squares-table.jpg", alt: "A 12 by 12 multiplication table with the perfect squares shaded along the diagonal: odd squares dark, even squares light." },
+        note: "The final answer is left out on purpose; the notes are about the method.",
+        links: [
+          ["Read the notes (PDF)", "https://gubbgub.github.io/notes/odd-squares.pdf"],
+          ["LaTeX source", "https://github.com/GubbGub/GubbGub.github.io/blob/main/notes/odd-squares.tex"]
+        ]
       }
     ]
   },
