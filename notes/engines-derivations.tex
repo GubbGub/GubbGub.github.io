@@ -1,0 +1,557 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+% Derivations for "Speed Is a Budget" (gubbgub.github.io/engines.html)
+%
+% Compile with pdfLaTeX (run it twice so the cross-references settle).
+% No BibTeX needed: the references are at the end of this file.
+% ---------------------------------------------------------------
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathpazo}            % Palatino text + matching math
+\linespread{1.06}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathreplacing, calc}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% Monochrome palette, same as the Project Euler notes
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{softgray}{HTML}{6B6B6B}
+\definecolor{rulegray}{HTML}{BBBBBB}
+\definecolor{palegray}{HTML}{E4E4E4}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\captionsetup{font=normalsize, labelfont=bf, width=0.88\textwidth}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}{Exercise}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{sanity}{Sanity check}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\textbf{Speed Is a Budget: The Derivations}\\[0.3em]
+\large\normalfont A companion to my deep dive on how engines make cars fast}
+\author{Jared Bridgewater}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The article \emph{Speed Is a Budget} explains, in plain language, why some cars are faster than
+others: an engine is a heat engine, a heat engine is an air pump, a gearbox turns power into
+push, and air resistance grows with the cube of speed. These notes collect the mathematics
+behind each of those claims and prove them, using nothing beyond single-variable calculus and
+introductory thermodynamics. Every section ends with a numerical sanity check, and a few
+exercises with solutions close the notes.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.6em}
+
+\section*{Conventions}
+All quantities are in SI units unless stated otherwise. Temperatures are absolute (kelvin).
+Gases are treated as ideal, with molar heat capacities $C_v$ and $C_p = C_v + R$ and
+heat-capacity ratio $\gamma = C_p/C_v$. ``Ideal'' results ignore friction and heat loss; each
+section says what reality changes.
+
+% =================================================================
+\section{The ceiling on any heat engine}
+
+A heat engine takes heat $Q_H > 0$ from a hot reservoir at temperature $T_H$, does work $W$,
+and rejects heat $Q_C > 0$ to a cold reservoir at $T_C < T_H$, returning to its starting
+state each cycle.
+
+\begin{definition}
+The \emph{efficiency} of a heat engine is $\eta = W/Q_H$, the fraction of the heat taken in
+that comes out as work.
+\end{definition}
+
+\begin{lemma}\label{lem:eta}
+Over one cycle, $W = Q_H - Q_C$, so $\eta = 1 - Q_C/Q_H$.
+\end{lemma}
+\begin{proof}
+The working gas returns to its initial state, so its internal energy is unchanged:
+$\Delta U = 0$. The first law, $\Delta U = Q_{\text{net}} - W$, gives $W = Q_H - Q_C$.
+Divide by $Q_H$.
+\end{proof}
+
+We take the second law in its entropy form: \emph{the total entropy of an isolated system
+never decreases}, and a reservoir at temperature $T$ that gains heat $Q$ gains entropy $Q/T$.
+
+\begin{theorem}[Carnot]\label{thm:carnot}
+No heat engine operating between $T_H$ and $T_C$ can exceed
+\[
+  \eta_{\max} = 1 - \frac{T_C}{T_H},
+\]
+and a reversible engine attains it.
+\end{theorem}
+\begin{proof}
+Over one cycle the engine's own entropy returns to its starting value. The hot reservoir
+loses $Q_H$ and so loses entropy $Q_H/T_H$; the cold one gains $Q_C/T_C$. The second law
+requires
+\[
+  \Delta S_{\text{total}} = -\frac{Q_H}{T_H} + \frac{Q_C}{T_C} \;\ge\; 0
+  \quad\Longrightarrow\quad
+  \frac{Q_C}{Q_H} \ge \frac{T_C}{T_H}.
+\]
+By Lemma~\ref{lem:eta}, $\eta = 1 - Q_C/Q_H \le 1 - T_C/T_H$. Equality holds exactly when
+$\Delta S_{\text{total}} = 0$, which is the definition of a reversible process.
+\end{proof}
+
+\begin{remark}
+The proof also shows why $Q_C$ can never be zero: with $Q_C = 0$ the total entropy would fall
+by $Q_H/T_H$. Some heat must always be thrown away, which is the plain-language version in
+the article.
+\end{remark}
+
+\begin{sanity}
+Burning gasoline peaks near $T_H \approx 2500$~K; outside air is $T_C \approx 300$~K. Then
+$\eta_{\max} = 1 - 300/2500 = 0.88$. Real engines reach $0.30$ to $0.40$, so the Carnot
+limit is a ceiling, not a prediction.
+\end{sanity}
+
+% =================================================================
+\section{Adiabatic compression and expansion}
+
+The compression and power strokes take a few milliseconds, too short for much heat to flow
+through the cylinder walls. We model them as \emph{adiabatic}: no heat in or out.
+
+\begin{proposition}\label{prop:adiabat}
+For a reversible adiabatic process in an ideal gas, $PV^{\gamma}$ is constant. Equivalently,
+$TV^{\gamma-1}$ is constant.
+\end{proposition}
+\begin{proof}
+With no heat, the first law for a small step is $\dd U = -P\,\dd V$, and for an ideal gas
+$\dd U = nC_v\,\dd T$. Differentiating $PV = nRT$ gives $P\,\dd V + V\,\dd P = nR\,\dd T$.
+Eliminate $\dd T$:
+\[
+  nC_v\,\frac{P\,\dd V + V\,\dd P}{nR} = -P\,\dd V
+  \quad\Longrightarrow\quad
+  C_v V\,\dd P = -(C_v + R)\,P\,\dd V = -C_p P\,\dd V.
+\]
+Separate variables and divide by $C_v$:
+$\dfrac{\dd P}{P} = -\gamma\,\dfrac{\dd V}{V}$. Integrating,
+$\ln P = -\gamma \ln V + \text{const}$, so $PV^{\gamma} = \text{const}$. Substituting
+$P = nRT/V$ gives $TV^{\gamma-1} = \text{const}$.
+\end{proof}
+
+\begin{corollary}\label{cor:temp}
+Compressing adiabatically by a ratio $r = V_1/V_2$ multiplies the temperature by
+$r^{\gamma-1}$: \; $T_2 = T_1\, r^{\gamma-1}$.
+\end{corollary}
+
+\begin{sanity}
+Air at $300$~K squeezed $10{:}1$ with $\gamma = 1.4$ reaches $300 \cdot 10^{0.4} \approx
+754$~K before the spark fires. Push $r$ much higher and the mixture ignites itself: that is
+\emph{knock}, and it is why compression ratios stop near $10$ to $13$ on pump gasoline.
+\end{sanity}
+
+\begin{proposition}\label{prop:work}
+The work done by the gas expanding adiabatically from $(P_1, V_1)$ to $(P_2, V_2)$ is
+\[
+  W = \int_{V_1}^{V_2} P\,\dd V = \frac{P_1V_1 - P_2V_2}{\gamma - 1}.
+\]
+\end{proposition}
+\begin{proof}
+Write $P = KV^{-\gamma}$ with $K = P_1V_1^{\gamma} = P_2V_2^{\gamma}$. Then
+\[
+  \int_{V_1}^{V_2} K V^{-\gamma}\,\dd V
+  = \frac{K}{1-\gamma}\left(V_2^{1-\gamma} - V_1^{1-\gamma}\right)
+  = \frac{P_2V_2 - P_1V_1}{1-\gamma},
+\]
+since $KV_i^{1-\gamma} = P_iV_i$. Multiply top and bottom by $-1$.
+\end{proof}
+
+% =================================================================
+\section{The Otto cycle}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.85cm, y=0.09cm, >=Stealth]
+  % r = 8, gamma = 1.4; the spark multiplies pressure by 2.5
+  \def\g{1.4}
+  \fill[palegray] plot[domain=1:8, samples=60] (\x, {(8/\x)^\g})
+        -- plot[domain=8:1, samples=60] (\x, {2.5*18.38*(1/\x)^\g}) -- cycle;
+  \draw[->] (0,0) -- (9.2,0) node[below left] {$V$};
+  \draw[->] (0,0) -- (0,50) node[left] {$P$};
+  \draw[thick, ink] plot[domain=8:1, samples=60] (\x, {(8/\x)^\g});
+  \draw[thick, ink] (1,18.38) -- (1,45.95);
+  \draw[thick, ink] plot[domain=1:8, samples=60] (\x, {45.95*(1/\x)^\g});
+  \draw[thick, ink] (8,{45.95*(1/8)^\g}) -- (8,1);
+  \foreach \p/\lab/\pos in {(1,18.38)/2/left, (1,45.95)/3/left}
+    \fill \p circle (1.6pt) node[\pos] {\lab};
+  \fill (8,1) circle (1.6pt) node[right, yshift=-3pt] {1};
+  \fill (8,2.5) circle (1.6pt) node[right, yshift=5pt] {4};
+  \draw[<-, softgray] (1.06,30) -- (2.6,36) node[right] {$Q_H$ in at constant volume (spark)};
+  \draw[->, softgray] (8.0,4) -- (8.0,12) node[above] {$Q_C$ out};
+  \node[softgray] at (2.5,8.6) {$W$};
+  \draw[dashed, rulegray] (1,0) node[below, black] {$V_2$} -- (1,18.38);
+  \draw[dashed, rulegray] (8,0) node[below, black] {$V_1$} -- (8,1);
+\end{tikzpicture}
+\caption{The ideal Otto cycle for $r = 8$, $\gamma = 1.4$. 1$\to$2: adiabatic compression;
+2$\to$3: heat added at constant volume; 3$\to$4: adiabatic expansion (the power stroke);
+4$\to$1: heat rejected at constant volume. The shaded area is the net work $W$.}
+\label{fig:otto}
+\end{figure}
+
+\begin{theorem}\label{thm:otto}
+The ideal Otto cycle with compression ratio $r = V_1/V_2$ has efficiency
+\[
+  \eta_{\text{Otto}} = 1 - \frac{1}{r^{\gamma - 1}}.
+\]
+\end{theorem}
+\begin{proof}
+Heat enters only on 2$\to$3 and leaves only on 4$\to$1, both at constant volume, where no
+work is done, so $Q = nC_v\,\Delta T$:
+\[
+  Q_H = nC_v(T_3 - T_2), \qquad Q_C = nC_v(T_4 - T_1).
+\]
+Both adiabats run between the volumes $V_1$ and $V_2$, so by Corollary~\ref{cor:temp},
+$T_2 = T_1 r^{\gamma-1}$ and $T_3 = T_4 r^{\gamma-1}$. Subtracting,
+$T_3 - T_2 = r^{\gamma-1}(T_4 - T_1)$. By Lemma~\ref{lem:eta},
+\[
+  \eta = 1 - \frac{T_4 - T_1}{T_3 - T_2} = 1 - \frac{1}{r^{\gamma-1}}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Every temperature cancels. The efficiency depends only on how hard the engine squeezes,
+which is why compression ratio, and the knock limit on it, matters so much.
+\end{remark}
+
+\begin{sanity}
+$r = 10$, $\gamma = 1.4$: $1 - 10^{-0.4} \approx 0.60$. Hot combustion gas has
+$\gamma \approx 1.3$: $1 - 10^{-0.3} \approx 0.50$. Heat lost to the walls, friction and
+pumping bring a real engine down to roughly $0.30$ to $0.40$.
+\end{sanity}
+
+% =================================================================
+\section{Piston motion and the inline-four's vibration}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  \def\R{1.0} \def\L{2.6} \def\th{40}
+  \coordinate (O) at (0,0);
+  \coordinate (C) at ({\R*sin(\th)},{\R*cos(\th)});
+  \pgfmathsetmacro{\xp}{\R*cos(\th) + sqrt(\L*\L - (\R*sin(\th))^2)}
+  \coordinate (P) at (0,\xp);
+  \draw[rulegray, dashed] (O) circle (\R);
+  \draw[rulegray] (-0.75,\xp+0.55) -- (-0.75,\xp-1.0) (0.75,\xp+0.55) -- (0.75,\xp-1.0);
+  \draw[fill=palegray] (-0.7,\xp-0.25) rectangle (0.7,\xp+0.45);
+  \draw[very thick] (O) -- node[right, pos=0.6] {$R$} (C);
+  \draw[very thick] (C) -- node[right] {$L$} (P);
+  \draw[dashed, softgray] (O) -- (0,\xp);
+  \fill (O) circle (1.5pt) (C) circle (1.5pt) (P) circle (1.5pt);
+  \draw[->, softgray] (0,0.55) arc (90:90-\th:0.55);
+  \node[softgray] at (0.32,0.75) {$\theta$};
+  \draw[decorate, decoration={brace, amplitude=5pt}]
+     (-1.25,0) -- (-1.25,\xp) node[midway, left=6pt] {$x(\theta)$};
+  \node[below] at (O) {crank axis};
+  \node[right] at (0.75,\xp+0.1) {piston};
+\end{tikzpicture}
+\caption{Slider-crank geometry. The crank pin sits at radius $R$ and angle $\theta$ from top
+dead center; a rod of length $L$ connects it to the piston, which moves along the cylinder
+axis at height $x(\theta)$ above the crank axis.}
+\label{fig:crank}
+\end{figure}
+
+\begin{proposition}\label{prop:piston}
+The piston's height above the crank axis is
+\[
+  x(\theta) = R\cos\theta + \sqrt{L^2 - R^2\sin^2\theta}.
+\]
+\end{proposition}
+\begin{proof}
+The crank pin is at $(R\sin\theta,\, R\cos\theta)$ and the piston at $(0, x)$. The rod's
+length gives $(R\sin\theta)^2 + (x - R\cos\theta)^2 = L^2$. Solve for $x$, taking the
+positive root since the piston is above the pin.
+\end{proof}
+
+Real engines have $\lambda = R/L \approx 0.3$. Using $\sqrt{1-u} = 1 - \tfrac{u}{2} + O(u^2)$
+with $u = \lambda^2\sin^2\theta$ and $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$,
+\begin{equation}\label{eq:xapprox}
+  x(\theta) \approx L - \frac{R\lambda}{4} + R\left(\cos\theta + \frac{\lambda}{4}\cos 2\theta\right),
+\end{equation}
+with an error of order $R\lambda^3$, under one percent of the stroke.
+
+\begin{proposition}
+At constant engine speed $\omega = \dd\theta/\dd t$, the piston's acceleration is
+\[
+  a(\theta) \approx -R\omega^2\left(\cos\theta + \lambda\cos 2\theta\right).
+\]
+\end{proposition}
+\begin{proof}
+Differentiate \eqref{eq:xapprox} twice with respect to $t$, using the chain rule
+$\tfrac{\dd}{\dd t} = \omega\,\tfrac{\dd}{\dd\theta}$: each $\cos k\theta$ becomes
+$-k^2\omega^2\cos k\theta$, so $\tfrac{\lambda}{4}\cos 2\theta$ becomes
+$-\lambda\omega^2\cos 2\theta$.
+\end{proof}
+
+Each piston of mass $m$ pushes on the engine with force $-ma$. The $\cos\theta$ part repeats
+once per turn (\emph{primary}); the $\lambda\cos 2\theta$ part repeats twice per turn
+(\emph{secondary}).
+
+\begin{theorem}\label{thm:i4}
+In an inline-four, where pistons 1 and 4 sit at crank angle $\theta$ and pistons 2 and 3 at
+$\theta + \pi$, the primary forces cancel exactly and the secondary forces add:
+\[
+  \sum_{i=1}^{4} a_i \approx -4\lambda R\omega^2 \cos 2\theta.
+\]
+\end{theorem}
+\begin{proof}
+Since $\cos(\theta + \pi) = -\cos\theta$, the primary terms sum to
+$2\cos\theta - 2\cos\theta = 0$. Since $\cos(2\theta + 2\pi) = \cos 2\theta$, the secondary
+terms sum to $4\lambda\cos 2\theta$.
+\end{proof}
+
+\begin{remark}
+This is the buzz at twice engine speed that larger four-cylinders cancel with balance shafts
+spinning at $2\omega$. The factor $\omega^2$ means doubling the rpm quadruples every inertial
+force, which is the real cost of revving higher. A flat-plane V8 is two inline-fours on one
+shaft and inherits the same secondary term.
+\end{remark}
+
+% =================================================================
+\section{An engine is an air pump}
+
+\begin{proposition}\label{prop:power}
+A four-stroke engine of displacement $V_d$ turning at $N$ revolutions per second, breathing
+air of density $\rho$, with fuel of lower heating value $H$ burned at air-fuel mass ratio
+$A$, and brake efficiency $\eta$, produces power
+\[
+  P = \eta \cdot \underbrace{\frac{V_d N}{2}}_{\text{m}^3/\text{s}} \cdot \rho \cdot \frac{H}{A}.
+\]
+\end{proposition}
+\begin{proof}
+Each cylinder breathes once every two revolutions, so the engine draws in $V_dN/2$ cubic
+meters of air per second, or $\rho V_d N/2$ kilograms. That air can burn $1/A$ times its
+mass of fuel, releasing $H/A$ joules per kilogram of air. A fraction $\eta$ becomes work.
+\end{proof}
+
+\begin{sanity}
+For gasoline, $H \approx 44$~MJ/kg and $A \approx 14.7$, so $H/A \approx 3.0$~MJ per kg of
+air. A $2.0$~L engine at $6000$~rpm ($N = 100$): $0.002 \cdot 100/2 = 0.1$~m$^3$/s, or
+$0.12$~kg/s of air, releasing $360$~kW. At $\eta = 0.30$, $P \approx 108$~kW $\approx
+145$~hp, close to real 2.0-liter engines without a turbo. A turbocharger raises $\rho$; one
+bar of boost roughly doubles it, and with it $P$.
+\end{sanity}
+
+% =================================================================
+\section{Torque, gearing and the push at the tires}
+
+\begin{lemma}
+A shaft carrying torque $\tau$ at angular speed $\omega$ transmits power $P = \tau\omega$.
+\end{lemma}
+\begin{proof}
+Turning through a small angle $\dd\theta$ does work $\dd W = \tau\,\dd\theta$. Divide by
+$\dd t$.
+\end{proof}
+
+\begin{proposition}\label{prop:push}
+Through a lossless gearbox of any ratio, the force at the tires of a car moving at speed $v$
+is $F = P/v$.
+\end{proposition}
+\begin{proof}
+An ideal gearbox stores no energy, so power in equals power out: $\tau_e\omega_e =
+\tau_w\omega_w$. If the tire has radius $r_w$ and rolls without slipping, $v = \omega_w r_w$
+and $F = \tau_w/r_w$. Then $Fv = \tau_w\omega_w = P$.
+\end{proof}
+
+\begin{remark}
+The gear ratio $G = \omega_e/\omega_w$ cancels out. That is the precise sense in which
+horsepower, not torque, decides how hard a car can push at a given speed: the gearbox can
+trade torque for speed in either direction, but it cannot create power.
+\end{remark}
+
+% =================================================================
+\section{Acceleration}
+
+Let $k = \tfrac12\rho C_d A_f$ (drag constant; $A_f$ is frontal area) and $c = \mu_r m g$
+(rolling resistance). Newton's second law with Proposition~\ref{prop:push} gives
+\begin{equation}\label{eq:ode}
+  m\frac{\dd v}{\dd t} = \frac{P}{v} - kv^2 - c.
+\end{equation}
+
+\begin{proposition}\label{prop:time}
+The time to accelerate from $v_0$ to $v_f$ is
+\[
+  t = \int_{v_0}^{v_f} \frac{mv}{P - kv^3 - cv}\,\dd v,
+\]
+and with drag and rolling ignored, $t = \dfrac{m\,(v_f^2 - v_0^2)}{2P}$.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:ode} is separable: $\dd t = mv\,\dd v/(P - kv^3 - cv)$. Integrate. With
+$k = c = 0$ the integrand is $mv/P$, whose integral is $m(v_f^2 - v_0^2)/(2P)$, the change in
+kinetic energy divided by power.
+\end{proof}
+
+At low speed \eqref{eq:ode} promises an unbounded push, but tires can only supply about
+$\mu m g$ before slipping ($\mu \approx 1$ on good tires).
+
+\begin{proposition}[Traction, then power]\label{prop:launch}
+Ignoring drag, a car with grip $\mu$ is traction-limited up to $v^\ast = P/(\mu m g)$ and
+power-limited after. Its time from rest to $v_f > v^\ast$ is
+\[
+  t = \frac{v^\ast}{\mu g} + \frac{m\left(v_f^2 - v^{\ast 2}\right)}{2P}.
+\]
+\end{proposition}
+\begin{proof}
+The push is $\min(P/v,\ \mu mg)$; the two are equal at $v^\ast$. Below $v^\ast$ the
+acceleration is the constant $\mu g$, taking $v^\ast/(\mu g)$. Above it, apply
+Proposition~\ref{prop:time} from $v^\ast$ to $v_f$.
+\end{proof}
+
+\begin{sanity}
+$m = 1500$~kg, $P = 300$~kW at the wheels, $\mu = 1$, $v_f = 26.8$~m/s (60 mph):
+$v^\ast = 300\,000/14\,715 \approx 20.4$~m/s, so
+$t \approx 20.4/9.81 + 1500(26.8^2 - 20.4^2)/600\,000 \approx 2.08 + 0.75 = 2.8$~s,
+against $1.8$~s from the pure power formula. Real cars also lose time shifting and spend
+much of a launch below peak power, which is why such a car actually takes about 4~s.
+\end{sanity}
+
+\begin{proposition}\label{prop:asymptote}
+A car accelerating at full power never exactly reaches its top speed $v_{\text{top}}$; the
+time to get there diverges logarithmically.
+\end{proposition}
+\begin{proof}
+Let $f(v) = kv^3 + cv$, so $v_{\text{top}}$ solves $f(v_{\text{top}}) = P$. Near
+$v_{\text{top}}$, $P - f(v) \approx f'(v_{\text{top}})(v_{\text{top}} - v)$ with
+$f'(v_{\text{top}}) > 0$. The integrand of Proposition~\ref{prop:time} then behaves like
+$\dfrac{mv_{\text{top}}}{f'(v_{\text{top}})}\cdot\dfrac{1}{v_{\text{top}} - v}$, whose integral
+up to $v_{\text{top}}$ is $\infty$, like $\int_0^1 \dd u/u$.
+\end{proof}
+
+% =================================================================
+\section{Drag and top speed}
+
+Drag force is $kv^2$, so the power needed to push through the air is
+$P_{\text{drag}} = kv^2 \cdot v = kv^3$.
+
+\begin{theorem}\label{thm:top}
+For any $P > 0$, the equation $kv^3 + cv = P$ has exactly one positive solution
+$v_{\text{top}}$. With rolling resistance neglected, $v_{\text{top}} = (P/k)^{1/3}$.
+\end{theorem}
+\begin{proof}
+$f(v) = kv^3 + cv$ is continuous with $f(0) = 0 < P$ and $f(v) \to \infty$, so by the
+Intermediate Value Theorem it equals $P$ somewhere. Since $f'(v) = 3kv^2 + c > 0$, $f$ is
+strictly increasing, so the solution is unique. With $c = 0$, solve directly.
+\end{proof}
+
+\begin{remark}
+Uniqueness is also why the \emph{Build a car} widget can find top speed by bisection: an
+increasing function crosses any level exactly once, so halving the bracket always keeps
+the answer inside it.
+\end{remark}
+
+\begin{corollary}\label{cor:sens}
+Near top speed, $\dfrac{\dd v}{v} = \dfrac13\,\dfrac{\dd P}{P}$: one percent more speed costs
+about three percent more power, and doubling the power multiplies top speed by only
+$2^{1/3} \approx 1.26$.
+\end{corollary}
+\begin{proof}
+Differentiate $P = kv^3$: $\dd P = 3kv^2\,\dd v$, then divide by $P = kv^3$.
+\end{proof}
+
+\begin{sanity}
+$1000$~hp $= 746$~kW, with about $85\%$ reaching the wheels, and $k = 0.40$~kg/m:
+$v_{\text{top}} = (634\,000/0.40)^{1/3} \approx 117$~m/s $\approx 262$~mph.
+\end{sanity}
+
+% =================================================================
+\section{Coasting: why drag alone never stops a car}
+
+\begin{proposition}\label{prop:coast}
+With only drag acting, a car coasting from $v_0$ slows as
+$v(t) = \dfrac{v_0}{1 + kv_0t/m}$ and never stops. With rolling resistance added, it stops
+in finite time
+\[
+  t_{\text{stop}} = \frac{m}{\sqrt{kc}}\arctan\!\left(v_0\sqrt{\frac{k}{c}}\right).
+\]
+\end{proposition}
+\begin{proof}
+With drag only, $m\,\dd v/\dd t = -kv^2$. Separating, $\dd v/v^2 = -(k/m)\,\dd t$, so
+$1/v - 1/v_0 = kt/m$, which rearranges to the formula; $v > 0$ for all $t$.
+
+With rolling resistance, $m\,\dd v/\dd t = -(kv^2 + c)$. Separating and using
+$\int \dd v/(kv^2 + c) = \frac{1}{\sqrt{kc}}\arctan\!\big(v\sqrt{k/c}\big)$,
+\[
+  \frac{1}{\sqrt{kc}}\left[\arctan\!\Big(v_0\sqrt{\tfrac{k}{c}}\Big) - \arctan\!\Big(v\sqrt{\tfrac{k}{c}}\Big)\right] = \frac{t}{m}.
+\]
+Set $v = 0$ and solve for $t$.
+\end{proof}
+
+\begin{sanity}
+A $1400$~kg sedan ($k = 0.40$~kg/m, $c = 0.012 \cdot 1400 \cdot 9.81 \approx 165$~N) coasting
+from 67~mph ($30$~m/s): $\sqrt{kc} \approx 8.1$ and $\arctan(30\sqrt{0.40/165}) \approx
+0.97$, so $t_{\text{stop}} \approx (1400/8.1)(0.97) \approx 170$~s, just under three
+minutes on a flat road.
+\end{sanity}
+
+% =================================================================
+\section{Exercises}
+
+\begin{exercise}
+Show that the net work of the ideal Otto cycle is
+$W = nC_v(T_3 - T_2)\left(1 - r^{1-\gamma}\right)$, and check that it equals the sum of the
+two adiabatic works from Proposition~\ref{prop:work}.
+\end{exercise}
+
+\begin{exercise}
+Using Theorem~\ref{thm:i4}, explain why an inline-\emph{six} (pistons at $\theta$,
+$\theta \pm 2\pi/3$, each twice) has neither primary nor secondary imbalance.
+\emph{Hint:} $\sum_{j=0}^{2} \cos(\phi + 2\pi j/3) = 0$ for every $\phi$.
+\end{exercise}
+
+\begin{exercise}
+A car has $k = 0.40$~kg/m and negligible rolling resistance. By what percentage must its
+power rise to add 10~mph to a top speed of 180~mph?
+\end{exercise}
+
+\subsection*{Solutions}
+
+\textbf{1.} By Lemma~\ref{lem:eta}, $W = \eta Q_H = \left(1 - r^{1-\gamma}\right)nC_v(T_3 -
+T_2)$. The two adiabats give $W_{34} + W_{12} = nC_v(T_3 - T_4) - nC_v(T_2 - T_1)$ (each is
+$\frac{\Delta(PV)}{\gamma - 1} = nC_v\,\Delta T$ in magnitude), and substituting
+$T_4 = T_3 r^{1-\gamma}$, $T_1 = T_2 r^{1-\gamma}$ gives the same expression.
+
+\textbf{2.} The primary terms are $\cos\theta$ shifted by $0, \pm 2\pi/3$; the secondary
+terms are $\cos 2\theta$ shifted by $0, \pm 4\pi/3$, which is the same set of three
+equally spaced angles. Both sums vanish by the hint.
+
+\textbf{3.} By $P \propto v^3$: $(190/180)^3 \approx 1.176$, so about $18\%$ more power.
+Corollary~\ref{cor:sens} estimates $3 \cdot 10/180 \approx 17\%$, close because 10~mph is a
+small change.
+
+% =================================================================
+\begin{thebibliography}{9}
+\bibitem{heywood} J.~B.~Heywood, \emph{Internal Combustion Engine Fundamentals}, McGraw-Hill, 1988.
+\bibitem{ocw} W.~Cheng, \emph{2.61 Internal Combustion Engines}, MIT OpenCourseWare, Spring 2017, especially Lecture~3, ``Ideal cycle analysis.'' \url{https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017}
+\bibitem{doe} U.S.\ Department of Energy, ``Where the Energy Goes: Gasoline Vehicles,'' \url{https://www.fueleconomy.gov/feg/atv.shtml}
+\bibitem{article} J.~Bridgewater, \emph{Speed Is a Budget}, 2026. \url{https://gubbgub.github.io/engines.html}
+\end{thebibliography}
+
+\end{document}
