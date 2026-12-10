@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<!--
+  DEEP DIVE #3: SAME GAS, DIFFERENT SPEED (how car engines make cars fast)
+  LEARN: same layout as plugged-in.html. The opening video is a Manim render
+  (code in GubbGub/manim-deep-dives/engines). The "Build a car" widget in section 6
+  is drawn by engines-sim.js; its styles are at the bottom of style.css.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same Gas, Different Speed · Jared Bridgewater</title>
+  <meta name="description" content="A learning-in-public deep dive into car engines: why cylinders fire 1-3-4-2, where horsepower actually comes from, why torque isn't the whole story, why top speed is so expensive, and why a police SUV and a Porsche with the same horsepower aren't equally fast.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=2026-12-09a">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="index.html">Jared Bridgewater</a>
+      <div class="nav-right">
+        <ul>
+          <li><a href="index.html">Logbook</a></li>
+          <li><a href="index.html#deep-dives">Deep dives</a></li>
+          <li><a href="#build">Build a car</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="article wrap">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="article-head">
+      <span class="tag">Deep dive #3 · Engineering &amp; Physics</span>
+      <h1>Same Gas, Different Speed</h1>
+      <p class="dek">A Porsche and a minivan can fill up at the same pump and leave it at very different speeds. I took a car apart on paper, from the thermodynamics up, to find out where the difference comes from.</p>
+      <div class="article-meta">
+        <span>Jared Bridgewater</span>
+        <time datetime="2026-12">December 2026</time>
+        <span>~25 min read</span>
+      </div>
+    </header>
+
+    <!-- ===================== OPENING VIDEO ===================== -->
+    <figure class="fig" id="fig-firing">
+      <p class="fig-title">Watch it first: a four-cylinder engine doesn't fire in order</p>
+      <p class="fig-sub">An inline-4 running through its cycle, slowly and then at speed (about 60 seconds)</p>
+      <video class="fig-video" controls preload="metadata" playsinline poster="videos/firing-order-poster.jpg">
+        <source src="videos/firing-order.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="videos/firing-order.mp4">Download it instead.</a>
+      </video>
+      <figcaption><b>Video 1. 1, 3, 4, 2.</b> Orange is the power stroke, the only one of the four that pushes. Watch which cylinder lights up next: never the neighbor you'd expect. Every frame is computed from the crank angle with the slider-crank formula in section 1, so the pistons move the way real ones do, including the slight lopsidedness between the top and bottom of each stroke.
+        <span class="src">Made with Manim. Code: <a href="https://github.com/GubbGub/manim-deep-dives/tree/main/engines">GubbGub/manim-deep-dives</a></span></figcaption>
+    </figure>
+
+    <aside class="tldr card" aria-labelledby="tldr-title">
+      <span class="tag" id="tldr-title">The short version</span>
+      <ol>
+        <li><b>"The cylinders fire in order."</b> A four-cylinder fires 1-3-4-2. The order spaces the pushes evenly in time and spreads them along the crankshaft.</li>
+        <li><b>"Fast cars must burn better gas."</b> A gallon holds about the same energy in any car. A fast engine just burns more of it per second, and what limits that is <em>air</em>.</li>
+        <li><b>"Torque is what makes a car fast."</b> Through a gearbox, horsepower is what decides how hard the tires can push at any speed.</li>
+        <li><b>"Twice the horsepower, twice the top speed."</b> The power drag takes grows with speed <em>cubed</em>. Doubling the horsepower buys only about 26% more top speed.</li>
+        <li><b>"Cop cars are fast because of their engines."</b> A Ford Police Interceptor and a Porsche 911 Carrera make about the same horsepower. The Porsche still reaches 60 two seconds sooner. Weight and air decide the rest.</li>
+      </ol>
+    </aside>
+
+    <!-- ===================== INTRO ===================== -->
+    <div class="prose">
+      <h2 id="why">Why I'm writing this</h2>
+      <p>I've been curious about this for a long time. It started with <em>Car Masters: Rust to Riches</em>, a show where a crew of hot-rod builders takes rusted-out cars, rebuilds them and sells them for serious money. The paint jobs were great, but what stuck with me was how they treated the engine. An exposed engine roaring to life was their badge of honor. It showed me a car is more than eye candy.</p>
+      <p>Later, at a school with a much nicer student parking lot than I was used to, the question got sharper. Porsche and every other big carmaker love to talk about their engineering. But what actually makes one car faster than another? Why does a classmate's Mercedes pull away from a minivan at a light when both burn the same gas from the same pump?</p>
+      <p>Then there are police cars, my favorite sleepers. A Police Interceptor looks like an ordinary family SUV, but it's built for pursuits. My guess going in was simple: it has to be the engine. That guess turned out to be half right, and section 5 is about the other half.</p>
+      <p>Then there was my AP Physics 2 teacher, one of the fullest people I've ever met. He has a NASA background, writes full symphonies, coaches archery by the biomechanics, and is genuinely funny on top of all that. He loved physics too much to stay on topic, so our thermodynamics lessons kept drifting into engines and rockets. Some of it stuck. So I finally went down the rabbit hole. This is what I found.</p>
+      <p>Same disclaimers as my <a href="tariffs.html">other</a> <a href="plugged-in.html">deep dives</a>: I'm a high school senior, not an engineer. The numbers here are back-of-the-envelope models, and I show every one so you can check them. If horsepower, torque or rpm are fuzzy, there's a <a href="#units">plain-English guide to the units</a> at the bottom.</p>
+    </div>
+
+    <!-- ===================== 1. FIRING ORDER ===================== -->
+    <div class="prose">
+      <h2 id="firing">1. "The cylinders fire in order"</h2>
+      <span class="tag">Firing order</span>
+      <p><strong>What seems obvious:</strong> four cylinders, so they go 1, 2, 3, 4. In slow-motion engine videos the order looks random instead.</p>
+      <p><strong>First, what one cylinder does.</strong> A piston slides in a cylinder. A connecting rod links it to an offset journal on the crankshaft, like your leg on a bike pedal. Every cylinder repeats four strokes:</p>
+      <ol>
+        <li><strong>Intake:</strong> the piston drops and pulls in air and fuel.</li>
+        <li><strong>Compression:</strong> it rises and squeezes the mixture, about 10 to 1.</li>
+        <li><strong>Power:</strong> a spark lights the mixture, pressure spikes, and the gas shoves the piston down. This is the only stroke that does work.</li>
+        <li><strong>Exhaust:</strong> it rises and pushes the burned gas out.</li>
+      </ol>
+      <p>Four strokes take two full turns of the crankshaft, 720°. So one cylinder pushes for half a turn and coasts for a turn and a half. The other cylinders fill the gaps, and the firing order is how they take turns.</p>
+      <p><strong>How hard is each push?</strong> Peak pressure in a gasoline cylinder is around 50 to 100 times atmospheric pressure.</p>
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>About four tons, dozens of times a second</h3>
+        <p>Force is pressure times area. Take 70 bar (7 million pascals) on a piston 86 mm across:</p>
+        <div class="worked">area = π × (0.043 m)² ≈ 0.0058 m²<br>force = 7,000,000 Pa × 0.0058 m² ≈ 40,000 N ≈ the weight of 4 metric tons<br>at 6,000 rpm each cylinder fires 6,000 ÷ 2 ÷ 60 = 50 times a second</div>
+        <p><strong>Sanity check:</strong> four tons is roughly two cars stacked on a piston the size of a coffee can lid. That's why where these pushes land matters so much.</p>
+      </div>
+
+      <h3>Rule 1: Space the pushes evenly</h3>
+      <p>With four cylinders sharing 720°, one should fire every 180°. Then the pushes hand off evenly instead of bunching up. More cylinders means pushes that overlap: a V8 fires every 90°, a V12 every 60°, so a V12 always has about three cylinders pushing at once. That's a big part of why bigger engines feel smoother.</p>
+
+      <h3>Rule 2: Don't fire neighbors back to back</h3>
+      <p>In an inline-4, the crankshaft's shape puts pistons 1 and 4 at the same height, and pistons 2 and 3 at the same height, half a turn behind. So after cylinder 1 fires, only 2 or 3 is at the top and ready. Most engines pick <strong>1-3-4-2</strong>:</p>
+      <table class="article-table">
+        <thead><tr><th scope="col">Crank angle</th><th scope="col">Cyl 1</th><th scope="col">Cyl 2</th><th scope="col">Cyl 3</th><th scope="col">Cyl 4</th></tr></thead>
+        <tbody>
+          <tr><td>0–180°</td><td><strong>Power</strong></td><td>Exhaust</td><td>Compression</td><td>Intake</td></tr>
+          <tr><td>180–360°</td><td>Exhaust</td><td>Intake</td><td><strong>Power</strong></td><td>Compression</td></tr>
+          <tr><td>360–540°</td><td>Intake</td><td>Compression</td><td>Exhaust</td><td><strong>Power</strong></td></tr>
+          <tr><td>540–720°</td><td>Compression</td><td><strong>Power</strong></td><td>Intake</td><td>Exhaust</td></tr>
+        </tbody>
+      </table>
+      <p>Read any column top to bottom and you get intake, compression, power, exhaust. Read the <strong>Power</strong> cells in order and you get 1, 3, 4, 2. The pattern hops across the block, so back-to-back 40,000-newton shoves land on different parts of the crankshaft instead of twisting the same section over and over. A V8 follows the same logic with more cylinders. One common V8 order is 1-8-4-3-6-5-7-2, which is why it looks chaotic in slow motion.</p>
+
+      <h3>Rule 3: Cancel the shaking</h3>
+      <p>Pistons are heavy, and they stop and reverse direction thousands of times a minute. Some layouts cancel that shaking naturally. An inline-6 and a V12 (two inline-6s sharing a crank) are perfectly balanced, which is part of why the V12 is the classic luxury and supercar engine. An inline-4 is <em>almost</em> balanced, but it's left with a buzz at exactly twice engine speed. That buzz falls straight out of the math.</p>
+
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>Where the inline-4's buzz comes from</h3>
+        <p>With crank radius <i>R</i>, rod length <i>L</i> and crank angle <i>θ</i>, geometry gives the piston's height:</p>
+        <math display="block">
+          <mrow><mi>x</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>R</mi><mi>cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>+</mo><msqrt><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup><msup><mi>sin</mi><mn>2</mn></msup><mo>&#x2061;</mo><mi>θ</mi></mrow></msqrt></mrow>
+        </math>
+        <p>The rod is much longer than the crank radius, so √(1 − <i>u</i>) ≈ 1 − <i>u</i>/2 works well. With sin²<i>θ</i> = (1 − cos 2<i>θ</i>)/2, then differentiating twice at a steady speed <i>ω</i>:</p>
+        <math display="block">
+          <mrow><mi>a</mi><mo>≈</mo><mo>−</mo><mi>R</mi><msup><mi>ω</mi><mn>2</mn></msup><mrow><mo>(</mo><mi>cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>+</mo><mfrac><mi>R</mi><mi>L</mi></mfrac><mi>cos</mi><mo>&#x2061;</mo><mn>2</mn><mi>θ</mi><mo>)</mo></mrow></mrow>
+        </math>
+        <p>Now add up four pistons. Two sit at <i>θ</i> and two at <i>θ</i> + π:</p>
+        <div class="worked">cos(θ + π) = −cos θ     → engine-speed terms cancel<br>cos(2θ + 2π) = cos 2θ   → twice-speed terms add: 4 (R/L) cos 2θ</div>
+        <p><strong>Sanity check:</strong> this is why bigger four-cylinders often have <em>balance shafts</em> spinning at twice crank speed. Notice the <i>ω</i>² too: double the rpm and every piston's shaking force quadruples.</p>
+      </div>
+
+      <div class="aside">
+        <p><strong>Why do Ferraris scream and muscle cars burble?</strong> A V8's crankshaft can be built two ways. A <em>cross-plane</em> crank puts its throws at 90° to each other. It's smooth but needs heavy counterweights, and each bank of four fires unevenly, which gives American V8s their lumpy burble. A <em>flat-plane</em> crank puts all its throws in one plane, like two inline-4s sharing a shaft. It keeps the inline-4's buzz, but it's lighter, so it revs higher, and each bank's exhaust pulses alternate evenly. That's the high, ripping sound of a Ferrari or McLaren. Section 2 shows why revving higher matters so much.</p>
+      </div>
+    </div>
+
+    <!-- ===================== 2. WHERE THE POWER COMES FROM ===================== -->
+    <div class="prose">
+      <h2 id="power">2. "Fast cars must burn better gas"</h2>
+      <span class="tag">Power</span>
+      <p><strong>What seems obvious:</strong> a faster car must get more out of its fuel.</p>
+      <p><strong>It doesn't, at least not much.</strong> Every kilogram of gasoline holds about 44 megajoules, whether it's in a Corolla or a Lamborghini. And no car turns most of that into motion. The Department of Energy estimates that only about 12% to 30% of the fuel's energy actually moves a typical gas car down the road, depending on the driving. Most of the rest leaves the engine as heat.</p>
+      <p><strong>Huh, why so little?</strong> Because a car engine is a <em>heat engine</em>, and physics puts a hard ceiling on those.</p>
+
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>The speed limit on any heat engine</h3>
+        <p>A heat engine takes heat from something hot, turns part of it into work, and has to dump the rest into something colder. The gas pushes the piston only while it's hotter than its surroundings. Once it cools near the outside temperature it can't push anymore, even though it still holds plenty of energy. Carnot showed the best any engine between a hot temperature <i>T</i><sub>H</sub> and a cold one <i>T</i><sub>C</sub> (in kelvin) can do:</p>
+        <math display="block">
+          <mrow><msub><mi>η</mi><mtext>max</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mi>C</mi></msub><msub><mi>T</mi><mi>H</mi></msub></mfrac></mrow>
+        </math>
+        <div class="worked">burning gasoline peaks around 2,500 K; outside air is about 300 K<br>η_max = 1 − 300 / 2,500 = 88%</div>
+        <p>Real engines get nowhere near that. A gasoline engine doesn't add its heat at one steady temperature, the way Carnot's ideal engine does. It dumps it in all at once when the spark fires. That cycle, the <em>Otto cycle</em>, has a lower ceiling that depends only on the compression ratio <i>r</i>:</p>
+        <math display="block">
+          <mrow><msub><mi>η</mi><mtext>Otto</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><msup><mi>r</mi><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></msup></mfrac></mrow>
+        </math>
+        <div class="worked">r = 10, γ ≈ 1.3 for hot combustion gas:  1 − 1 / 10^0.3 ≈ 50%<br>then heat lost to the cylinder walls, friction and pumping air → roughly 30–40% in a good engine</div>
+        <p><strong>Where that formula comes from:</strong> compression and expansion happen in milliseconds, too fast for heat to escape, so the gas follows <i>TV</i><sup>γ−1</sup> = constant. Squeezing it by <i>r</i> multiplies its temperature by <i>r</i><sup>γ−1</sup> on the way up, and expanding divides by the same factor on the way down. Every temperature in the efficiency cancels except that factor. (Higher compression is also what the P–V loop in AP Physics 2 looks like when it encloses more area.)</p>
+      </div>
+
+      <p><strong>So why not just squeeze harder?</strong> <em>Knock.</em> Compress the mixture 10 to 1 and it's already around 750 K (about 480 °C) before the spark. Squeeze much harder and it lights itself, early and in several places at once, and those pressure spikes can wreck an engine. Octane rating measures how well fuel resists that. This is the one way gas really does differ: high-performance engines run higher compression or turbo boost, so many of them <em>require</em> premium. Premium doesn't hold more energy. It just tolerates more squeezing.</p>
+
+      <p><strong>So where does a fast car's power come from?</strong> Not better fuel. More fuel <em>per second</em>. And the thing that caps how fast you can burn fuel is air. Gasoline burns cleanly with about 14.7 kilograms of air per kilogram of fuel. Add more fuel than the air can burn and the extra just goes out the tailpipe. That makes every engine an <strong>air pump</strong>, with fuel added to match.</p>
+
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>An engine is an air pump</h3>
+        <p>Each kilogram of air can release 44 ÷ 14.7 ≈ 3 MJ with its fuel. Each cylinder breathes once every two turns. So:</p>
+        <math display="block">
+          <mrow><mi>P</mi><mo>≈</mo><mi>η</mi><mo>×</mo><munder><munder><mrow><msub><mi>V</mi><mi>d</mi></msub><mo>×</mo><mfrac><mtext>rpm</mtext><mn>120</mn></mfrac></mrow><mo>⏟</mo></munder><mtext>volume per second</mtext></munder><mo>×</mo><msub><mi>ρ</mi><mtext>air</mtext></msub><mo>×</mo><mn>3</mn><mtext> MJ/kg</mtext></mrow>
+        </math>
+        <div class="worked">ordinary 2.0 L four-cylinder at 6,000 rpm:<br>2.0 L × 6,000 / 120 = 100 L/s → 0.12 kg of air per second → 360 kW of fuel energy<br>× 30% efficiency ≈ 108 kW ≈ 145 hp<br><br>6.5 L V12 at 8,500 rpm:<br>6.5 × 8,500 / 120 ≈ 460 L/s → 0.55 kg/s → 1.66 MW → × 33% ≈ 550 kW ≈ 735 hp</div>
+        <p><strong>Sanity check:</strong> ordinary 2.0-liter engines without a turbo make around 150 horsepower, and big naturally aspirated V12s make roughly 700 to 800. Same gas, five times the power, because the V12 is about three times bigger and spins about 40% faster.</p>
+      </div>
+
+      <p><strong>That leaves four knobs:</strong></p>
+      <ul>
+        <li><strong>A bigger engine</strong> (displacement) pumps more air per turn. The cost is weight and fuel.</li>
+        <li><strong>Higher rpm</strong> pumps more turns per second, which is why the flat-plane crank in section 1 matters. The cost: every part's forces grow with rpm squared.</li>
+        <li><strong>Boost.</strong> A turbo or supercharger packs the air denser. One bar of boost roughly doubles it, which is how a small modern turbo engine matches an old big one.</li>
+        <li><strong>Efficiency.</strong> Higher compression and better burning get more work from each gulp, up to the knock limit.</li>
+      </ul>
+      <p><strong>The short version:</strong> fuel is the battery. The engine's air flow sets how fast you can drain it.</p>
+    </div>
+
+    <!-- ===================== 3. TORQUE VS POWER ===================== -->
+    <div class="prose">
+      <h2 id="torque">3. "Torque is what makes a car fast"</h2>
+      <span class="tag">Torque &amp; gearing</span>
+      <p><strong>What seems obvious:</strong> torque is the shove you feel, so more torque means a faster car.</p>
+      <p><strong>Torque is twisting force. Power is how fast that twist does work.</strong> They're tied together by how fast the engine spins: power = torque × angular speed. An engine making 400 newton-meters at 6,000 rpm (628 radians per second) makes 400 × 628 ≈ 251 kW, about 337 horsepower. (In U.S. units, horsepower = torque in lb-ft × rpm ÷ 5,252, which is why torque and horsepower curves always cross at 5,252 rpm.)</p>
+      <p><strong>Then the gearbox changes everything.</strong> A gearbox is a lever for rotation. First gear might turn the engine three times for every turn of the wheels. That triples the torque and cuts the speed to a third. Power in equals power out, minus a little friction, the same way a lever trades force for distance without creating energy. So once each engine is in the right gear, the push at the tires is simply:</p>
+      <math display="block">
+        <mrow><msub><mi>F</mi><mtext>tires</mtext></msub><mo>=</mo><mfrac><mi>P</mi><mi>v</mi></mfrac></mrow>
+      </math>
+      <p>That's the real answer to "where does the speed come from." A high-torque, low-rpm engine and a low-torque, high-rpm engine with the same peak power can give a car the same push at any speed. Torque is what you feel in one moment. Horsepower, through the gearbox, is what the car can actually do.</p>
+
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>How long does 0 to 60 take?</h3>
+        <p>Newton's second law with that push: <i>m</i> d<i>v</i>/d<i>t</i> = <i>P</i>/<i>v</i>. Separate the variables and integrate:</p>
+        <math display="block">
+          <mrow><mi>t</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>v</mi><mi>f</mi></msub></msubsup><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mi>P</mi></mfrac><mspace width="0.2em"/><mi>d</mi><mi>v</mi><mo>=</mo><mfrac><mrow><mi>m</mi><msubsup><mi>v</mi><mi>f</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><mi>P</mi></mrow></mfrac></mrow>
+        </math>
+        <p>That's just the kinetic energy ½<i>mv</i>² divided by power, the work-energy theorem.</p>
+        <div class="worked">1,500 kg car, 300 kW at the wheels, 0 to 60 mph (26.8 m/s):<br>t = 1,500 × 26.8² / (2 × 300,000) ≈ 1.8 s</div>
+        <p><strong>Sanity check:</strong> real cars with that much power take around 4 seconds. The formula says the push is infinite at zero speed (<i>P</i>/0), but tires can't push harder than about the car's own weight before they spin. That's about 1 <i>g</i>, which alone means 26.8 ÷ 9.8 ≈ 2.7 seconds to 60, no matter how much power you add. It's why the quickest cars all cluster around two and a half seconds, and why all-wheel drive helps: four tires pushing instead of two.</p>
+      </div>
+    </div>
+
+    <!-- ===================== 4. DRAG ===================== -->
+    <div class="prose">
+      <h2 id="drag">4. "Twice the horsepower, twice the top speed"</h2>
+      <span class="tag">Drag</span>
+      <p><strong>What seems obvious:</strong> power is speed, so double one and you double the other.</p>
+      <p><strong>Air says otherwise.</strong> Drag force grows with the square of speed. And power is force times speed, so the power drag takes grows with speed <em>cubed</em>:</p>
+      <math display="block">
+        <mrow><msub><mi>P</mi><mtext>drag</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ρ</mi><msub><mi>C</mi><mi>d</mi></msub><mi>A</mi><msup><mi>v</mi><mn>3</mn></msup></mrow>
+      </math>
+      <p>Here <i>ρ</i> ≈ 1.2 kg/m³ is air density, <i>A</i> is the car's frontal area (about 2.2 m² for a sedan), and <i>C</i><sub>d</sub> is the drag coefficient: how slippery the <em>shape</em> is, regardless of size (about 0.30 for a modern sedan).</p>
+      <table class="article-table">
+        <thead><tr><th scope="col">Speed</th><th scope="col">Drag force</th><th scope="col">Power just to beat drag</th></tr></thead>
+        <tbody>
+          <tr><td>67 mph (30 m/s)</td><td>356 N</td><td>10.7 kW (14 hp)</td></tr>
+          <tr><td>134 mph (60 m/s)</td><td>1,430 N</td><td>86 kW (115 hp)</td></tr>
+          <tr><td>201 mph (90 m/s)</td><td>3,210 N</td><td>289 kW (387 hp)</td></tr>
+        </tbody>
+      </table>
+      <p>Double the speed, eight times the power. Add rolling resistance and an ordinary sedan holds highway speed on a couple dozen horsepower. Almost all the rest of its horsepower exists for accelerating, passing and climbing hills.</p>
+
+      <div class="math-box">
+        <span class="tag">The math</span>
+        <h3>What one more mph costs</h3>
+        <p>Near top speed, nearly all the power goes to drag, so <i>P</i> ≈ <i>kv</i>³. Differentiate and divide by <i>P</i>:</p>
+        <math display="block">
+          <mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>v</mi></mrow></mfrac><mo>=</mo><mn>3</mn><mi>k</mi><msup><mi>v</mi><mn>2</mn></msup><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mi>P</mi></mfrac><mo>=</mo><mn>3</mn><mspace width="0.15em"/><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mi>v</mi></mfrac></mrow>
+        </math>
+        <div class="worked">1% more top speed costs about 3% more power<br>twice the power → top speed × 2^(1/3) ≈ 1.26, only 26% faster<br>1,000 hp, 85% reaching the wheels, ½ρC_dA = 0.40:  v³ = 634,000 / 0.40 → v ≈ 117 m/s ≈ 262 mph</div>
+        <p><strong>Sanity check:</strong> that's the right neighborhood for real thousand-horsepower cars, and it shows why hypercar makers obsess over <i>C</i><sub>d</sub>. Cutting drag 10% buys the same top speed as adding 10% more power, without the weight.</p>
+      </div>
+
+      <div class="aside">
+        <p><strong>Aero has two jobs that fight each other.</strong> Smooth shapes and covered underbodies cut drag, and because drag is most of the load at highway speed, that's the cheapest way to raise gas mileage. It's why economy cars and EVs look rounded. Race cars go the other way: wings and diffusers push the car into the road so the tires grip harder in corners and under braking. That <em>adds</em> drag. A track car happily trades top speed for faster laps.</p>
+      </div>
+    </div>
+
+    <!-- ===================== 5. POLICE CARS ===================== -->
+    <div class="prose">
+      <h2 id="police">5. "Cop cars are fast because of their engines"</h2>
+      <span class="tag">Sleepers</span>
+      <p><strong>What seems obvious:</strong> a police car looks ordinary, so whatever makes it fast must be under the hood.</p>
+      <p><strong>Half right.</strong> The Ford Police Interceptor Utility, an Explorer built for police work, offers a 3.0-liter twin-turbo V6 rated at 400 horsepower. A 2026 Porsche 911 Carrera makes 388. On paper they're nearly tied. Here's how they do:</p>
+      <table class="article-table">
+        <thead><tr><th scope="col">Car</th><th scope="col">Horsepower</th><th scope="col">0–60 mph</th><th scope="col">Top speed</th></tr></thead>
+        <tbody>
+          <tr><td>Ford Police Interceptor Utility, 3.0L EcoBoost AWD</td><td>400</td><td>5.95 s (Michigan State Police test)</td><td>148 mph</td></tr>
+          <tr><td>Porsche 911 Carrera</td><td>388</td><td>3.9 s (Porsche)</td><td>183 mph</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Huh, why?</strong> Same horsepower, two seconds and 35 mph apart. Sections 3 and 4 already have the answer:</p>
+      <ul>
+        <li><strong>Weight.</strong> The Interceptor is a three-row SUV carrying a cage, a computer, radios and lights, so it's far heavier than a two-door sports car. Acceleration is force ÷ mass, so the same push moves it less.</li>
+        <li><strong>Air.</strong> It's tall and boxy, so both its frontal area and its drag coefficient are bigger. With drag power growing as <i>v</i>³, that caps its top speed well below the Porsche's.</li>
+        <li><strong>Priorities.</strong> A police car is built to survive: Ford advertises a police-tuned suspension for pursuit driving, and Michigan State Police tests braking as well as speed. A Porsche is built to be quick.</li>
+      </ul>
+      <p><strong>So what makes it a sleeper?</strong> Next to the cars it actually chases, the Interceptor <em>is</em> fast. A typical family SUV on the road has a fraction of that horsepower. What's under the hood isn't secret, either: Ford sells a civilian Explorer with a 400-horsepower 3.0-liter too. The police version's edge is that it pairs the strongest engine with equipment built for pursuits. The engine sets the ceiling. Weight and air decide how close a car gets to it.</p>
+    </div>
+
+    <!-- ===================== 6. BUILD A CAR ===================== -->
+    <div class="prose">
+      <h2 id="build">6. Try it yourself: build a car</h2>
+      <span class="tag">Interactive</span>
+      <p>Everything above fits in one small model: the air-pump formula for power, push = power ÷ speed with a grip limit for acceleration, and the <i>v</i>³ drag law for top speed. Pick a preset or drag the sliders.</p>
+    </div>
+
+    <figure class="fig" id="build-a-car">
+      <p class="fig-title">Build a car</p>
+      <p class="fig-sub">A toy model using the formulas from sections 2 to 4. Presets are rough inputs, not official specs.</p>
+      <div class="sim-presets" role="group" aria-label="Presets">
+        <button type="button" data-preset="sedan" aria-pressed="true">Family sedan</button>
+        <button type="button" data-preset="police" aria-pressed="false">Police SUV</button>
+        <button type="button" data-preset="porsche" aria-pressed="false">Porsche 911 Carrera</button>
+        <button type="button" data-preset="hyper" aria-pressed="false">V12 hypercar</button>
+      </div>
+      <!-- LEARN: each <label> wraps its slider, so clicking the words focuses the slider too. -->
+      <div class="sim-controls">
+        <label><span class="row">Engine size <output data-out="disp"></output></span>
+          <input type="range" name="disp" min="1" max="8" step="0.1" value="2"></label>
+        <label><span class="row">Redline <output data-out="rpm"></output></span>
+          <input type="range" name="rpm" min="4000" max="9500" step="100" value="6500"></label>
+        <label><span class="row">Turbo boost <output data-out="boost"></output></span>
+          <input type="range" name="boost" min="0" max="1.5" step="0.05" value="0"></label>
+        <label><span class="row">Weight <output data-out="mass"></output></span>
+          <input type="range" name="mass" min="900" max="3000" step="10" value="1400"></label>
+        <label><span class="row">Drag coefficient <output data-out="cd"></output></span>
+          <input type="range" name="cd" min="0.20" max="0.50" step="0.01" value="0.30"></label>
+        <label><span class="row">Frontal area <output data-out="area"></output></span>
+          <input type="range" name="area" min="1.6" max="3.4" step="0.1" value="2.2"></label>
+      </div>
+      <div class="sim-results" aria-live="polite">
+        <div><b data-out="power"></b><small>peak power</small></div>
+        <div><b data-out="ratio"></b><small>hp per tonne</small></div>
+        <div><b data-out="t60"></b><small>0–60 mph</small></div>
+        <div><b data-out="vmax"></b><small>top speed</small></div>
+        <div><b data-out="cruise"></b><small>needed to hold 70 mph</small></div>
+      </div>
+      <figcaption><b>How good is the model?</b> The police SUV preset gives 5.5 s and 158 mph against Michigan State Police's measured 5.95 s and 148 mph. The Porsche preset gives 4.2 s and 187 mph against Porsche's 3.9 s and 183 mph. Within about 10%, from three formulas. It assumes a perfect gearbox and a fixed 30% efficiency, and it uses one labeled fudge factor for launches. Things to try: pick the family sedan and raise the boost until the horsepower doubles, then see how little the top speed moves. Or load the police SUV and give it the Porsche's weight and shape.
+        <span class="src">Code: <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/engines-sim.js">engines-sim.js</a>, with every assumption commented</span></figcaption>
+    </figure>
+
+    <!-- ===================== CLOSING ===================== -->
+    <div class="prose">
+      <h2 id="takeaways">What I'm taking away</h2>
+      <p><strong>Speed is a budget.</strong> Fuel sets how much energy there is. Air sets how fast an engine can spend it. The gearbox turns that into push at the tires, and weight and drag decide how much push is left over. A fast car isn't one magic part. It's every link in that chain done well.</p>
+      <p><strong>The "random" stuff usually isn't.</strong> The firing order that looks chaotic in slow motion is about the most deliberate thing in the engine. I think that's true of a lot of engineering: what looks arbitrary from outside is usually a tradeoff someone thought hard about.</p>
+      <p><strong>Same physics, bigger fire.</strong> A rocket is the extreme version of everything here: burn fuel, turn the heat into pressure, and push. If the schedule holds, NASA's Artemis III launches from Kennedy Space Center in summer 2027. It won't land on the Moon; it's a crewed test of docking with commercial lunar landers in Earth orbit, ahead of a landing on a later mission. If I'm lucky, I'll get to watch it go up right before I head off to college myself, launching off with them, just a little closer to the ground.</p>
+
+      <!-- ===================== OPEN QUESTIONS ===================== -->
+      <h2 id="open-questions">What I still don't know</h2>
+      <ul>
+        <li>How do engineers actually tune a firing order and an exhaust for sound? How much of a supercar's scream is designed on purpose?</li>
+        <li>Why do diesels make so much torque at low rpm, and how does their cycle differ from the Otto cycle?</li>
+        <li>Electric motors make full torque from zero rpm. How does that change everything in section 3?</li>
+        <li>How close could a real simulation get, one that tracks the pressure inside each cylinder through every degree of the cycle? That might be deep dive #4.</li>
+      </ul>
+
+      <!-- ===================== UNITS ===================== -->
+      <h2 id="units">The units, from the ground up</h2>
+      <p>Car talk mixes metric and old U.S. units. Here they are, starting from zero.</p>
+      <table class="article-table">
+        <thead><tr><th scope="col">Unit</th><th scope="col">What it means, and for scale</th></tr></thead>
+        <tbody>
+          <tr><td>Newton (N)</td><td>The unit of force. About the weight of a small apple. A 1,500 kg car weighs about 14,700 N.</td></tr>
+          <tr><td>Newton-meter (N·m) and lb-ft</td><td>Torque: a force times the length of the lever it pushes on. 1 lb-ft ≈ 1.36 N·m.</td></tr>
+          <tr><td>Watt (W) and kilowatt (kW)</td><td>Power: energy per second. 1 kW = 1,000 W.</td></tr>
+          <tr><td>Horsepower (hp)</td><td>An old unit of power, about 746 watts. A 400 hp engine makes about 300 kW.</td></tr>
+          <tr><td>rpm</td><td>Revolutions per minute of the crankshaft. 6,000 rpm is 100 turns a second.</td></tr>
+          <tr><td>Displacement (L)</td><td>The total volume the pistons sweep in one turn. A "2.0-liter" engine sweeps 2 liters.</td></tr>
+          <tr><td>Bar</td><td>Pressure. 1 bar is about the air pressure around you. "1 bar of boost" means the intake air is pushed to about double that.</td></tr>
+          <tr><td>Drag coefficient (C<sub>d</sub>)</td><td>A number with no units for how slippery a shape is. A flat plate is above 1; a modern sedan is about 0.3.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Power vs. torque, one more time.</strong> Torque is how hard you push on the pedals. Power is how hard you push times how fast you're pedaling. Pushing hard on a stuck pedal is torque with no power.</p>
+
+      <!-- ===================== SOURCES ===================== -->
+      <h2 id="sources">Sources</h2>
+      <p class="notice">Physics figures (combustion temperature, efficiencies, drag coefficients) are typical textbook values; every calculation is shown above so it can be checked.</p>
+      <ul class="sources-list">
+        <li>MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017">2.61 Internal Combustion Engines</a> (Spring 2017), especially <a href="https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/resources/mit2_61s17_lec3/">Lecture 3: Ideal cycle analysis</a>; John B. Heywood, <em>Internal Combustion Engine Fundamentals</em> (McGraw-Hill, 1988)</li>
+        <li>U.S. Department of Energy and EPA, <a href="https://www.fueleconomy.gov/feg/atv.shtml">Where the Energy Goes: Gasoline Vehicles</a> (fueleconomy.gov)</li>
+        <li>Michigan State Police, <a href="https://www.michigan.gov/msp/divisions/training/precision-driving-unit/police-vehicle-test-results">Police Vehicle Test Results</a>; 2026 model-year results via <a href="https://www.government-fleet.com/news/michigan-state-police-2025-vehicle-testing-results">Government Fleet</a> (Dec 2025)</li>
+        <li>Ford, <a href="https://www.fromtheroad.ford.com/us/en/articles/2024/ford-pro-launches-2025-ford-police-interceptor-utility-nationwid">Ford Pro launches 2025 Police Interceptor Utility</a> (engine ratings); <a href="https://www.ford.com/police-vehicles/features/performance/">Police Interceptor performance features</a>; civilian Explorer ST ratings via <a href="https://www.cargurus.com/research/compare/Ford-Explorer-ST-AWD-vs-Ford-Explorer-Police-Interceptor-Utility-AWD-t84877-t90195">CarGurus</a></li>
+        <li>Porsche 911 Carrera (2026): Porsche, <a href="https://newsroom.porsche.com/pdf/73b6e0cf-74a0-4490-aa32-d09304b2686d">911 Carrera press release</a>; U.S. ratings via <a href="https://www.kbb.com/porsche/911/2026/specs">Kelley Blue Book</a> and <a href="https://burlingame.porsche.com/en/our-blog/2026-porsche-911-carrera-at-porsche-burlingame">Porsche Burlingame</a></li>
+        <li>NASA, <a href="https://www.nasa.gov/event/artemis-iii-launch/">Artemis III launch</a>; Aerospace America, <a href="https://aerospaceamerica.aiaa.org/nasa-eyeing-year-end-tanking-test-and-summer-2027-launch-for-artemis-iii/">NASA eyeing summer 2027 launch for Artemis III</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Jared Bridgewater · Written between study sessions</span>
+      <span><a href="index.html">Logbook</a> · <a href="archive.html">Archive</a> · <a href="https://github.com/GubbGub">GitHub</a></span>
+      <p class="rights">Code and writing are free to share with credit. Artwork © 2026 Jared Bridgewater, all rights reserved. <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/LICENSE.md">License</a></p>
+    </div>
+  </footer>
+
+  <script src="engines-sim.js?v=2026-12-09a"></script>
+  <script src="site.js?v=2026-12-07d"></script>
+</body>
+</html>

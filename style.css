@@ -895,3 +895,41 @@ figure.zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 3p
 /* Landscape image pairs (like the Gorrie and Carrier photos) keep their own shape instead of the 3:4 crop. */
 .fig-pair.landscape .fig img { aspect-ratio: auto; object-fit: contain; }
 .fig-pair.landscape { align-items: center; }  /* a shorter card sits in the middle of its taller neighbor */
+
+/* ===================== BUILD A CAR (engines.html) =====================
+   LEARN: an <input type="range"> is a slider. Browsers draw it differently, so
+   "accent-color" is the one-line way to tint it to match the site. */
+.sim-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.sim-presets button {
+  font: inherit; font-family: var(--sans); font-size: 14px;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  background: var(--surface); color: var(--ink-2); border: 1px solid var(--line);
+}
+.sim-presets button:hover { border-color: var(--ink-3); color: var(--ink); }
+/* LEARN: aria-pressed="true" tells screen readers which preset is on, and we style off it too. */
+.sim-presets button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.sim-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; font-family: var(--sans); }
+.sim-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.sim-controls .row { display: flex; justify-content: space-between; gap: 12px; }
+.sim-controls output { font-family: var(--mono); font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sim-controls input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+/* the results reuse the look of the running splits: hairline grid of white cells */
+.sim-results {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+  background: var(--line); border-radius: 14px; overflow: hidden; margin-top: 22px;
+  font-family: var(--sans);
+}
+.sim-results div { background: var(--surface); padding: 14px 14px 12px; }
+.sim-results b { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.sim-results small { color: var(--ink-3); font-size: 12px; line-height: 1.3; display: block; }
+
+@media (max-width: 760px) {
+  .sim-controls { grid-template-columns: 1fr; }
+  .sim-results { grid-template-columns: repeat(2, 1fr); }
+  .sim-results div:last-child { grid-column: 1 / -1; }
+}
+
+/* LEARN: a formula can also sit in the article text itself, outside a math box. */
+.prose > math[display="block"] { margin: 18px 0 22px; font-size: 20px; max-width: 100%; overflow-x: auto; }
