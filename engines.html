@@ -13,7 +13,7 @@
   <meta name="description" content="A learning-in-public deep dive into car engines: why cylinders fire 1-3-4-2, where horsepower actually comes from, why torque isn't the whole story, why top speed is so expensive, and why a police SUV and a Porsche with the same horsepower aren't equally fast.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=2026-12-09a">
+  <link rel="stylesheet" href="style.css?v=2026-12-09b">
   <script>
     (function () {
       var saved = null;
@@ -95,18 +95,58 @@
       <p>Same disclaimers as my <a href="tariffs.html">other</a> <a href="plugged-in.html">deep dives</a>: I'm a high school senior, not an engineer. The numbers here are back-of-the-envelope models, and I show every one so you can check them. If horsepower, torque or rpm are fuzzy, there's a <a href="#units">plain-English guide to the units</a> at the bottom.</p>
     </div>
 
+    <!-- PHOTO SLOT: stays hidden until images/en-engine.jpg exists (see site.js). -->
+    <figure class="fig" id="fig-engine" data-slot="an exposed hot-rod engine or an open engine bay (your own photo, or a free-licensed one)" hidden>
+      <img src="images/en-engine.jpg" alt="[describe the photo]" loading="lazy">
+      <figcaption><b data-fig>[Short title.]</b> [One or two sentences about the photo.]
+        <span class="src">Photo: [credit and license]</span></figcaption>
+    </figure>
+
     <!-- ===================== 1. FIRING ORDER ===================== -->
     <div class="prose">
       <h2 id="firing">1. "The cylinders fire in order"</h2>
       <span class="tag">Firing order</span>
       <p><strong>What seems obvious:</strong> four cylinders, so they go 1, 2, 3, 4. In slow-motion engine videos the order looks random instead.</p>
-      <p><strong>First, what one cylinder does.</strong> A piston slides in a cylinder. A connecting rod links it to an offset journal on the crankshaft, like your leg on a bike pedal. Every cylinder repeats four strokes:</p>
+      <p><strong>First, what one cylinder does.</strong> A piston slides in a cylinder. A connecting rod links it to an offset journal on the crankshaft, like your leg on a bike pedal. Valves at the top let gas in and out, and a spark plug lights it.</p>
+    </div>
+
+    <figure class="fig diagram" id="fig-cutaway">
+      <p class="fig-title">One cylinder, cut in half</p>
+      <p class="fig-sub">Every part named here comes up again below</p>
+      <svg viewBox="0 0 680 450" role="img" aria-labelledby="cut-t"><title id="cut-t">Cutaway of one cylinder: valves, spark plug, piston, connecting rod and crankshaft</title><rect class="gas-intake" x="272" y="118" width="136" height="28.3"/><rect class="metal" x="256" y="118" width="16" height="194"/><rect class="metal" x="408" y="118" width="16" height="194"/><path class="metal" d="M240 72 H440 V118 H424 V118 H256 V118 H240 Z"/><path class="port" d="M240 82 L290 82 L314 118 L280 118 L240 102 Z"/><path class="port" d="M440 82 L390 82 L366 118 L400 118 L440 102 Z"/><line class="stem" x1="297" y1="42" x2="297" y2="115"/><path class="valve" d="M279 118 L315 118 L301 110 L293 110 Z"/><line class="stem" x1="383" y1="42" x2="383" y2="115"/><path class="valve" d="M365 118 L401 118 L387 110 L379 110 Z"/><rect class="plug" x="333" y="38" width="14" height="74" rx="3"/><line class="stem" x1="340" y1="112" x2="340" y2="122"/><rect class="part" x="275" y="146.3" width="130" height="64" rx="5"/><line class="ring" x1="275" y1="155.3" x2="405" y2="155.3"/><line class="ring" x1="275" y1="162.3" x2="405" y2="162.3"/><line class="ring" x1="275" y1="169.3" x2="405" y2="169.3"/><line class="rod" x1="340" y1="192.3" x2="367" y2="339.8"/><circle class="crank-path" cx="340" cy="372" r="42"/><line class="web" x1="318.1" y1="398" x2="367" y2="339.8"/><circle class="weight" cx="318.1" cy="398" r="24"/><circle class="part" cx="340" cy="372" r="11"/><circle class="part" cx="367" cy="339.8" r="9"/><circle class="part" cx="340" cy="192.3" r="8"/><text class="lbl" x="222" y="80" text-anchor="end">Intake valve</text><line class="leader" x1="228" y1="76" x2="297" y2="112"/><circle class="leader-dot" cx="297" cy="112" r="2.5"/><text class="lbl" x="222" y="144" text-anchor="end">Combustion chamber</text><line class="leader" x1="228" y1="140" x2="302" y2="132.1"/><circle class="leader-dot" cx="302" cy="132.1" r="2.5"/><text class="lbl" x="222" y="190.3" text-anchor="end">Piston</text><line class="leader" x1="228" y1="186.3" x2="282" y2="186.3"/><circle class="leader-dot" cx="282" cy="186.3" r="2.5"/><text class="lbl" x="222" y="226.3" text-anchor="end">Wrist pin</text><line class="leader" x1="228" y1="222.3" x2="332" y2="192.3"/><circle class="leader-dot" cx="332" cy="192.3" r="2.5"/><text class="lbl" x="222" y="300.1" text-anchor="end">Connecting rod</text><line class="leader" x1="228" y1="296.1" x2="349.5" y2="272.1"/><circle class="leader-dot" cx="349.5" cy="272.1" r="2.5"/><text class="lbl" x="458" y="52" text-anchor="start">Spark plug</text><line class="leader" x1="452" y1="48" x2="347" y2="48"/><circle class="leader-dot" cx="347" cy="48" r="2.5"/><text class="lbl" x="458" y="80" text-anchor="start">Exhaust valve</text><line class="leader" x1="452" y1="76" x2="383" y2="112"/><circle class="leader-dot" cx="383" cy="112" r="2.5"/><text class="lbl" x="458" y="166.3" text-anchor="start">Piston rings</text><line class="leader" x1="452" y1="162.3" x2="404" y2="162.3"/><circle class="leader-dot" cx="404" cy="162.3" r="2.5"/><text class="lbl" x="458" y="230.3" text-anchor="start">Cylinder wall</text><line class="leader" x1="452" y1="226.3" x2="424" y2="226.3"/><circle class="leader-dot" cx="424" cy="226.3" r="2.5"/><text class="lbl" x="458" y="339.8" text-anchor="start">Crank pin</text><line class="leader" x1="452" y1="335.8" x2="376" y2="339.8"/><circle class="leader-dot" cx="376" cy="339.8" r="2.5"/><text class="lbl" x="458" y="380" text-anchor="start">Crankshaft</text><line class="leader" x1="452" y1="376" x2="351" y2="372"/><circle class="leader-dot" cx="351" cy="372" r="2.5"/><text class="lbl" x="458" y="422" text-anchor="start">Counterweight</text><line class="leader" x1="452" y1="418" x2="338.1" y2="408"/><circle class="leader-dot" cx="338.1" cy="408" r="2.5"/></svg>
+      <figcaption><b data-fig>The parts of one cylinder.</b> The piston slides up and down; the connecting rod and the offset crank pin turn that into rotation, the same way your leg turns a bike pedal. The counterweight balances the spinning crank. Real engines have four or more of these sharing one crankshaft.
+        <span class="src">Drawn for this article; source: <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/tools/engine_figs.py">tools/engine_figs.py</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>Every cylinder repeats four strokes:</p>
       <ol>
         <li><strong>Intake:</strong> the piston drops and pulls in air and fuel.</li>
         <li><strong>Compression:</strong> it rises and squeezes the mixture, about 10 to 1.</li>
         <li><strong>Power:</strong> a spark lights the mixture, pressure spikes, and the gas shoves the piston down. This is the only stroke that does work.</li>
         <li><strong>Exhaust:</strong> it rises and pushes the burned gas out.</li>
       </ol>
+    </div>
+
+    <figure class="fig diagram" id="fig-strokes">
+      <p class="fig-title">The four strokes</p>
+      <p class="fig-sub">Blue = fresh air and fuel, orange = burning, gray = exhaust</p>
+      <svg viewBox="0 0 680 360" role="img" aria-labelledby="fs-t"><title id="fs-t">The four strokes: intake, compression, power, exhaust</title><defs><marker id="fs-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="gas-intake" x="43" y="122" width="84" height="45.3"/><rect class="metal" x="34" y="122" width="9" height="96"/><rect class="metal" x="127" y="122" width="9" height="96"/><rect class="metal" x="25" y="96" width="120" height="26"/><rect class="plug" x="81" y="82" width="8" height="40" rx="2"/><line class="stem" x1="63" y1="84" x2="63" y2="132"/><path class="valve open" d="M52 134 L74 134 L66 128 L60 128 Z"/><path class="flow" d="M19 76 Q43 92 57 144" marker-end="url(#fs-arr)"/><line class="stem" x1="107" y1="84" x2="107" y2="120"/><path class="valve" d="M96 122 L118 122 L110 116 L104 116 Z"/><rect class="part" x="45" y="167.3" width="80" height="36" rx="4"/><circle class="crank-path" cx="85" cy="262" r="24"/><line class="web thin" x1="85" y1="262" x2="107.6" y2="270.2"/><line class="rod thin" x1="85" y1="189.3" x2="107.6" y2="270.2"/><circle class="part" cx="85" cy="189.3" r="4"/><circle class="part" cx="107.6" cy="270.2" r="5"/><circle class="part" cx="85" cy="262" r="4"/><line class="motion" x1="149" y1="161.3" x2="149" y2="201.3" marker-end="url(#fs-arr)"/><text class="lbl strong" x="85" y="318" text-anchor="middle">1. Intake</text><text class="lbl small" x="85" y="337" text-anchor="middle">Piston drops; air and</text><text class="lbl small" x="85" y="352" text-anchor="middle">fuel rush in</text><rect class="gas-comp" x="213" y="122" width="84" height="45.3"/><rect class="metal" x="204" y="122" width="9" height="96"/><rect class="metal" x="297" y="122" width="9" height="96"/><rect class="metal" x="195" y="96" width="120" height="26"/><rect class="plug" x="251" y="82" width="8" height="40" rx="2"/><line class="stem" x1="233" y1="84" x2="233" y2="120"/><path class="valve" d="M222 122 L244 122 L236 116 L230 116 Z"/><line class="stem" x1="277" y1="84" x2="277" y2="120"/><path class="valve" d="M266 122 L288 122 L280 116 L274 116 Z"/><rect class="part" x="215" y="167.3" width="80" height="36" rx="4"/><circle class="crank-path" cx="255" cy="262" r="24"/><line class="web thin" x1="255" y1="262" x2="232.4" y2="270.2"/><line class="rod thin" x1="255" y1="189.3" x2="232.4" y2="270.2"/><circle class="part" cx="255" cy="189.3" r="4"/><circle class="part" cx="232.4" cy="270.2" r="5"/><circle class="part" cx="255" cy="262" r="4"/><line class="motion" x1="319" y1="201.3" x2="319" y2="161.3" marker-end="url(#fs-arr)"/><text class="lbl strong" x="255" y="318" text-anchor="middle">2. Compression</text><text class="lbl small" x="255" y="337" text-anchor="middle">Valves shut; the mix</text><text class="lbl small" x="255" y="352" text-anchor="middle">is squeezed ~10 to 1</text><rect class="gas-fire" x="383" y="122" width="84" height="14.1"/><path class="spark" d="M425 126 l5 9 l9 -3 l-5 9 l8 6 l-10 1 l1 10 l-8 -7 l-8 7 l1 -10 l-10 -1 l8 -6 l-5 -9 l9 3 z"/><rect class="metal" x="374" y="122" width="9" height="96"/><rect class="metal" x="467" y="122" width="9" height="96"/><rect class="metal" x="365" y="96" width="120" height="26"/><rect class="plug" x="421" y="82" width="8" height="40" rx="2"/><line class="stem" x1="403" y1="84" x2="403" y2="120"/><path class="valve" d="M392 122 L414 122 L406 116 L400 116 Z"/><line class="stem" x1="447" y1="84" x2="447" y2="120"/><path class="valve" d="M436 122 L458 122 L450 116 L444 116 Z"/><rect class="part" x="385" y="136.1" width="80" height="36" rx="4"/><circle class="crank-path" cx="425" cy="262" r="24"/><line class="web thin" x1="425" y1="262" x2="437" y2="241.2"/><line class="rod thin" x1="425" y1="158.1" x2="437" y2="241.2"/><circle class="part" cx="425" cy="158.1" r="4"/><circle class="part" cx="437" cy="241.2" r="5"/><circle class="part" cx="425" cy="262" r="4"/><line class="motion" x1="489" y1="130.1" x2="489" y2="170.1" marker-end="url(#fs-arr)"/><text class="lbl strong" x="425" y="318" text-anchor="middle">3. Power</text><text class="lbl small" x="425" y="337" text-anchor="middle">Spark fires; hot gas</text><text class="lbl small" x="425" y="352" text-anchor="middle">shoves the piston</text><rect class="gas-exhaust" x="553" y="122" width="84" height="28.9"/><rect class="metal" x="544" y="122" width="9" height="96"/><rect class="metal" x="637" y="122" width="9" height="96"/><rect class="metal" x="535" y="96" width="120" height="26"/><rect class="plug" x="591" y="82" width="8" height="40" rx="2"/><line class="stem" x1="573" y1="84" x2="573" y2="120"/><path class="valve" d="M562 122 L584 122 L576 116 L570 116 Z"/><line class="stem" x1="617" y1="84" x2="617" y2="132"/><path class="valve open" d="M606 134 L628 134 L620 128 L614 128 Z"/><path class="flow" d="M623 144 Q637 92 661 76" marker-end="url(#fs-arr)"/><rect class="part" x="555" y="150.9" width="80" height="36" rx="4"/><circle class="crank-path" cx="595" cy="262" r="24"/><line class="web thin" x1="595" y1="262" x2="572.4" y2="253.8"/><line class="rod thin" x1="595" y1="172.9" x2="572.4" y2="253.8"/><circle class="part" cx="595" cy="172.9" r="4"/><circle class="part" cx="572.4" cy="253.8" r="5"/><circle class="part" cx="595" cy="262" r="4"/><line class="motion" x1="659" y1="184.9" x2="659" y2="144.9" marker-end="url(#fs-arr)"/><text class="lbl strong" x="595" y="318" text-anchor="middle">4. Exhaust</text><text class="lbl small" x="595" y="337" text-anchor="middle">Piston pushes the</text><text class="lbl small" x="595" y="352" text-anchor="middle">burned gas out</text></svg>
+      <figcaption><b data-fig>Intake, compression, power, exhaust.</b> Watch the valves: the intake valve (left) opens only on stroke 1, the exhaust valve (right) only on stroke 4, and both stay shut while the mixture is squeezed and burned. Only stroke 3 pushes the crank; the other three are paid for by momentum and the other cylinders.
+        <span class="src">Drawn for this article; source: <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/tools/engine_figs.py">tools/engine_figs.py</a></span></figcaption>
+    </figure>
+
+    <figure class="fig" id="fig-animagraffs">
+      <p class="fig-title">Watch it: the whole engine in 3D</p>
+      <p class="fig-sub">Animagraffs, "How a Car Engine Works" (about 8 minutes). The four strokes come at 0:14 and the firing order at 1:22.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/ZQvfHyfgBtA" title="Animagraffs: How a Car Engine Works" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <figcaption><b>Video 2. Everything around the cylinder.</b> Jake O'Neal built this in Blender, the same free tool I use. It goes past where this article stops, into the camshaft, timing belt, cooling, oil and fuel systems, so it's worth watching even if you skip everything else here.
+        <span class="src">Video: <a href="https://www.youtube.com/watch?v=ZQvfHyfgBtA">Animagraffs on YouTube</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
       <p>Four strokes take two full turns of the crankshaft, 720°. So one cylinder pushes for half a turn and coasts for a turn and a half. The other cylinders fill the gaps, and the firing order is how they take turns.</p>
       <p><strong>How hard is each push?</strong> Peak pressure in a gasoline cylinder is around 50 to 100 times atmospheric pressure.</p>
       <div class="math-box">
@@ -157,6 +197,14 @@
       </div>
     </div>
 
+    <figure class="fig diagram" id="fig-cranks">
+      <p class="fig-title">Two ways to build a V8 crankshaft</p>
+      <p class="fig-sub">Looking at the crankshaft end-on</p>
+      <svg viewBox="0 0 680 330" role="img" aria-labelledby="cr-t"><title id="cr-t">A flat-plane crank looks like a minus sign end-on; a cross-plane crank looks like a plus sign</title><circle class="crank-path" cx="170" cy="140" r="78"/><line class="web" x1="170" y1="140" x2="232" y2="140"/><circle class="pin" cx="232" cy="140" r="15"/><line class="web" x1="170" y1="140" x2="108" y2="140"/><circle class="pin" cx="108" cy="140" r="15"/><circle class="part" cx="170" cy="140" r="13"/><text class="lbl strong" x="170" y="255" text-anchor="middle">Flat-plane</text><text class="lbl" x="170" y="278" text-anchor="middle">Pins 180° apart: a “−”</text><text class="lbl small" x="170" y="300" text-anchor="middle">Light, revs high, even exhaust pulses</text><circle class="crank-path" cx="510" cy="140" r="78"/><path class="weight" d="M510 140 L525.7 71.8 A70 70 0 0 1 578.2 124.3 Z"/><path class="weight" d="M510 140 L494.3 208.2 A70 70 0 0 1 441.8 155.7 Z"/><line class="web" x1="510" y1="140" x2="510" y2="78"/><circle class="pin" cx="510" cy="78" r="15"/><line class="web" x1="510" y1="140" x2="572" y2="140"/><circle class="pin" cx="572" cy="140" r="15"/><line class="web" x1="510" y1="140" x2="510" y2="202"/><circle class="pin" cx="510" cy="202" r="15"/><line class="web" x1="510" y1="140" x2="448" y2="140"/><circle class="pin" cx="448" cy="140" r="15"/><circle class="part" cx="510" cy="140" r="13"/><text class="lbl strong" x="510" y="255" text-anchor="middle">Cross-plane</text><text class="lbl" x="510" y="278" text-anchor="middle">Pins 90° apart: a “+”</text><text class="lbl small" x="510" y="300" text-anchor="middle">Smooth, but needs heavy counterweights</text><text class="lbl small" x="340" y="144" text-anchor="middle">vs.</text></svg>
+      <figcaption><b data-fig>A minus sign and a plus sign.</b> Each blue circle is a crank pin, shared by two cylinders, one from each bank of the V. On the flat-plane crank the pins sit in one plane; on the cross-plane crank they sit at right angles, with the gray counterweights needed to keep it smooth.
+        <span class="src">Drawn for this article; source: <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/tools/engine_figs.py">tools/engine_figs.py</a></span></figcaption>
+    </figure>
+
     <!-- ===================== 2. WHERE THE POWER COMES FROM ===================== -->
     <div class="prose">
       <h2 id="power">2. "Fast cars must burn better gas"</h2>
@@ -180,6 +228,23 @@
         <div class="worked">r = 10, γ ≈ 1.3 for hot combustion gas:  1 − 1 / 10^0.3 ≈ 50%<br>then heat lost to the cylinder walls, friction and pumping air → roughly 30–40% in a good engine</div>
         <p><strong>Where that formula comes from:</strong> compression and expansion happen in milliseconds, too fast for heat to escape, so the gas follows <i>TV</i><sup>γ−1</sup> = constant. Squeezing it by <i>r</i> multiplies its temperature by <i>r</i><sup>γ−1</sup> on the way up, and expanding divides by the same factor on the way down. Every temperature in the efficiency cancels except that factor. (Higher compression is also what the P–V loop in AP Physics 2 looks like when it encloses more area.)</p>
       </div>
+    </div>
+
+    <!-- LEARN: the drawing inside this <svg> is built by engines-figures.js -->
+    <figure class="fig diagram" id="turn-the-crank">
+      <p class="fig-title">Turn the crank</p>
+      <p class="fig-sub">Drag the slider or press Play. The dot on the right is the gas inside the cylinder.</p>
+      <svg viewBox="0 0 680 400" role="img" aria-label="A piston driven by a crank, next to a pressure-volume diagram whose dot follows the gas through the Otto cycle"></svg>
+      <div class="piston-controls">
+        <button type="button">Play</button>
+        <input type="range" min="0" max="719" step="1" value="200" aria-label="Crank angle">
+        <output>Compression · 200°</output>
+      </div>
+      <figcaption><b data-fig>The P–V loop, live.</b> Intake and exhaust run along the bottom at about atmospheric pressure. Compression climbs the left curve as the volume shrinks, the spark jumps the pressure straight up, and the power stroke rides the higher curve back down. The shaded area between the two curves is the work each cycle delivers. It's the ideal Otto cycle with γ = 1.4; a real engine's loop has rounded corners.
+        <span class="src">Interactive: <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/engines-figures.js">engines-figures.js</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
 
       <p><strong>So why not just squeeze harder?</strong> <em>Knock.</em> Compress the mixture 10 to 1 and it's already around 750 K (about 480 °C) before the spark. Squeeze much harder and it lights itself, early and in several places at once, and those pressure spikes can wreck an engine. Octane rating measures how well fuel resists that. This is the one way gas really does differ: high-performance engines run higher compression or turbo boost, so many of them <em>require</em> premium. Premium doesn't hold more energy. It just tolerates more squeezing.</p>
 
@@ -217,6 +282,17 @@
         <mrow><msub><mi>F</mi><mtext>tires</mtext></msub><mo>=</mo><mfrac><mi>P</mi><mi>v</mi></mfrac></mrow>
       </math>
       <p>That's the real answer to "where does the speed come from." A high-torque, low-rpm engine and a low-torque, high-rpm engine with the same peak power can give a car the same push at any speed. Torque is what you feel in one moment. Horsepower, through the gearbox, is what the car can actually do.</p>
+    </div>
+
+    <figure class="fig diagram" id="fig-gears">
+      <p class="fig-title">A gearbox is a lever for spinning things</p>
+      <p class="fig-sub">Small gear on the engine side, big gear on the wheel side</p>
+      <svg viewBox="0 0 680 330" role="img" aria-labelledby="gr-t"><title id="gr-t">A small engine-side gear driving a gear 2.5 times bigger: speed goes down, torque goes up, power stays the same</title><defs><marker id="gr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><polygon class="gear" points="269.5,150 278.1,156.1 276.1,165 265.7,166.8 262,173.2 265.4,183.2 258.5,189.2 249,184.6 242.2,187.6 239.1,197.6 230,198.5 225,189.2 217.8,187.6 209.3,193.9 201.5,189.2 203,178.8 198,173.2 187.5,173.4 183.9,165 191.2,157.4 190.5,150 181.9,143.9 183.9,135 194.3,133.2 198,126.8 194.6,116.8 201.5,110.8 211,115.4 217.8,112.4 220.9,102.4 230,101.5 235,110.8 242.2,112.4 250.7,106.1 258.5,110.8 257,121.2 262,126.8 272.5,126.6 276.1,135 268.8,142.6"/><circle class="part" cx="230" cy="150" r="7.9"/><polygon class="gear big" points="491.5,150 500.4,155.8 499.6,164.4 489.9,168.5 488.2,176.2 495.3,184 492.5,192.2 482,193.7 478.5,200.8 483.4,210.1 478.6,217.3 468.1,216.2 462.9,222.2 465.4,232.5 459,238.2 449.1,234.6 442.5,239.1 442.4,249.6 434.8,253.6 426.1,247.6 418.6,250.3 415.9,260.5 407.5,262.5 400.5,254.5 392.6,255.3 387.4,264.5 378.8,264.3 374.1,254.8 366.2,253.6 358.9,261.3 350.6,258.9 348.4,248.6 341.1,245.5 332.1,251 324.6,246.7 325.1,236.1 318.8,231.3 308.7,234.4 302.5,228.4 305.6,218.3 300.6,212 290.1,212.6 285.7,205.2 291.1,196.1 287.9,188.8 277.6,186.7 275.1,178.5 282.6,171.1 281.3,163.2 271.8,158.6 271.5,150 280.6,144.7 281.3,136.8 273.3,130 275.1,121.5 285.3,118.7 287.9,111.2 281.8,102.6 285.7,94.8 296.2,94.6 300.6,88 296.9,78.1 302.5,71.6 312.8,74 318.8,68.7 317.5,58.2 324.6,53.3 334,58.2 341.1,54.5 342.5,44.1 350.6,41.1 358.5,48.2 366.2,46.4 370.2,36.6 378.8,35.7 384.7,44.5 392.6,44.7 398.9,36.2 407.5,37.5 411,47.5 418.6,49.7 426.8,43 434.8,46.4 435.7,56.9 442.5,60.9 452.1,56.5 459,61.8 457.2,72.2 462.9,77.8 473.3,75.9 478.6,82.7 474.4,92.4 478.5,99.2 489,100 492.5,107.8 485.9,116.1 488.2,123.8 498.2,127.1 499.6,135.6 491.2,142.1"/><circle class="part" cx="386" cy="150" r="19.8"/><path class="motion" d="M200 92 A60 60 0 0 0 170 142" marker-end="url(#gr-arr)"/><path class="motion" d="M326 32 A132 132 0 0 1 416 22" marker-end="url(#gr-arr)"/><text class="lbl strong" x="160" y="236" text-anchor="start">From the engine</text><text class="lbl" x="160" y="256" text-anchor="start">fast, gentle twist</text><text class="lbl small" x="160" y="276" text-anchor="start">e.g. 3,000 rpm × 200 N·m</text><text class="lbl strong" x="522" y="120" text-anchor="start">To the wheels</text><text class="lbl" x="522" y="140" text-anchor="start">2.5× slower,</text><text class="lbl" x="522" y="158" text-anchor="start">2.5× the twist</text><text class="lbl small" x="522" y="178" text-anchor="start">1,200 rpm × 500 N·m</text><text class="lbl" x="340" y="316" text-anchor="middle">Power = torque × spin speed is the same on both sides (minus a little friction).</text></svg>
+      <figcaption><b data-fig>Trading speed for twist.</b> The big gear has 2.5 times as many teeth, so it turns 2.5 times slower and twists 2.5 times harder. 3,000 rpm × 200 N·m and 1,200 rpm × 500 N·m are the same power. A real gearbox has several of these pairs to pick from, which is all “shifting gears” means.
+        <span class="src">Drawn for this article; source: <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/tools/engine_figs.py">tools/engine_figs.py</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
 
       <div class="math-box">
         <span class="tag">The math</span>
@@ -250,6 +326,17 @@
         </tbody>
       </table>
       <p>Double the speed, eight times the power. Add rolling resistance and an ordinary sedan holds highway speed on a couple dozen horsepower. Almost all the rest of its horsepower exists for accelerating, passing and climbing hills.</p>
+    </div>
+
+    <figure class="fig diagram" id="fig-drag">
+      <p class="fig-title">Where the power runs out</p>
+      <p class="fig-sub">Horsepower needed just to hold each speed (drag + rolling resistance)</p>
+      <svg viewBox="0 0 680 360" role="img" aria-labelledby="dr-t"><title id="dr-t">Horsepower needed to hold a speed rises steeply; the police SUV runs out of power around 158 mph, the 911 around 187</title><line class="grid" x1="70" y1="300" x2="640" y2="300"/><text class="tick" x="60" y="304" text-anchor="end">0</text><line class="grid" x1="70" y1="248" x2="640" y2="248"/><text class="tick" x="60" y="252" text-anchor="end">100</text><line class="grid" x1="70" y1="196" x2="640" y2="196"/><text class="tick" x="60" y="200" text-anchor="end">200</text><line class="grid" x1="70" y1="144" x2="640" y2="144"/><text class="tick" x="60" y="148" text-anchor="end">300</text><line class="grid" x1="70" y1="92" x2="640" y2="92"/><text class="tick" x="60" y="96" text-anchor="end">400</text><line class="grid" x1="70" y1="40" x2="640" y2="40"/><text class="tick" x="60" y="44" text-anchor="end">500</text><text class="tick" x="70" y="320" text-anchor="middle">0</text><text class="tick" x="173.6" y="320" text-anchor="middle">40</text><text class="tick" x="277.3" y="320" text-anchor="middle">80</text><text class="tick" x="380.9" y="320" text-anchor="middle">120</text><text class="tick" x="484.5" y="320" text-anchor="middle">160</text><text class="tick" x="588.2" y="320" text-anchor="middle">200</text><text class="tick" x="70" y="24" text-anchor="start">horsepower needed</text><text class="tick" x="640" y="342" text-anchor="end">speed (mph)</text><line class="axis" x1="70" y1="300" x2="640" y2="300"/><line class="avail" x1="70" y1="95.6" x2="640" y2="95.6"/><text class="lbl small" x="78" y="87.6" text-anchor="start">both engines: about 400 hp</text><polyline class="curve c-police" points="70,300 75.2,299.8 80.4,299.6 85.5,299.4 90.7,299.2 95.9,299 101.1,298.8 106.3,298.5 111.5,298.3 116.6,298 121.8,297.7 127,297.4 132.2,297.1 137.4,296.7 142.5,296.3 147.7,295.8 152.9,295.4 158.1,294.9 163.3,294.3 168.5,293.7 173.6,293.1 178.8,292.4 184,291.7 189.2,290.9 194.4,290.1 199.5,289.2 204.7,288.2 209.9,287.2 215.1,286.2 220.3,285 225.5,283.8 230.6,282.6 235.8,281.2 241,279.8 246.2,278.3 251.4,276.7 256.5,275.1 261.7,273.3 266.9,271.5 272.1,269.6 277.3,267.6 282.5,265.5 287.6,263.3 292.8,261 298,258.6 303.2,256.1 308.4,253.5 313.5,250.8 318.7,248 323.9,245.1 329.1,242 334.3,238.9 339.5,235.6 344.6,232.2 349.8,228.7 355,225.1 360.2,221.3 365.4,217.4 370.5,213.3 375.7,209.2 380.9,204.9 386.1,200.4 391.3,195.8 396.5,191.1 401.6,186.2 406.8,181.2 412,176 417.2,170.7 422.4,165.2 427.5,159.5 432.7,153.7 437.9,147.8 443.1,141.6 448.3,135.3 453.5,128.8 458.6,122.2 463.8,115.4 469,108.4 474.2,101.2 479.4,93.8 484.5,86.3 489.7,78.6 494.9,70.7 500.1,62.6 505.3,54.3 510.5,45.8"/><polyline class="curve c-porsche" points="70,300 75.2,299.9 80.4,299.7 85.5,299.6 90.7,299.4 95.9,299.3 101.1,299.1 106.3,299 111.5,298.8 116.6,298.6 121.8,298.4 127,298.2 132.2,298 137.4,297.7 142.5,297.5 147.7,297.2 152.9,296.9 158.1,296.6 163.3,296.2 168.5,295.9 173.6,295.5 178.8,295 184,294.6 189.2,294.1 194.4,293.6 199.5,293 204.7,292.4 209.9,291.8 215.1,291.2 220.3,290.5 225.5,289.7 230.6,288.9 235.8,288.1 241,287.2 246.2,286.3 251.4,285.4 256.5,284.3 261.7,283.3 266.9,282.2 272.1,281 277.3,279.8 282.5,278.5 287.6,277.2 292.8,275.8 298,274.3 303.2,272.8 308.4,271.2 313.5,269.6 318.7,267.9 323.9,266.1 329.1,264.3 334.3,262.4 339.5,260.4 344.6,258.3 349.8,256.2 355,254 360.2,251.7 365.4,249.4 370.5,246.9 375.7,244.4 380.9,241.8 386.1,239.1 391.3,236.4 396.5,233.5 401.6,230.6 406.8,227.5 412,224.4 417.2,221.2 422.4,217.9 427.5,214.5 432.7,211 437.9,207.4 443.1,203.7 448.3,199.9 453.5,196 458.6,192 463.8,187.9 469,183.7 474.2,179.4 479.4,174.9 484.5,170.4 489.7,165.8 494.9,161 500.1,156.1 505.3,151.1 510.5,146 515.6,140.8 520.8,135.5 526,130 531.2,124.4 536.4,118.7 541.5,112.8 546.7,106.9 551.9,100.8 557.1,94.6 562.3,88.2 567.5,81.7 572.6,75.1 577.8,68.3 583,61.5 588.2,54.4 593.4,47.3"/><circle class="dot c-police" cx="479.9" cy="93" r="5"/><line class="drop c-police" x1="479.9" y1="99" x2="479.9" y2="300"/><circle class="dot c-porsche" cx="554" cy="98.2" r="5"/><line class="drop c-porsche" x1="554" y1="104.2" x2="554" y2="300"/><text class="lbl strong c-police-t" x="401.6" y="128.4" text-anchor="end">Police SUV</text><text class="lbl small" x="401.6" y="146.4" text-anchor="end">tops out ≈ 158 mph</text><text class="lbl strong c-porsche-t" x="560" y="222" text-anchor="start">911</text><text class="lbl small" x="560" y="240" text-anchor="start">≈ 187 mph</text></svg>
+      <figcaption><b data-fig>Same engine power, different walls.</b> Both cars have about 400 horsepower (the dashed line). Each curve is how much power it takes to hold a speed, and top speed is where a curve crosses the line. The police SUV is taller and heavier, so its curve rises sooner. Computed with the same model as the Build a car widget in section 6.
+        <span class="src">Drawn for this article; source: <a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/tools/engine_figs.py">tools/engine_figs.py</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
 
       <div class="math-box">
         <span class="tag">The math</span>
@@ -280,6 +367,23 @@
           <tr><td>Porsche 911 Carrera</td><td>388</td><td>3.9 s (Porsche)</td><td>183 mph</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- PHOTO SLOTS: each stays hidden until its image exists. The pair disappears if both are missing. -->
+    <div class="fig-pair landscape">
+      <figure class="fig" id="fig-police" data-slot="a Ford Police Interceptor Utility (Explorer-based police SUV)" hidden>
+        <img src="images/en-police-interceptor.jpg" alt="[describe the photo]" loading="lazy">
+        <figcaption><b data-fig>Ford Police Interceptor Utility.</b> [One sentence.]
+          <span class="src">Photo: [credit and license]</span></figcaption>
+      </figure>
+      <figure class="fig" id="fig-911" data-slot="a current Porsche 911 Carrera" hidden>
+        <img src="images/en-911-carrera.jpg" alt="[describe the photo]" loading="lazy">
+        <figcaption><b data-fig>Porsche 911 Carrera.</b> [One sentence.]
+          <span class="src">Photo: [credit and license]</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="prose">
       <p><strong>Huh, why?</strong> Same horsepower, two seconds and 35 mph apart. Sections 3 and 4 already have the answer:</p>
       <ul>
         <li><strong>Weight.</strong> The Interceptor is a three-row SUV carrying a cage, a computer, radios and lights, so it's far heavier than a two-door sports car. Acceleration is force ÷ mass, so the same push moves it less.</li>
@@ -388,6 +492,7 @@
   </footer>
 
   <script src="engines-sim.js?v=2026-12-09a"></script>
+  <script src="engines-figures.js?v=2026-12-09b"></script>
   <script src="site.js?v=2026-12-07d"></script>
 </body>
 </html>
