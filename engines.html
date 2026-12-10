@@ -13,7 +13,7 @@
   <meta name="description" content="A learning-in-public deep dive into car engines: why cylinders fire 1-3-4-2, where horsepower actually comes from, why torque isn't the whole story, why top speed is so expensive, and why a police SUV and a Porsche with the same horsepower aren't equally fast.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=2026-12-09b">
+  <link rel="stylesheet" href="style.css?v=2026-12-09c">
   <script>
     (function () {
       var saved = null;
@@ -95,11 +95,10 @@
       <p>Same disclaimers as my <a href="tariffs.html">other</a> <a href="plugged-in.html">deep dives</a>: I'm a high school senior, not an engineer. The numbers here are back-of-the-envelope models, and I show every one so you can check them. If you want the full math, every formula in this article is derived step by step, with proofs and exercises, in a <a href="notes/engines-derivations.pdf">companion PDF</a> (<a href="https://github.com/GubbGub/GubbGub.github.io/blob/main/notes/engines-derivations.tex">LaTeX source</a>). If horsepower, torque or rpm are fuzzy, there's a <a href="#units">plain-English guide to the units</a> at the bottom.</p>
     </div>
 
-    <!-- PHOTO SLOT: stays hidden until images/en-engine.jpg exists (see site.js). -->
-    <figure class="fig" id="fig-engine" data-slot="an exposed hot-rod engine or an open engine bay (your own photo, or a free-licensed one)" hidden>
-      <img src="images/en-engine.jpg" alt="[describe the photo]" loading="lazy">
-      <figcaption><b data-fig>[Short title.]</b> [One or two sentences about the photo.]
-        <span class="src">Photo: [credit and license]</span></figcaption>
+        <figure class="fig" id="fig-engine">
+      <img src="images/en-engine.jpg" alt="The chrome V8 engine of a red hot rod, exposed between the open fenders, with polished valve covers, headers and red spark plug wires" loading="lazy">
+      <figcaption><b data-fig>The badge of honor.</b> A hot rod at a classic car show in Bay Ridge, Brooklyn, engine out in the open where everyone can see it. Builders polish these engines because the engine is the point.
+        <span class="src">Photo: emilydickinsonridesabmx, <a href="https://commons.wikimedia.org/wiki/File:Classic_Hot_Rod_Engine_Bay_(5048828221).jpg">via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></figcaption>
     </figure>
 
     <!-- ===================== 1. FIRING ORDER ===================== -->
@@ -172,6 +171,15 @@
         </tbody>
       </table>
       <p>Read any column top to bottom and you get intake, compression, power, exhaust. Read the <strong>Power</strong> cells in order and you get 1, 3, 4, 2. The pattern hops across the block, so back-to-back 40,000-newton shoves land on different parts of the crankshaft instead of twisting the same section over and over. A V8 follows the same logic with more cylinders. One common V8 order is 1-8-4-3-6-5-7-2, which is why it looks chaotic in slow motion.</p>
+    </div>
+
+    <figure class="fig" id="fig-ferrari">
+      <img src="images/en-ferrari-v8.jpg" alt="Close-up of a Ferrari V8 cam cover with hand-engraved scrollwork, red spark plug boots, and the firing order 1-8-4-2-7-3-6-5 stamped above them" loading="lazy">
+      <figcaption><b data-fig>The firing order, engraved.</b> A Ferrari V8 built into a hot rod, shown at the Essen Motor Show in 2025. Look above the spark plugs: the builder engraved this engine's firing order, 1-8-4-2-7-3-6-5, right into the cam cover. Like 1-3-4-2, it hops back and forth across the engine instead of counting up.
+        <span class="src">Photo: Thomas Vogt, <a href="https://commons.wikimedia.org/wiki/File:Ferrari_V8_Hot_Rod_engine_(55042605893).jpg">via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+    </figure>
+
+    <div class="prose">
 
       <h3>Rule 3: Cancel the shaking</h3>
       <p>Pistons are heavy, and they stop and reverse direction thousands of times a minute. Some layouts cancel that shaking naturally. An inline-6 and a V12 (two inline-6s sharing a crank) are perfectly balanced, which is part of why the V12 is the classic luxury and supercar engine. An inline-4 is <em>almost</em> balanced, but it's left with a buzz at exactly twice engine speed. That buzz falls straight out of the math.</p>
@@ -369,15 +377,16 @@
       </table>
     </div>
 
-    <!-- PHOTO SLOTS: each stays hidden until its image exists. The pair disappears if both are missing. -->
+    <!-- PHOTO SLOT: the 911 figure stays hidden until images/en-911-carrera.jpg exists (see site.js).
+         LEARN: a slot image must NOT use loading="lazy": a hidden lazy image never loads, so the slot would never appear. -->
     <div class="fig-pair landscape">
-      <figure class="fig" id="fig-police" data-slot="a Ford Police Interceptor Utility (Explorer-based police SUV)" hidden>
+      <figure class="fig" id="fig-police">
         <img src="images/en-police-interceptor.jpg" alt="A black and white Ford Police Interceptor Utility SUV with a light bar and push bumper, parked on a hilltop road" loading="lazy">
         <figcaption><b data-fig>The first Police Interceptor Utility.</b> Ford's original Explorer-based police SUV, from the 2013 model year. It looks like a family SUV with a light bar, which is exactly what makes it a sleeper. The one in the table is a newer generation of the same idea.
           <span class="src">Photo: Ford Motor Company press image</span></figcaption>
       </figure>
       <figure class="fig" id="fig-911" data-slot="a current Porsche 911 Carrera" hidden>
-        <img src="images/en-911-carrera.jpg" alt="[describe the photo]" loading="lazy">
+        <img src="images/en-911-carrera.jpg" alt="[describe the photo]">
         <figcaption><b data-fig>Porsche 911 Carrera.</b> [One sentence.]
           <span class="src">Photo: [credit and license]</span></figcaption>
       </figure>
